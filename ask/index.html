@@ -583,7 +583,7 @@ svg { display: block; flex-shrink: 0; }
 
   function buildChip() {
     const wrap = document.createElement("div"); wrap.className = "dym";
-    wrap.innerHTML = '<div class="dym-label">Did you mean:</div>';
+    wrap.innerHTML = '<div class="dym-label">Try this instead:</div>';
     const btn = document.createElement("button"); btn.className = "dym-chip"; btn.type = "button";
     btn.innerHTML = ICONS.spark + "<span>" + esc(MAGIC_Q) + "</span>";
     btn.addEventListener("click", () => { if (!stream) send(MAGIC_Q); });
