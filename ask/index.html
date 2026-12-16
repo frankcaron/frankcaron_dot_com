@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>FrankGPT</title>
 <meta name="description" content="FrankGPT. Ask anything.">
 <meta property="og:type" content="website">
@@ -60,10 +60,10 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 svg { display: block; flex-shrink: 0; }
 
-.app { display: flex; height: 100vh; height: 100dvh; }
+.app { display: flex; height: 100vh; height: 100dvh; height: var(--app-h, 100dvh); }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
@@ -72,7 +72,7 @@ svg { display: block; flex-shrink: 0; }
   z-index: 30;
 }
 .app.sb-collapsed .sidebar { margin-left: -260px; }
-.sb-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px; }
+.sb-top { display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 8px 4px calc(8px + env(safe-area-inset-left)); }
 .icon-btn {
   width: 40px; height: 40px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
   color: var(--muted);
@@ -99,7 +99,7 @@ svg { display: block; flex-shrink: 0; }
 .history li:hover .h-del, .history li.active .h-del { display: inline-flex; }
 .history .h-del:hover { color: var(--text); }
 .sb-empty { font-size: 13px; color: var(--faint); padding: 4px 10px; }
-.sb-bottom { padding: 8px; border-top: 1px solid var(--border); }
+.sb-bottom { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); border-top: 1px solid var(--border); }
 .upgrade { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; width: 100%; text-align: left; }
 .upgrade:hover { background: var(--surface-hover); }
 .upgrade .u-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
@@ -113,9 +113,10 @@ svg { display: block; flex-shrink: 0; }
 .scrim { display: none; }
 
 /* ---------- Main ---------- */
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .topbar {
-  height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px;
+  height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; flex-shrink: 0; display: flex; align-items: center; gap: 4px;
 }
 .topbar .spacer { flex: 1; }
 .app:not(.sb-collapsed) .topbar .when-collapsed { display: none; }
@@ -230,6 +231,27 @@ svg { display: block; flex-shrink: 0; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- Touch: no hover, so show hover-only controls ---------- */
+@media (hover: none) {
+  .actions { opacity: 1; }
+  .history .h-del { display: inline-flex; }
+  .icon-btn:hover, .sb-item:hover, .history .h-link:hover, .dym-chip:hover, .sugg:hover, .model-btn:hover, .share-btn:hover, .upgrade:hover { background: none; }
+  .history li.active .h-link { background: var(--surface-hover); }
+  .icon-btn:active, .sb-item:active, .history .h-link:active, .dym-chip:active, .sugg:active, .model-btn:active, .share-btn:active, .upgrade:active { background: var(--surface-hover); }
+}
+
+/* ---------- Short screens (phone landscape) ---------- */
+@media (max-height: 500px) {
+  .topbar { height: calc(44px + env(safe-area-inset-top)); }
+  .menu { top: 42px; }
+  .disclaimer { display: none; }
+  .composer-wrap { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .composer { padding-top: 6px; padding-bottom: 6px; }
+  .msg { margin: 16px 0; }
+  .app.empty .welcome h1 { font-size: 20px; margin-bottom: 0; }
+  .app.empty .suggestions { margin-top: 10px; }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
   .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); margin-left: 0 !important; width: 280px; }
@@ -242,6 +264,9 @@ svg { display: block; flex-shrink: 0; }
   .welcome h1 { font-size: 24px; }
   .model-btn { font-size: 16px; padding: 6px 6px; }
   .thread-inner { padding: 8px 16px 24px; }
+  .menu { left: 4px; right: 4px; width: auto; }
+  .msg.user .bubble { max-width: 88%; }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); text-align: center; }
 }
 </style>
 </head>
@@ -739,6 +764,22 @@ svg { display: block; flex-shrink: 0; }
   // ------------------------------------------------------------------
   // Boot: always start on a fresh chat; history lives in the sidebar.
   // ------------------------------------------------------------------
+  // Keep the composer above the on-screen keyboard (iOS Safari doesn't resize the layout viewport).
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    const fit = () => {
+      const stick = nearBottom();
+      document.documentElement.style.setProperty("--app-h", vv.height + "px");
+      if (window.scrollY) window.scrollTo(0, 0);
+      if (stick) toBottom();
+    };
+    vv.addEventListener("resize", fit);
+    window.addEventListener("orientationchange", () => setTimeout(fit, 250));
+    fit();
+  }
+  // Close the mobile drawer if the screen grows into desktop width.
+  window.matchMedia("(max-width: 767px)").addEventListener("change", e => { if (!e.matches) app.classList.remove("sb-open"); });
+
   if (isMobile()) app.classList.add("sb-collapsed");
   renderHistory();
   renderThread();
