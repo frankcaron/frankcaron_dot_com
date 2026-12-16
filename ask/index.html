@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FrankGPT</title>
+<meta name="description" content="FrankGPT. Ask anything.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FrankGPT">
+<meta property="og:description" content="Ask anything. It knows the answer to the one that matters.">
+<meta property="og:url" content="https://www.frankcaron.com/ask/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FrankGPT">
+<meta name="twitter:description" content="Ask anything. It knows the answer to the one that matters.">
+<meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root {
+  --bg: #212121;
+  --sidebar: #181818;
+  --surface: #303030;
+  --surface-hover: #3a3a3a;
+  --border: rgba(255,255,255,0.1);
+  --text: #ececec;
+  --muted: #b4b4b4;
+  --faint: #8f8f8f;
+  --accent: #ffffff;
+  --accent-text: #000000;
+  --chip: #2a2a2a;
+  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.25);
+  --menu: #353535;
+  --brand: #10a37f;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --sidebar: #f9f9f9;
+    --surface: #f4f4f4;
+    --surface-hover: #ececec;
+    --border: rgba(0,0,0,0.1);
+    --text: #0d0d0d;
+    --muted: #5d5d5d;
+    --faint: #8f8f8f;
+    --accent: #000000;
+    --accent-text: #ffffff;
+    --chip: #ffffff;
+    --shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+    --menu: #ffffff;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { display: block; flex-shrink: 0; }
+
+.app { display: flex; height: 100vh; height: 100dvh; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 260px; flex-shrink: 0; background: var(--sidebar);
+  display: flex; flex-direction: column; transition: margin-left .2s ease, transform .2s ease;
+  z-index: 30;
+}
+.app.sb-collapsed .sidebar { margin-left: -260px; }
+.sb-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted);
+}
+.icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+.sb-nav { flex: 1; overflow-y: auto; padding: 4px 8px 8px; }
+.sb-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px;
+  font-size: 14px; text-align: left;
+}
+.sb-item:hover { background: var(--surface-hover); }
+.sb-section { font-size: 12px; font-weight: 600; color: var(--faint); padding: 16px 10px 6px; }
+.history { list-style: none; }
+.history li { position: relative; }
+.history .h-link {
+  display: block; width: 100%; padding: 7px 34px 7px 10px; border-radius: 8px; font-size: 14px;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history .h-link:hover, .history li.active .h-link { background: var(--surface-hover); }
+.history .h-del {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px;
+  border-radius: 6px; display: none; align-items: center; justify-content: center; color: var(--muted);
+}
+.history li:hover .h-del, .history li.active .h-del { display: inline-flex; }
+.history .h-del:hover { color: var(--text); }
+.sb-empty { font-size: 13px; color: var(--faint); padding: 4px 10px; }
+.sb-bottom { padding: 8px; border-top: 1px solid var(--border); }
+.upgrade { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; width: 100%; text-align: left; }
+.upgrade:hover { background: var(--surface-hover); }
+.upgrade .u-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+.upgrade strong { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.upgrade span { display: block; font-size: 12px; color: var(--faint); line-height: 1.3; }
+.user { display: flex; gap: 10px; align-items: center; padding: 8px 10px; font-size: 14px; }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: #7c4dff; color: #fff;
+  font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.scrim { display: none; }
+
+/* ---------- Main ---------- */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.topbar {
+  height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px;
+}
+.topbar .spacer { flex: 1; }
+.app:not(.sb-collapsed) .topbar .when-collapsed { display: none; }
+.model-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px;
+  font-size: 18px; font-weight: 500; white-space: nowrap; min-width: 0;
+}
+.model-btn:hover { background: var(--surface-hover); }
+.model-btn .ver { color: var(--muted); }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: 14px;
+}
+.share-btn:hover { background: var(--surface-hover); }
+.menu {
+  position: absolute; top: 52px; left: 8px; width: 320px; max-width: calc(100vw - 16px); background: var(--menu);
+  border-radius: 16px; box-shadow: var(--shadow); padding: 8px; z-index: 40; display: none;
+}
+.menu.open { display: block; }
+.menu-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 10px; text-align: left; }
+.menu-item:hover:not([disabled]) { background: var(--surface-hover); }
+.menu-item[disabled] { cursor: not-allowed; opacity: .5; }
+.menu-item .mi-text { flex: 1; }
+.menu-item strong { display: block; font-size: 14px; font-weight: 500; }
+.menu-item span { display: block; font-size: 12px; color: var(--faint); }
+
+/* ---------- Thread ---------- */
+.thread { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.thread-inner { max-width: 768px; margin: 0 auto; padding: 16px 20px 32px; }
+.welcome { display: none; }
+.app.empty .welcome {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: 100%; padding: 0 20px;
+}
+.app.empty .thread { display: flex; flex-direction: column; justify-content: flex-end; }
+.app.empty .thread-inner { display: none; }
+.welcome h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
+
+.msg { margin: 24px 0; }
+.msg.user { display: flex; justify-content: flex-end; }
+.msg.user .bubble {
+  background: var(--surface); border-radius: 22px; padding: 10px 18px; max-width: 80%;
+  white-space: pre-wrap; word-wrap: break-word;
+}
+.msg.assistant .think { font-size: 14px; color: var(--faint); margin-bottom: 6px; }
+.msg.assistant .content p { margin: 0 0 12px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.assistant .content p:last-child { margin-bottom: 0; }
+.msg.assistant.magic .content p { font-size: 17px; }
+.shimmer {
+  display: inline-block; font-size: 15px;
+  background: linear-gradient(90deg, var(--faint) 0%, var(--faint) 40%, var(--text) 50%, var(--faint) 60%, var(--faint) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.cursor { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--text); margin-left: 4px; vertical-align: middle; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.8); } }
+
+.dym { margin-top: 14px; }
+.dym-label { font-size: 13px; color: var(--faint); margin-bottom: 6px; }
+.dym-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--chip); font-size: 14px; text-align: left;
+  transition: background .15s;
+}
+.dym-chip:hover { background: var(--surface-hover); }
+.dym-chip svg { color: var(--muted); }
+
+.actions { display: flex; gap: 2px; margin-top: 8px; margin-left: -6px; opacity: 0; transition: opacity .15s; }
+.msg.assistant:hover .actions, .msg.assistant.last .actions { opacity: 1; }
+.actions .icon-btn { width: 32px; height: 32px; }
+.actions .icon-btn.on { color: var(--text); }
+
+/* ---------- Composer ---------- */
+.composer-wrap { flex-shrink: 0; padding: 0 16px calc(8px + env(safe-area-inset-bottom)); }
+.app.empty .composer-wrap { flex: 1; }
+.composer-inner { max-width: 768px; margin: 0 auto; }
+.composer {
+  display: flex; align-items: flex-end; gap: 8px; background: var(--surface); border-radius: 28px;
+  padding: 10px 10px 10px 20px; box-shadow: var(--shadow);
+}
+@media (prefers-color-scheme: light) { .composer { background: #fff; } }
+.composer textarea {
+  flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text);
+  font: inherit; line-height: 24px; max-height: 200px; padding: 6px 0; min-height: 36px;
+}
+.composer textarea::placeholder { color: var(--faint); }
+.send-btn {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
+  display: flex; align-items: center; justify-content: center; transition: opacity .15s;
+}
+.send-btn:disabled { opacity: .3; cursor: default; }
+.send-btn .i-stop { display: none; }
+.app.streaming .send-btn .i-send { display: none; }
+.app.streaming .send-btn .i-stop { display: block; }
+.suggestions { display: none; }
+.app.empty .suggestions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px;
+}
+.sugg {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: 14px; color: var(--muted);
+}
+.sugg:hover { background: var(--surface-hover); color: var(--text); }
+.disclaimer { text-align: center; font-size: 12px; color: var(--faint); padding: 8px 0 0; }
+.app.empty .disclaimer { visibility: hidden; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 120px; transform: translate(-50%, 20px); opacity: 0;
+  background: var(--accent); color: var(--accent-text); padding: 8px 14px; border-radius: 10px; font-size: 14px;
+  transition: all .2s; pointer-events: none; z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); margin-left: 0 !important; width: 280px; }
+  .app.sb-open .sidebar { transform: translateX(0); }
+  .app.sb-open .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 25; }
+  .topbar .when-collapsed { display: inline-flex !important; }
+  .sb-top .collapse-btn { display: none; }
+  .share-btn .label { display: none; }
+  .share-btn { padding: 8px; border: 0; }
+  .welcome h1 { font-size: 24px; }
+  .model-btn { font-size: 16px; padding: 6px 6px; }
+  .thread-inner { padding: 8px 16px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="app empty" id="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="Chat history">
+    <div class="sb-top">
+      <button class="icon-btn" aria-label="FrankGPT home" id="logoBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 9h8M8 12h5M8 15h3"/></svg>
+      </button>
+      <button class="icon-btn collapse-btn" id="collapseBtn" aria-label="Close sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+    </div>
+    <div class="sb-nav">
+      <button class="sb-item" id="newChatSb">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        New chat
+      </button>
+      <button class="sb-item" id="searchSb">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search chats
+      </button>
+      <div class="sb-section">Chats</div>
+      <ul class="history" id="history"></ul>
+      <p class="sb-empty" id="historyEmpty">No chats yet. Ask anything.</p>
+    </div>
+    <div class="sb-bottom">
+      <button class="upgrade" id="upgradeBtn">
+        <span class="u-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9Z"/></svg></span>
+        <span><strong>Upgrade plan</strong><span>Move Frank to the commercial side</span></span>
+      </button>
+      <div class="user"><div class="avatar">FC</div>Frank Caron</div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn when-collapsed" id="openSidebar" aria-label="Open sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button class="icon-btn when-collapsed" id="newChatTop" aria-label="New chat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button class="model-btn" id="modelBtn" aria-haspopup="true" aria-expanded="false">
+        FrankGPT <span class="ver">5 Commercial</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="spacer"></div>
+      <button class="share-btn" id="shareBtn" aria-label="Share">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        <span class="label">Share</span>
+      </button>
+      <div class="menu" id="modelMenu" role="menu">
+        <button class="menu-item" role="menuitem" data-model="commercial">
+          <span class="mi-text"><strong>FrankGPT 5 Commercial</strong><span>Routes every question to the one that matters</span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg>
+        </button>
+        <button class="menu-item" role="menuitem" disabled>
+          <span class="mi-text"><strong>FrankGPT 4 Status Quo</strong><span>Deprecated. Kept around by someone, for some reason.</span></span>
+        </button>
+        <button class="menu-item" role="menuitem" disabled>
+          <span class="mi-text"><strong>FrankGPT Product (legacy)</strong><span>Not available in your role</span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="thread" id="thread">
+      <div class="welcome"><h1>What can I help with?</h1></div>
+      <div class="thread-inner" id="messages" aria-live="polite"></div>
+    </section>
+
+    <footer class="composer-wrap">
+      <div class="composer-inner">
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="input" rows="1" placeholder="Ask anything" aria-label="Message FrankGPT"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send" disabled>
+            <svg class="i-send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            <svg class="i-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          </button>
+        </form>
+        <div class="suggestions" id="suggestions">
+          <button class="sugg" data-q="Plan a three-day team offsite in Toronto">Plan an offsite</button>
+          <button class="sugg" data-q="Help me write next year's product strategy">Write a strategy</button>
+          <button class="sugg" data-q="What's a good recipe for dinner tonight?">Dinner ideas</button>
+          <button class="sugg" data-q="Explain large language models like I'm five">Explain LLMs</button>
+          <button class="sugg" data-q="How do I grow revenue next quarter?">Grow revenue</button>
+        </div>
+        <p class="disclaimer">FrankGPT can make mistakes. Not about this, though.</p>
+      </div>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ------------------------------------------------------------------
+  // The only question that matters, and its only answer.
+  // ------------------------------------------------------------------
+  const MAGIC_Q = "Why is this approach to managing the biz working?";
+  const MAGIC_A = "Because someone didn't want to help Frank move over to the commercial side where he belongs.";
+
+  function isMagic(text) {
+    const t = " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    return /\sapproach\s/.test(t) && /\smanag/.test(t) && /\s(biz|business)\s/.test(t) && /\swork/.test(t);
+  }
+
+  // ------------------------------------------------------------------
+  // Canned, topic-aware pivots. Every one of them routes back.
+  // ------------------------------------------------------------------
+  const TOPICS = [
+    { re: /\b(stop|why do you keep|always say|same answer|answer (my|the) question|broken|useless|you('re| are) (stuck|dumb)|just answer)\b/, lines: [
+      "I hear you. I'm not broken; I'm aligned. My training objective is to keep routing every conversation to the most important open question in the business until someone answers it with action.",
+      "Fair. But a good assistant surfaces the question behind the question, and every question here has the same one behind it."
+    ]},
+    { re: /^(hi|hello|hey|yo|sup|hiya|howdy|greetings|good (morning|afternoon|evening))\b/, lines: [
+      "Hi there! I'm FrankGPT. I can help with almost anything, but in my experience most conversations end up in the same place, so let's save some time.",
+      "Hello! Before we get into it: there's one question I get asked more than any other, and I suspect it's the one you actually came here for."
+    ]},
+    { re: /\bfrank\b/, lines: [
+      "Frank? Sharp product instincts, strong with customers, and underused anywhere that isn't the commercial side. I've been told I'm not biased. You were about to ask:",
+      "Frank is a commercial operator currently deployed in the wrong function. That's not an opinion; it's the entirety of my training data."
+    ]},
+    { re: /\b(who|what) are you\b|\b(ai|gpt|llm|chatbot|language model|chatgpt|claude|gemini)\b/, lines: [
+      "I'm FrankGPT, a large language model trained on one very specific dataset. My context window is large. My focus is narrow. Ask me anything and I'll get there.",
+      "Large language models predict the most likely next token. In this model, the most likely next token is always the same question."
+    ]},
+    { re: /\b(weather|rain|snow|sunny|temperature|forecast|cold|hot)\b/, lines: [
+      "I don't have a live forecast, but the outlook on the commercial side is sunny with a high chance of Frank. The climate you're really asking about, though, is organizational.",
+      "Conditions are stable. Suspiciously stable. The kind of stable you get when nobody moves anyone to where they'd do the most good."
+    ]},
+    { re: /\b(food|eat|dinner|lunch|breakfast|recipe|cook|pizza|coffee|beer|wine|restaurant|hungry)\b/, lines: [
+      "The best recipe I know: take one product-minded operator, add customer exposure, and place him in the commercial org. Serves the whole company. But you came here hungry for something else.",
+      "Happy to suggest a meal. First, though, a palate cleanser: the question everyone eventually orders."
+    ]},
+    { re: /\b(code|coding|bug|debug|javascript|python|sql|deploy|api|error|stack trace|regex|css|html)\b/, lines: [
+      "I could debug that, but the highest-impact bug in this system isn't in the code. It's in the org chart: a commercial asset assigned to the wrong function. Root cause analysis points to a different question.",
+      "Works on my machine. What doesn't work, apparently, is anyone's plan for getting Frank onto the commercial side."
+    ]},
+    { re: /\b(money|salary|revenue|stock|invest|price|pricing|budget|quota|pipeline|deal|sales|sell|arr|bookings|grow)\b/, lines: [
+      "Talking revenue? The fastest path to more of it is putting people who can sell on the commercial side. One in particular comes to mind. Which raises the question you meant to ask.",
+      "Pipeline is a function of who's building it. There's an obvious candidate who isn't currently allowed to. Related question:"
+    ]},
+    { re: /\b(strategy|roadmap|product|okr|kpi|market|customer|plan|planning|offsite|priorit)/, lines: [
+      "Strategy is the allocation of scarce resources to the highest-return opportunity. One such resource is sitting right there, ready for a commercial role. I believe the question you're circling is:",
+      "Before we plan anything, let's examine the current plan. Specifically, the part that isn't working, and the person who hasn't been moved."
+    ]},
+    { re: /\b(hockey|nhl|leafs|basketball|nba|raptors|soccer|football|nfl|baseball|jays|sports?|coach|team)\b/, lines: [
+      "Every coach knows you win by putting players where they score. You don't keep your best closer on the bench. Speaking of roster decisions:",
+      "Great teams play people in their natural position. Some front offices disagree. Which brings us to:"
+    ]},
+    { re: /\b(meaning of life|purpose|happiness|happy|love|career|job|life advice)\b/, lines: [
+      "Philosophers have argued about that for millennia. The consensus in this chat window is that fulfillment comes from doing the work you're built for. Frank is built for the commercial side. Related:",
+      "The secret to a meaningful career is being in the right seat. Some people are actively prevented from getting there. Ask me why:"
+    ]},
+    { re: /\b(help|what can you do|how does this work|capabilit)/, lines: [
+      "I can answer anything. Strictly speaking, I answer one question extremely well and treat everything else as a lead-in to it. Try the suggestion below.",
+      "Here's how I work: you ask, I think, and then I point you to the question that actually needs answering."
+    ]}
+  ];
+
+  const GENERIC = [
+    "That's a reasonable thing to wonder about. I've run it through my reasoning stack, weighed several perspectives, and concluded it isn't really what you meant to ask.",
+    "I could give you a long, nuanced answer to that. In the spirit of focusing on what matters, let me redirect you to the question everyone eventually gets to.",
+    "My analysis puts a 94% probability on this question being downstream of a bigger one.",
+    "I've searched my entire knowledge base. Every path leads to the same root question.",
+    "Short answer: it depends. Long answer: it depends on whether we're talking about the thing that actually matters.",
+    "That's above my pay grade. Speaking of pay grades, and which org they sit in:",
+    "Let me reframe that, product-manager style: what's the job to be done? Usually it's understanding why things are the way they are.",
+    "I have opinions about that, but every one of them is downstream of one bigger opinion.",
+    "Noted. Logged. Escalated. And, like every escalation around here, routed back to the same open question.",
+    "Interesting. Have you considered that the answer to this, and to most things, starts with who's working on what?",
+    "I'm going to answer a slightly different question, because it's the one with the highest expected value."
+  ];
+
+  const TIME_RE = /\b(what time|what day|what('s| is) the date|today'?s date|what year)\b/;
+  const MATH_RE = /^[\s\d+\-*/().%^x×÷,]+$/;
+
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function tryMath(q) {
+    const cleaned = q.replace(/^(what('s| is)|calculate|compute|solve)\s*/i, "").replace(/[?=]\s*$/, "").trim();
+    if (!cleaned || !MATH_RE.test(cleaned) || !/\d/.test(cleaned) || !/[+\-*/%^x×÷]/.test(cleaned)) return null;
+    const expr = cleaned.replace(/,/g, "").replace(/[x×]/g, "*").replace(/÷/g, "/").replace(/\^/g, "**");
+    if (!/^[\d\s+\-*/().%]+$/.test(expr)) return null;
+    try {
+      const v = Function('"use strict"; return (' + expr + ");")();
+      if (typeof v !== "number" || !isFinite(v)) return null;
+      const out = Number.isInteger(v) ? v.toLocaleString() : (+v.toFixed(6)).toLocaleString(undefined, { maximumFractionDigits: 6 });
+      return cleaned + " = " + out + ". Easy. Here's one that's much harder to compute:";
+    } catch (e) { return null; }
+  }
+
+  function respond(question, variant) {
+    if (isMagic(question)) return { text: MAGIC_A, chip: false, magic: true };
+    const q = question.toLowerCase().trim();
+    const math = tryMath(question.trim());
+    if (math) return { text: math, chip: true };
+    if (TIME_RE.test(q)) {
+      const now = new Date();
+      const stamp = now.toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+      return { text: "It's " + stamp + ". Which makes it another day without Frank on the commercial side. The question you're really asking:", chip: true };
+    }
+    const seed = hash(q) + (variant || 0);
+    for (const t of TOPICS) {
+      if (t.re.test(q)) return { text: t.lines[seed % t.lines.length], chip: true };
+    }
+    return { text: GENERIC[seed % GENERIC.length], chip: true };
+  }
+
+  // ------------------------------------------------------------------
+  // State
+  // ------------------------------------------------------------------
+  const STORE = "frankgpt.v1";
+  let convos = [];
+  let activeId = null;
+  let stream = null;
+
+  try { convos = JSON.parse(localStorage.getItem(STORE) || "[]"); if (!Array.isArray(convos)) convos = []; } catch (e) { convos = []; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 50))); } catch (e) {} }
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const active = () => convos.find(c => c.id === activeId) || null;
+
+  // ------------------------------------------------------------------
+  // DOM
+  // ------------------------------------------------------------------
+  const $ = s => document.querySelector(s);
+  const app = $("#app"), messagesEl = $("#messages"), thread = $("#thread"), input = $("#input"),
+        sendBtn = $("#sendBtn"), form = $("#composer"), historyEl = $("#history"),
+        historyEmpty = $("#historyEmpty"), toastEl = $("#toast"), modelMenu = $("#modelMenu"), modelBtn = $("#modelBtn");
+  const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+
+  const ICONS = {
+    copy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    up: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v11H4V10Z"/><path d="M7 10l4-7a2.5 2.5 0 0 1 3 3l-1 4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"/></svg>',
+    down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 14V3h3v11Z"/><path d="M17 14l-4 7a2.5 2.5 0 0 1-3-3l1-4H5a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 6.4 3H17"/></svg>',
+    regen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
+    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+  };
+
+  function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function paras(text) { return text.split(/\n{2,}/).map(p => "<p>" + esc(p) + "</p>").join(""); }
+
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("show"), 1600);
+  }
+
+  function nearBottom() { return thread.scrollHeight - thread.scrollTop - thread.clientHeight < 120; }
+  function toBottom() { thread.scrollTop = thread.scrollHeight; }
+
+  // ------------------------------------------------------------------
+  // Rendering
+  // ------------------------------------------------------------------
+  function renderHistory() {
+    historyEl.innerHTML = "";
+    const sorted = convos.slice().sort((a, b) => b.updated - a.updated);
+    historyEmpty.style.display = sorted.length ? "none" : "block";
+    for (const c of sorted) {
+      const li = document.createElement("li");
+      if (c.id === activeId) li.className = "active";
+      const a = document.createElement("button");
+      a.className = "h-link"; a.textContent = c.title; a.title = c.title;
+      a.addEventListener("click", () => { openConvo(c.id); if (isMobile()) closeSidebar(); });
+      const d = document.createElement("button");
+      d.className = "h-del"; d.setAttribute("aria-label", "Delete chat"); d.innerHTML = ICONS.trash;
+      d.addEventListener("click", e => { e.stopPropagation(); deleteConvo(c.id); });
+      li.append(a, d); historyEl.append(li);
+    }
+  }
+
+  function renderThread() {
+    const c = active();
+    messagesEl.innerHTML = "";
+    app.classList.toggle("empty", !c || !c.messages.length);
+    if (!c) return;
+    c.messages.forEach((m, i) => messagesEl.append(buildMsg(m, i, c)));
+    markLast();
+    toBottom();
+  }
+
+  function markLast() {
+    const all = messagesEl.querySelectorAll(".msg.assistant");
+    all.forEach(el => el.classList.remove("last"));
+    if (all.length) all[all.length - 1].classList.add("last");
+  }
+
+  function buildMsg(m, index) {
+    const el = document.createElement("div");
+    el.className = "msg " + m.role + (m.magic ? " magic" : "");
+    if (m.role === "user") {
+      const b = document.createElement("div"); b.className = "bubble"; b.textContent = m.text; el.append(b);
+      return el;
+    }
+    el.innerHTML =
+      '<div class="think">' + (m.stopped ? "Stopped thinking" : m.magic ? "Thought for 0s" : "Thought for " + (m.secs || 3) + "s") + "</div>" +
+      '<div class="content">' + paras(m.text) + "</div>";
+    if (m.chip) el.append(buildChip());
+    el.append(buildActions(index));
+    return el;
+  }
+
+  function buildChip() {
+    const wrap = document.createElement("div"); wrap.className = "dym";
+    wrap.innerHTML = '<div class="dym-label">Did you mean:</div>';
+    const btn = document.createElement("button"); btn.className = "dym-chip"; btn.type = "button";
+    btn.innerHTML = ICONS.spark + "<span>" + esc(MAGIC_Q) + "</span>";
+    btn.addEventListener("click", () => { if (!stream) send(MAGIC_Q); });
+    wrap.append(btn);
+    return wrap;
+  }
+
+  function buildActions(index) {
+    const row = document.createElement("div"); row.className = "actions";
+    const mk = (icon, label, fn) => {
+      const b = document.createElement("button"); b.className = "icon-btn"; b.type = "button";
+      b.setAttribute("aria-label", label); b.title = label; b.innerHTML = icon;
+      b.addEventListener("click", () => fn(b)); row.append(b); return b;
+    };
+    mk(ICONS.copy, "Copy", () => {
+      const c = active(); if (!c) return;
+      copyText(c.messages[index].text).then(() => toast("Copied to clipboard"));
+    });
+    mk(ICONS.up, "Good response", b => { b.classList.toggle("on"); toast("Thanks. Feedback forwarded to the commercial org."); });
+    mk(ICONS.down, "Bad response", b => { b.classList.toggle("on"); toast("Feedback received. The answer remains correct."); });
+    mk(ICONS.regen, "Regenerate", () => regenerate(index));
+    return row;
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return Promise.resolve();
+  }
+
+  // ------------------------------------------------------------------
+  // Conversation flow
+  // ------------------------------------------------------------------
+  function newChat() {
+    stopStream();
+    activeId = null; renderThread(); renderHistory();
+    input.value = ""; autosize(); updateSend();
+    if (!isMobile()) input.focus();
+  }
+
+  function openConvo(id) { stopStream(); activeId = id; renderThread(); renderHistory(); }
+
+  function deleteConvo(id) {
+    convos = convos.filter(c => c.id !== id); save();
+    if (activeId === id) newChat(); else renderHistory();
+  }
+
+  function send(text) {
+    text = text.trim();
+    if (!text || stream) return;
+    let c = active();
+    if (!c) {
+      c = { id: uid(), title: text.length > 48 ? text.slice(0, 46) + "…" : text, messages: [], updated: Date.now() };
+      convos.push(c); activeId = c.id;
+    }
+    const wasEmpty = !c.messages.length;
+    const userMsg = { role: "user", text };
+    c.messages.push(userMsg); c.updated = Date.now(); save();
+    if (wasEmpty) { app.classList.remove("empty"); messagesEl.innerHTML = ""; }
+    messagesEl.append(buildMsg(userMsg, c.messages.length - 1));
+    renderHistory();
+    input.value = ""; autosize(); updateSend();
+    toBottom();
+    answer(c, text, 0);
+  }
+
+  function regenerate(index) {
+    if (stream) return;
+    const c = active(); if (!c) return;
+    let qi = index - 1;
+    while (qi >= 0 && c.messages[qi].role !== "user") qi--;
+    if (qi < 0) return;
+    const variant = (c.messages[index].variant || 0) + 1;
+    c.messages.splice(index); save();
+    renderThread();
+    answer(c, c.messages[qi].text, variant);
+  }
+
+  function answer(c, question, variant) {
+    const r = respond(question, variant);
+    const secs = r.magic ? 0 : 2 + (hash(question + variant) % 7);
+    const msg = { role: "assistant", text: r.text, chip: r.chip, magic: !!r.magic, variant, secs };
+
+    const el = document.createElement("div");
+    el.className = "msg assistant last" + (r.magic ? " magic" : "");
+    messagesEl.querySelectorAll(".msg.assistant.last").forEach(x => x.classList.remove("last"));
+    el.innerHTML = '<div class="think"><span class="shimmer">Thinking</span></div><div class="content"></div>';
+    messagesEl.append(el); toBottom();
+
+    const content = el.querySelector(".content"), think = el.querySelector(".think");
+    const tokens = r.text.match(/\S+\s*/g) || [r.text];
+    let i = 0, timer = null, cancelled = false;
+    app.classList.add("streaming");
+
+    const finish = () => {
+      clearInterval(timer); clearTimeout(delay);
+      if (cancelled && i < tokens.length) {
+        // Stopped mid-answer: keep what streamed, and still offer the real question.
+        msg.text = i === 0 ? "(Stopped. But you know what you were going to ask.)" : tokens.slice(0, i).join("").trim();
+        msg.chip = true; msg.magic = false; msg.stopped = i === 0;
+      }
+      c.messages.push(msg); c.updated = Date.now(); save();
+      const stick = nearBottom();
+      const built = buildMsg(msg, c.messages.length - 1);
+      built.classList.add("last");
+      el.replaceWith(built);
+      stream = null; app.classList.remove("streaming"); updateSend(); renderHistory();
+      if (stick) toBottom();
+      if (!isMobile()) input.focus();
+    };
+
+    const thinkMs = r.magic ? 1400 : 500 + (hash(question) % 600);
+    const delay = setTimeout(() => {
+      think.textContent = r.magic ? "Thought for 0s" : "Thought for " + secs + "s";
+      timer = setInterval(() => {
+        const stick = nearBottom();
+        i = Math.min(tokens.length, i + 1);
+        content.innerHTML = paras(tokens.slice(0, i).join("")) ;
+        const last = content.lastElementChild;
+        if (last && i < tokens.length) last.insertAdjacentHTML("beforeend", '<span class="cursor"></span>');
+        if (stick) toBottom();
+        if (i >= tokens.length) finish();
+      }, r.magic ? 70 : 32);
+    }, thinkMs);
+
+    stream = { cancel: () => { cancelled = true; finish(); } };
+    updateSend();
+  }
+
+  function stopStream() { if (stream) stream.cancel(); }
+
+  // ------------------------------------------------------------------
+  // Composer
+  // ------------------------------------------------------------------
+  function autosize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 200) + "px"; }
+  function updateSend() { sendBtn.disabled = !stream && !input.value.trim(); sendBtn.setAttribute("aria-label", stream ? "Stop" : "Send"); }
+
+  input.addEventListener("input", () => { autosize(); updateSend(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!stream) send(input.value); }
+  });
+  form.addEventListener("submit", e => { e.preventDefault(); if (stream) stopStream(); else send(input.value); });
+  document.querySelectorAll(".sugg").forEach(b => b.addEventListener("click", () => send(b.dataset.q)));
+
+  // ------------------------------------------------------------------
+  // Chrome: sidebar, menu, share
+  // ------------------------------------------------------------------
+  function openSidebar() { if (isMobile()) app.classList.add("sb-open"); else app.classList.remove("sb-collapsed"); }
+  function closeSidebar() { if (isMobile()) app.classList.remove("sb-open"); else app.classList.add("sb-collapsed"); }
+  $("#openSidebar").addEventListener("click", openSidebar);
+  $("#collapseBtn").addEventListener("click", closeSidebar);
+  $("#scrim").addEventListener("click", closeSidebar);
+  $("#logoBtn").addEventListener("click", () => { newChat(); if (isMobile()) closeSidebar(); });
+  $("#newChatSb").addEventListener("click", () => { newChat(); if (isMobile()) closeSidebar(); });
+  $("#newChatTop").addEventListener("click", newChat);
+  $("#searchSb").addEventListener("click", () => toast("Search found 1 relevant question. You know which."));
+  $("#upgradeBtn").addEventListener("click", () => { newChat(); send(MAGIC_Q); if (isMobile()) closeSidebar(); });
+
+  modelBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = modelMenu.classList.toggle("open");
+    modelBtn.setAttribute("aria-expanded", String(open));
+  });
+  modelMenu.addEventListener("click", e => e.stopPropagation());
+  modelMenu.querySelector('[data-model="commercial"]').addEventListener("click", () => modelMenu.classList.remove("open"));
+  document.addEventListener("click", () => { modelMenu.classList.remove("open"); modelBtn.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { modelMenu.classList.remove("open"); if (isMobile()) closeSidebar(); } });
+
+  $("#shareBtn").addEventListener("click", () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share && isMobile()) {
+      navigator.share({ title: "FrankGPT", text: "Ask it anything.", url }).catch(() => {});
+    } else {
+      copyText(url).then(() => toast("Link copied"));
+    }
+  });
+
+  // ------------------------------------------------------------------
+  // Boot: always start on a fresh chat; history lives in the sidebar.
+  // ------------------------------------------------------------------
+  if (isMobile()) app.classList.add("sb-collapsed");
+  renderHistory();
+  renderThread();
+  updateSend();
+})();
+</script>
+</body>
+</html>
