@@ -389,7 +389,7 @@ svg { display: block; flex-shrink: 0; }
   // The only question that matters, and its only answer.
   // ------------------------------------------------------------------
   const MAGIC_Q = "Why isn't this approach to managing the biz working suddenly?";
-  const MAGIC_A = "Because someone didn't want to help Frank move over to the commercial side where he belongs.";
+  const MAGIC_A = "Because the commercial side is still missing the person who belongs there: Frank.";
 
   function isMagic(text) {
     const t = " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
@@ -960,7 +960,7 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
     if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
     if (isMagic(question)) {
       return { text: MAGIC_A, chip: false, magic: true, node: null,
-        next: [L("What would you recommend instead?", "verdict"), L("What would that role look like?", "role")] };
+        next: [L("What do you recommend?", "verdict"), L("What would that role look like?", "role")] };
     }
     const raw = question.trim();
     const q = raw.toLowerCase();
