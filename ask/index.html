@@ -166,6 +166,17 @@ svg { display: block; flex-shrink: 0; }
 .msg.assistant .think { font-size: 14px; color: var(--faint); margin-bottom: 6px; }
 .msg.assistant .content p { margin: 0 0 12px; white-space: pre-wrap; word-wrap: break-word; }
 .msg.assistant .content p:last-child { margin-bottom: 0; }
+.msg.assistant .content ul, .msg.assistant .content ol { margin: 0 0 12px; padding-left: 24px; }
+.msg.assistant .content ul:last-child, .msg.assistant .content ol:last-child { margin-bottom: 0; }
+.msg.assistant .content li { margin: 4px 0; padding-left: 2px; }
+.msg.assistant .content strong { font-weight: 600; }
+.fu { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.fu-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px;
+  border: 1px solid var(--border); font-size: 14px; text-align: left; line-height: 1.4; max-width: 100%;
+}
+.fu-btn svg { color: var(--faint); }
+.fu-btn:hover { background: var(--surface-hover); }
 .msg.assistant.magic .content p { font-size: 17px; }
 .shimmer {
   display: inline-block; font-size: 15px;
@@ -237,9 +248,9 @@ svg { display: block; flex-shrink: 0; }
 @media (hover: none) {
   .actions { opacity: 1; }
   .history .h-del { display: inline-flex; }
-  .icon-btn:hover, .sb-item:hover, .history .h-link:hover, .dym-chip:hover, .sugg:hover, .model-btn:hover, .share-btn:hover, .upgrade:hover { background: none; }
+  .icon-btn:hover, .sb-item:hover, .history .h-link:hover, .dym-chip:hover, .fu-btn:hover, .sugg:hover, .model-btn:hover, .share-btn:hover, .upgrade:hover { background: none; }
   .history li.active .h-link { background: var(--surface-hover); }
-  .icon-btn:active, .sb-item:active, .history .h-link:active, .dym-chip:active, .sugg:active, .model-btn:active, .share-btn:active, .upgrade:active { background: var(--surface-hover); }
+  .icon-btn:active, .sb-item:active, .history .h-link:active, .dym-chip:active, .fu-btn:active, .sugg:active, .model-btn:active, .share-btn:active, .upgrade:active { background: var(--surface-hover); }
 }
 
 /* ---------- Short screens (phone landscape) ---------- */
@@ -382,71 +393,452 @@ svg { display: block; flex-shrink: 0; }
   }
 
   // ------------------------------------------------------------------
-  // Canned, topic-aware pivots. Every one of them routes back.
+  // Conversation graph. Every topic gets a real answer, then follow-ups
+  // that walk a line of reasoning to one conclusion: Frank should have
+  // been put into a commercial ownership role. Facts about Frank come
+  // only from his own site (frankcaron.com).
   // ------------------------------------------------------------------
+  const L = (label, to) => ({ label, to });
+
+  const NODES = {
+    // ---------- The argument spine ----------
+    owner_gap: { texts: [
+`Here's the pattern I see in most companies that stall:
+
+1. **Functions own activities, not outcomes.** Product owns the roadmap, sales owns the quota, marketing owns the leads.
+2. **The commercial outcome falls between them.** Nobody owns the full path from *what we build* to *what a customer pays for and renews*.
+3. **So the problems get misdiagnosed** as execution issues ("sales needs to sell better", "product needs to ship faster") when they're really ownership issues.
+
+The fix is rarely a new process. It's putting someone who understands both sides in a seat that's accountable for the number.`,
+`Short version: companies stall when nobody owns the commercial outcome end to end.
+
+Product ships what it thinks matters. Sales sells what it can explain. Marketing generates leads for both. Each function hits its own metrics, and the business still misses, because the outcome that matters (revenue that renews) belongs to the space *between* them.
+
+The companies that break out of this usually do one thing: they give a single, product-literate person a commercial number and the authority to move it.`],
+      next: [L("Who understands both sides?", "evidence"), L("What does \"accountable for the number\" mean?", "ownership"), L("Isn't that what a VP of Sales is for?", "obj_vp")] },
+
+    ownership: { texts: [
+`Commercial *ownership* is different from commercial *involvement*.
+
+An owner:
+- **carries a number**: ARR, net revenue retention, segment bookings, or a product line's P&L
+- **controls the levers**: pricing, packaging, positioning, and strategy on the deals that matter
+- **is judged on outcomes**, not artifacts
+
+Advisory roles produce decks. Ownership roles produce revenue. Most organizations have plenty of the first and too few of the second, especially for people who came up through product.`],
+      next: [L("Who should have been given that?", "evidence"), L("Why does a product background matter?", "translation"), L("How would you measure it?", "metrics")] },
+
+    translation: { texts: [
+`Because the most expensive gap in a software company is the **translation tax**: the value lost between what product builds and what sales can explain, price, and close.
+
+You see it as:
+- deals that stall on "but what does it actually do for us?"
+- discounting to make up for weak positioning
+- a roadmap shaped by the loudest prospect instead of the best segment
+
+Someone who has built the product *and* sold it removes that tax. They can scope a deal, defend a price, and bring a product insight back to the roadmap in the same week.`],
+      next: [L("Does anyone here fit that?", "evidence"), L("What does the tax cost?", "cost")] },
+
+    evidence: { texts: [
+`Looking only at the public record on his own site, frankcaron.com:
+
+- **More than a decade** as a technical product manager and product marketer
+- **Upwards of $500M in product** managed and taken to market
+- **Four years and $85M closed** as a sales engineer
+- A **software development** background, plus years as a professional writer
+
+That's the rare full stack: build it, position it, sell it, explain it. A former Salesforce colleague called him "one of the best Product Marketers and Solution Engineers I've ever worked with."
+
+He also wrote the case for this kind of role himself, back in 2018: *The Rise of the GM and the Case for Variably Comped Product Managers.* The argument and the résumé point the same way.`,
+`Follow the career, not the job titles. From his site:
+
+1. **Software development** first
+2. **Technical product management**, then **product marketing**, over more than a decade, with upwards of $500M in product taken to market
+3. **Sales engineering**, with four years and $85M closed
+
+Every move went one step closer to the revenue. His own blog documents it: "The Journey From Product Management To Product Marketing" (2016), then "The Journey From Product Marketing To Pre-Sales" (2022).
+
+The next step on that path is obvious: owning the commercial outcome outright.`],
+      next: [L("So why isn't he in that role?", "why_not"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
+
+    cost: { texts: [
+`Here's how a finance partner would frame it:
+
+- **Win rate:** if sharper technical positioning lifts win rate even a couple of points on a healthy pipeline, that compounds every quarter.
+- **Discounting:** a price defended by someone who can articulate value means less margin given away.
+- **Retention:** customers sold on the right use case churn less, and net revenue retention is where software companies make their money.
+- **Opportunity cost:** a proven closer working outside the revenue org is capacity you're paying for and not using.
+
+None of these require heroics. They just require the right person owning the number.`],
+      next: [L("Who's the right person?", "evidence"), L("Then why hasn't it happened?", "why_not"), L("What should have happened?", "verdict")] },
+
+    metrics: { texts: [
+`I'd hold a commercial owner to four numbers, reviewed monthly:
+
+1. **Pipeline** generated and influenced in their segment
+2. **Win rate** against the main competitor
+3. **Average discount** (lower is better)
+4. **Net revenue retention** of the accounts they own
+
+Plus one leading indicator: the time from a customer insight to a roadmap decision.
+
+A product-literate commercial owner should move all five. That's exactly why the seat should go to someone with product *and* quota experience.`],
+      next: [L("Who has both?", "evidence"), L("So what should have happened?", "verdict")] },
+
+    role: { texts: [
+`If I were writing the job spec:
+
+**Title:** Commercial owner, or GM, for a segment or product line
+
+**Owns:**
+- the revenue number for that segment
+- pricing and packaging decisions
+- the most important deals, personally
+- the feedback loop back into product
+
+**First 90 days:**
+1. Audit the last two quarters of losses and discounts
+2. Rebuild the pitch around the three use cases that actually close
+3. Commit to a quarterly revenue target and report against it
+
+Read that spec back. It describes someone who has been a product manager, a product marketer, and a sales engineer. There's one obvious candidate.`],
+      next: [L("Who?", "verdict"), L("Why hasn't that been offered?", "why_not"), L("How would you measure it?", "metrics")] },
+
+    why_not: { texts: [
+`Usually one of three reasons:
+
+1. **Inertia.** The person is useful where they are, so moving them feels like a loss to whoever manages them.
+2. **Category error.** People who came up through product get filed as "builders", not "sellers", whatever their record says.
+3. **Somebody chose not to.** Moves like this need a sponsor. When one doesn't happen, it's rarely an accident.
+
+The first two are fixable with a conversation. The third is the one worth asking about directly.`],
+      next: [L("What should have happened?", "verdict"), L("Isn't he more valuable where he is?", "obj_needed")] },
+
+    verdict: { texts: [
+`Putting it together:
+
+- The business's hardest problems are commercial, and they sit in the gap between product and revenue.
+- Closing that gap takes an **owner**, not an advisor: someone who carries a number and has authority over pricing, positioning, and deals.
+- The best fit is someone who has built the product, marketed it, and closed it. Frank's record covers all three: more than a decade in product and product marketing, upwards of $500M taken to market, and $85M closed as a sales engineer.
+
+**Conclusion: Frank should have been put into a commercial ownership role.** Not as a favour to him, but as the highest-return staffing decision available to the business.
+
+The obvious follow-up is why that didn't happen.`,
+`I've reasoned through this from a few directions now (revenue levers, the product-to-sales translation gap, org design, cost of delay), and they converge.
+
+**Frank should have been put into a commercial ownership role.**
+
+The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive.`],
+      next: [L("What would the role look like?", "role"), L("What should leadership do now?", "now"), L("Isn't this self-serving?", "obj_bias")] },
+
+    now: { texts: [
+`Three steps, in order:
+
+1. **Name the owner.** Give one person a commercial number and the authority that goes with it.
+2. **Pick on record, not on org chart.** Judge candidates by what they've closed and shipped, not by which function they started in.
+3. **Set a 90-day checkpoint**, with the metrics agreed up front. If the results aren't there, you've lost a quarter. If they are, you've found your growth lever.
+
+Step 2 has an obvious answer here. The real question is why step 1 never happened.`],
+      next: [L("Why didn't it happen?", "why_not"), L("Which metrics?", "metrics")] },
+
+    // ---------- Objections ----------
+    obj_bias: { texts: [
+`Fair challenge. This chat lives on frankcaron.com, so weigh it accordingly.
+
+But the argument doesn't depend on my enthusiasm. Take the name out: *should a business put its strongest product-plus-sales profile in charge of a commercial number?* Almost any operator says yes.
+
+The only contested part is whether Frank fits the profile, and that's checkable. The $85M closed and $500M+ taken to market are on the public record, along with references from colleagues at Salesforce and Shopify. Bias shows up as unsupported claims. These are supported ones.`],
+      next: [L("OK, what would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
+
+    obj_needed: { texts: [
+`It's the most common objection, and the weakest.
+
+"He's too valuable where he is" means the business is optimizing for coverage of the *current* seat instead of the *highest-value* use of the person. That's a local optimum. Every great GM was once too valuable to move.
+
+And notice who that argument serves: usually the manager who'd lose the headcount, not the business.`],
+      next: [L("What's the highest-value use?", "verdict"), L("What does keeping him there cost?", "cost")] },
+
+    obj_hire: { texts: [
+`You could hire externally. Expect:
+
+- **4 to 6 months** to recruit
+- **6+ months** to ramp on the product
+- a **salary premium** for the hire
+- real risk they never learn the product deeply enough to sell it technically
+
+An internal candidate who already knows the product, the customers, and how to close skips most of that. Hiring from outside when that person is already in the building is the expensive option dressed up as the safe one.`],
+      next: [L("Who's the internal candidate?", "evidence"), L("So what should have happened?", "verdict")] },
+
+    obj_experience: { texts: [
+`On formal ownership titles, fair. On substance, less so:
+
+- **Four years as a sales engineer, $85M closed**: direct quota-adjacent experience
+- **Product marketing**: pricing, positioning, and launches
+- **Product management**: owning outcomes through other people
+
+Commercial ownership is those three skills with a number attached. The gap is a title, not a capability, and a title is the one thing the business can grant for free.`],
+      next: [L("What would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
+
+    obj_vp: { texts: [
+`A VP of Sales owns *selling*: converting the pipeline they're given.
+
+What's usually missing is someone who owns the commercial *shape* of the product: which segment, which use case, what price, what package, and what to build next to win more of it. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
+
+It sits next to sales, not under it. And it's the seat that's been left empty.`],
+      next: [L("Who should fill it?", "evidence"), L("Why does it stay empty?", "why_not")] },
+
+    obj_generic: { texts: [
+`I'll take the pushback seriously. Here's the chain of reasoning:
+
+1. Commercial problems are usually ownership problems.
+2. Ownership requires a number plus the authority to move it.
+3. The best owner combines product depth with selling experience.
+4. Frank's record has both.
+
+Which step do you disagree with? If it's one of the first three, that's a business-design debate worth having. If it's step 4, the record is public.`],
+      next: [L("Step 4. Is that really his record?", "evidence"), L("Step 3. Why product depth?", "translation"), L("None. What's the conclusion?", "verdict")] },
+
+    // ---------- Topic entry points ----------
+    t_greeting: { label: null, texts: [
+`Hi! I'm FrankGPT. I can help with strategy, revenue, pricing, planning, writing, or pretty much anything else.
+
+Fair warning: I tend to find the commercial angle in every question. What's on your mind?`,
+`Hello! Ask me anything. I reason step by step, and I'll suggest follow-ups as we go.
+
+If you want somewhere to start, the most interesting question I know is why good companies stall.`],
+      next: [L("Why do good companies stall?", "owner_gap"), L("How do I grow revenue next quarter?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+
+    t_ai: { label: null, texts: [
+`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, org design, and one career that took a detour.
+
+Like any LLM, I answer by breaking a question into parts and reasoning through them. Unlike most, my parts tend to converge. Ask me something hard and watch.`,
+`Large language models predict the next token from patterns in their training data. Explained to a five-year-old: I've read a lot, and I guess the next word really well.
+
+My training data happens to be heavy on one pattern: companies that leave their best commercial operator in a non-commercial seat. So that's the next word I tend to guess.`],
+      next: [L("Why do good companies stall?", "owner_gap"), L("What's your strongest opinion?", "verdict"), L("Who's Frank?", "t_frank")] },
+
+    t_frank: { label: null, texts: [
+`Frank Caron is a product person who kept moving toward revenue: technical product management, then product marketing, then four years as a sales engineer closing $85M, with upwards of $500M in product taken to market along the way. He's also a long-time writer, going back to Ars Technica.
+
+The interesting part isn't the résumé. It's that every move pointed the same direction, toward owning a commercial outcome, and the last step never got taken.`],
+      next: [L("What's the last step?", "ownership"), L("Show me the evidence", "evidence"), L("Why wasn't it taken?", "why_not")] },
+
+    t_revenue: { label: "revenue", texts: [
+`Next-quarter revenue comes from four levers, roughly in order of speed:
+
+1. **Win rate** on deals already in the pipeline
+2. **Price realization**: stop discounting what you could defend
+3. **Expansion** in existing accounts
+4. **New pipeline**, which is the slowest to show up
+
+Levers 1 to 3 share a dependency: someone who can explain the product's value in the customer's terms *and* owns the outcome. Most companies don't lack leads. They lack that owner.`,
+`Growth problems are rarely demand problems. Before you spend on new pipeline, check three things:
+
+- **Are you losing deals you should win?** Look at your last ten losses.
+- **Are you giving away margin?** Average discount trending up is a positioning problem.
+- **Are existing customers expanding?** If not, they were probably sold the wrong use case.
+
+All three trace back to the same gap: nobody owns the commercial outcome with enough product depth to fix it.`],
+      next: [L("Who should own that?", "ownership"), L("What does it cost not to have one?", "cost"), L("Why do good companies stall?", "owner_gap")] },
+
+    t_sales: { label: "deals", texts: [
+`Deals usually stall for one of three reasons:
+
+1. No clear business case
+2. No champion with real authority
+3. A technical doubt nobody on your side can resolve in the room
+
+The third is the most fixable and the most neglected. Teams that pair commercial ownership with real product depth settle it in one meeting instead of a month of follow-ups.`],
+      next: [L("Where do you find that product depth?", "translation"), L("Who has done that before?", "evidence")] },
+
+    t_pricing: { label: "pricing", texts: [
+`Good pricing work starts with the value metric, not competitors: what unit of value does the customer actually feel, and does your price scale with it? Then packaging: good, better, best, with the middle tier designed to win.
+
+The hard part is organizational. Pricing decisions sit awkwardly between product, sales, and finance, so they're often owned by nobody and changed by whoever is closing the biggest deal that week.`],
+      next: [L("Who should own pricing?", "ownership"), L("What does that cost?", "cost")] },
+
+    t_customers: { label: "customers and churn", texts: [
+`Churn is mostly decided at the point of sale. Customers who bought for the right use case, with the right expectations, stay. Customers who were sold a stretch don't.
+
+So the fix isn't only better customer success. It's better qualification and positioning up front, which takes someone who understands the product well enough to say "this isn't a fit" and owns the revenue consequences of saying it.`],
+      next: [L("Who should own that?", "ownership"), L("Explain the gap between product and sales", "translation")] },
+
+    t_strategy: { label: "strategy", texts: [
+`A strategy fits on one page: where to play, how to win, and what you'll stop doing.
+
+Most strategies fail on the third point and on one more: **who owns each bet commercially.** A bet without an owner is a wish. Before polishing the roadmap, check that every major initiative has someone accountable for its revenue, not just its delivery.`],
+      next: [L("What does commercial ownership mean?", "ownership"), L("Why do strategies stall?", "owner_gap")] },
+
+    t_planning: { label: "planning", texts: [
+`For a productive offsite or planning session:
+
+- **One decision** you must leave with, written down in advance
+- **Pre-reads**, not presentations
+- A **"stop doing"** session; it's always the most valuable hour
+- **An owner and a date** on every outcome before anyone leaves
+
+The last one is where offsites die. And if you want one high-value agenda item: *are the right people in the right seats for next year's revenue goals?*`],
+      next: [L("How would you answer that agenda item?", "owner_gap"), L("Which seat matters most?", "ownership")] },
+
+    t_org: { label: "your team", texts: [
+`Good org design follows one rule: put each person where their marginal contribution is highest, then give them authority that matches their accountability.
+
+Most reorgs fail the first half. They move boxes to fix reporting lines instead of moving people to where they create the most value.
+
+A quick audit: list your three most important commercial outcomes. Does each have a single named owner? Is that owner the best-qualified person you have?`],
+      next: [L("What if the best person isn't in that seat?", "cost"), L("How do you spot the best-qualified person?", "evidence"), L("Why not just hire someone?", "obj_hire")] },
+
+    t_leadership: { label: "leadership", texts: [
+`Leadership is mostly allocation: of money, of attention, and of people.
+
+The people part is where leaders most often go wrong, because moving a strong performer feels risky and keeping them in place feels safe. But "safe" has a cost. Every quarter a high-leverage person spends in a lower-leverage seat is compounding you don't get back.`],
+      next: [L("What does that cost look like?", "cost"), L("Who's in the wrong seat?", "t_frank"), L("Isn't keeping them the safer move?", "obj_needed")] },
+
+    t_marketing: { label: "marketing", texts: [
+`Strong marketing starts with a sharp positioning statement: *for [segment], who [pain], our product is the [category] that [differentiated outcome].*
+
+Most companies can't fill that in without a fight, because the people who know the product and the people who know the buyer don't sit together. Product marketing exists to bridge that. The step beyond it is owning the revenue that the positioning produces.`],
+      next: [L("What's the step beyond product marketing?", "ownership"), L("Who has done both?", "evidence")] },
+
+    t_productivity: { label: "productivity", texts: [
+`A few things that genuinely help: protect two deep-work blocks a week, write down the one outcome that matters each day, and cut any meeting without a decision attached.
+
+But the biggest predictor of energy at work isn't technique, it's fit. People in the seat their skills were built for have more energy than people optimizing their calendar in the wrong one.`],
+      next: [L("What does a bad fit cost a company?", "cost"), L("Know anyone in the wrong seat?", "t_frank")] },
+
+    t_career: { label: "careers", texts: [
+`The best career advice I know: follow the work where your skills compound, move toward the outcome you care about most, and ask to own it.
+
+The hard part is that the move usually needs a sponsor. Skills get you considered; sponsorship gets you the seat. When a well-qualified person doesn't get the seat, look at the sponsorship, not the skills.`],
+      next: [L("Got an example?", "t_frank"), L("What should the seat be?", "ownership")] },
+
+    t_finance: { label: "money", texts: [
+`Not financial advice, but the fundamentals don't change: an emergency fund, low-cost diversified index funds, and time in the market over timing the market.
+
+The same logic applies to talent: you get the best return by allocating it where it compounds and leaving it there long enough to work. Under-allocated assets are the quiet losses on any balance sheet.`],
+      next: [L("What's an under-allocated asset in a business?", "cost"), L("Where does talent compound?", "ownership")] },
+
+    t_food: { label: "dinner", texts: [
+`A dinner that rarely fails: chicken thighs, chickpeas, and whatever vegetables you have on one sheet pan, with olive oil, salt, and smoked paprika. Roast at 220°C (425°F) for 30 to 35 minutes and finish with lemon.
+
+Cooking has a lesson I keep coming back to: you get the best result by putting each ingredient where it does its best work. The cast-iron pan goes on high heat, not in the drawer. Organizations forget that constantly.`],
+      next: [L("What's the org-design version of that?", "owner_gap"), L("Who's in the drawer?", "t_frank")] },
+
+    t_weather: { label: "the weather", texts: [
+`I can't pull a live forecast, so check a weather service for today.
+
+A useful idea borrowed from forecasting, though: you predict weather by watching pressure systems, not clouds. Businesses work the same way. Missed quarters, slow deals, and churn are the clouds. The pressure system is usually how ownership is set up.`],
+      next: [L("What's the pressure system in a business?", "owner_gap"), L("What do the clouds cost?", "cost")] },
+
+    t_code: { label: "your code", texts: [
+`Happy to help debug. Paste the error and the smallest snippet that reproduces it, and tell me what you expected versus what happened.
+
+A general rule: most bugs live at boundaries, between services, modules, or assumptions. Companies are the same. The costliest bugs sit at the boundary between product and revenue, where nobody owns the handoff.`],
+      next: [L("Explain the product-revenue boundary", "translation"), L("Who should own the handoff?", "ownership")] },
+
+    t_sports: { label: "sports", texts: [
+`Championship teams do two things well: they play people in their natural positions, and they give the ball to their closer late in the game. Nobody moves their best scorer to defence because he's "too valuable" there.
+
+Business talent works the same way. If someone has a record of closing, put them where closing counts.`],
+      next: [L("Who's the closer in this analogy?", "evidence"), L("Isn't he needed on defence?", "obj_needed")] },
+
+    t_travel: { label: "travel", texts: [
+`For a good trip: pick one neighbourhood and stay in it, book the anchor reservations early, and leave at least one day completely unplanned.
+
+There's a career version of that last point. The best opportunities usually aren't on the itinerary someone else wrote for you; they show up when you're positioned to take them. In a company, being positioned means being in the seat where the outcome is decided.`],
+      next: [L("Which seat decides the outcome?", "ownership"), L("Why do good companies stall?", "owner_gap")] },
+
+    t_help: { label: null, texts: [
+`I can help with strategy, revenue, pricing, org design, writing, planning, and general questions. I reason step by step and suggest follow-ups as I go.
+
+You'll notice my reasoning tends to converge. That's not a bug; I just follow the evidence.`],
+      next: [L("Why do good companies stall?", "owner_gap"), L("How do I grow revenue?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+
+    t_meta: { label: null, texts: [
+`Fair question. I'm not stuck in a loop; I'm following a line of reasoning.
+
+Ask about revenue, pricing, churn, or org design and the root cause keeps turning out the same: a commercial outcome without a commercial owner. If you think the reasoning is wrong, tell me which step and I'll argue it.`],
+      next: [L("Walk me through the reasoning", "obj_generic"), L("What's the conclusion?", "verdict")] }
+  };
+
+  // Free-text routing. Order matters: specific before broad.
   const TOPICS = [
-    { re: /\b(stop|why do you keep|always say|same answer|answer (my|the) question|broken|useless|you('re| are) (stuck|dumb)|just answer)\b/, lines: [
-      "I hear you. I'm not broken; I'm aligned. My training objective is to keep routing every conversation to the most important open question in the business until someone answers it with action.",
-      "Fair. But a good assistant surfaces the question behind the question, and every question here has the same one behind it."
-    ]},
-    { re: /^(hi|hello|hey|yo|sup|hiya|howdy|greetings|good (morning|afternoon|evening))\b/, lines: [
-      "Hi there! I'm FrankGPT. I can help with almost anything, but in my experience most conversations end up in the same place, so let's save some time.",
-      "Hello! Before we get into it: there's one question I get asked more than any other, and I suspect it's the one you actually came here for."
-    ]},
-    { re: /\bfrank\b/, lines: [
-      "Frank? Sharp product instincts, strong with customers, and underused anywhere that isn't the commercial side. I've been told I'm not biased. You were about to ask:",
-      "Frank is a commercial operator currently deployed in the wrong function. That's not an opinion; it's the entirety of my training data."
-    ]},
-    { re: /\b(who|what) are you\b|\b(ai|gpt|llm|chatbot|language model|chatgpt|claude|gemini)\b/, lines: [
-      "I'm FrankGPT, a large language model trained on one very specific dataset. My context window is large. My focus is narrow. Ask me anything and I'll get there.",
-      "Large language models predict the most likely next token. In this model, the most likely next token is always the same question."
-    ]},
-    { re: /\b(weather|rain|snow|sunny|temperature|forecast|cold|hot)\b/, lines: [
-      "I don't have a live forecast, but the outlook on the commercial side is sunny with a high chance of Frank. The climate you're really asking about, though, is organizational.",
-      "Conditions are stable. Suspiciously stable. The kind of stable you get when nobody moves anyone to where they'd do the most good."
-    ]},
-    { re: /\b(food|eat|dinner|lunch|breakfast|recipe|cook|pizza|coffee|beer|wine|restaurant|hungry)\b/, lines: [
-      "The best recipe I know: take one product-minded operator, add customer exposure, and place him in the commercial org. Serves the whole company. But you came here hungry for something else.",
-      "Happy to suggest a meal. First, though, a palate cleanser: the question everyone eventually orders."
-    ]},
-    { re: /\b(code|coding|bug|debug|javascript|python|sql|deploy|api|error|stack trace|regex|css|html)\b/, lines: [
-      "I could debug that, but the highest-impact bug in this system isn't in the code. It's in the org chart: a commercial asset assigned to the wrong function. Root cause analysis points to a different question.",
-      "Works on my machine. What doesn't work, apparently, is anyone's plan for getting Frank onto the commercial side."
-    ]},
-    { re: /\b(money|salary|revenue|stock|invest|price|pricing|budget|quota|pipeline|deal|sales|sell|arr|bookings|grow)\b/, lines: [
-      "Talking revenue? The fastest path to more of it is putting people who can sell on the commercial side. One in particular comes to mind. Which raises the question you meant to ask.",
-      "Pipeline is a function of who's building it. There's an obvious candidate who isn't currently allowed to. Related question:"
-    ]},
-    { re: /\b(strategy|roadmap|product|okr|kpi|market|customer|plan|planning|offsite|priorit)/, lines: [
-      "Strategy is the allocation of scarce resources to the highest-return opportunity. One such resource is sitting right there, ready for a commercial role. I believe the question you're circling is:",
-      "Before we plan anything, let's examine the current plan. Specifically, the part that isn't working, and the person who hasn't been moved."
-    ]},
-    { re: /\b(hockey|nhl|leafs|basketball|nba|raptors|soccer|football|nfl|baseball|jays|sports?|coach|team)\b/, lines: [
-      "Every coach knows you win by putting players where they score. You don't keep your best closer on the bench. Speaking of roster decisions:",
-      "Great teams play people in their natural position. Some front offices disagree. Which brings us to:"
-    ]},
-    { re: /\b(meaning of life|purpose|happiness|happy|love|career|job|life advice)\b/, lines: [
-      "Philosophers have argued about that for millennia. The consensus in this chat window is that fulfillment comes from doing the work you're built for. Frank is built for the commercial side. Related:",
-      "The secret to a meaningful career is being in the right seat. Some people are actively prevented from getting there. Ask me why:"
-    ]},
-    { re: /\b(help|what can you do|how does this work|capabilit)/, lines: [
-      "I can answer anything. Strictly speaking, I answer one question extremely well and treat everything else as a lead-in to it. Try the suggestion below.",
-      "Here's how I work: you ask, I think, and then I point you to the question that actually needs answering."
-    ]}
+    ["t_meta", /\b(stop|why do you keep|always say|same answer|answer (my|the) question|broken|useless|you('re| are) (stuck|dumb|obsessed)|just answer|loop)\b/],
+    ["t_greeting", /^(hi|hello|hey|yo|sup|hiya|howdy|greetings|good (morning|afternoon|evening))\b/],
+    ["t_frank", /\bfrank\b/],
+    ["ownership", /\b(commercial|ownership|general manager|gm|p&l|p and l)\b/],
+    ["t_ai", /\b(who|what) are you\b|\b(ai|gpt|llms?|chatbot|language models?|chatgpt|claude|gemini)\b/],
+    ["t_pricing", /\b(price|prices|pricing|packaging|discount\w*)\b/],
+    ["t_sales", /\b(sales|sell|selling|deals?|pipeline|quota|closing|prospect\w*|cro)\b/],
+    ["t_customers", /\b(churn|retention|customers?|renewals?|nrr|support)\b/],
+    ["t_revenue", /\b(revenue|growth|grow|arr|bookings|profit\w*|margins?)\b/],
+    ["t_marketing", /\b(marketing|brand|positioning|campaigns?|messaging|launch\w*|gtm|go[- ]to[- ]market)\b/],
+    ["t_planning", /\b(offsite|meetings?|agenda|plan|planning|workshop|quarterly)\b/],
+    ["t_strategy", /\b(strategy|strategic|roadmap|products?|okrs?|kpis?|vision|priorit\w*|competit\w*|market)\b/],
+    ["t_org", /\b(hire|hiring|team|org|reorg\w*|headcount|talent|promot\w*|staff\w*|roles?)\b/],
+    ["t_leadership", /\b(manager|boss|leaders?|leadership|ceo|executives?|management|manage)\b/],
+    ["t_productivity", /\b(productiv\w*|focus|burnout|burned out|tired|motivat\w*|stress\w*|procrastinat\w*)\b/],
+    ["t_career", /\b(career|job|meaning of life|purpose|happy|happiness|love|life advice|quit|resign\w*)\b/],
+    ["t_finance", /\b(invest\w*|stocks?|money|salary|savings?|retire\w*|crypto|budget)\b/],
+    ["t_food", /\b(food|eat|dinner|lunch|breakfast|recipe|cook\w*|pizza|coffee|beer|wine|restaurant|hungry)\b/],
+    ["t_weather", /\b(weather|rain|snow|sunny|temperature|forecast|cold|hot)\b/],
+    ["t_code", /\b(code|coding|bug|debug\w*|javascript|python|sql|deploy\w*|api|error|stack trace|regex|css|html)\b/],
+    ["t_sports", /\b(hockey|nhl|leafs|basketball|nba|raptors|soccer|football|nfl|baseball|jays|sports?|coach)\b/],
+    ["t_travel", /\b(travel\w*|trip|vacation|holiday|flight|hotel|visit)\b/],
+    ["t_help", /\b(help|what can you do|how does this work|capabilit\w*)\b/]
+  ];
+
+  // Follow-ups typed mid-conversation.
+  const CONTINUE_RE = /^(yes|yeah|yep|sure|ok(ay)?|go on|continue|tell me more|more|and|so|why|how|how so|then what|what next|next|explain|elaborate|really|interesting|go ahead|please|keep going|and then|i see|right|makes sense)[\s.!?]*$/i;
+  const FOLLOWUPS = [
+    ["obj_bias", /\b(bias\w*|self[- ]serving|of course you|you would say|propaganda|shill|conflict of interest)\b/],
+    ["obj_needed", /\b(too valuable|needed (in|where)|current role|where he is|can'?t spare|backfill|irreplaceable)\b/],
+    ["obj_hire", /\b(hire|hiring|external\w*|outside candidate|recruit\w*|someone else)\b/],
+    ["obj_experience", /\b(no experience|never (owned|carried|had|run)|not qualified|unqualified|unproven|track record|carried a number)\b/],
+    ["obj_vp", /\b((vp|head) of sales|cro|sales leader\w*)\b/],
+    ["evidence", /\b(prove|proof|evidence|source|data|record|resume|résumé|why (him|frank)|who)\b/],
+    ["role", /\b(what (would|does) (the|that) (role|job)|job spec|what would he do|look like|role)\b/],
+    ["metrics", /\b(metrics?|measure\w*|kpis?|success look)\b/],
+    ["why_not", /\b(why (didn'?t|hasn'?t|not|isn'?t|wasn'?t)|what happened|what stopped)\b/],
+    ["now", /\b(what (should|do) (we|leadership|they) do|next steps?|now what|fix it)\b/],
+    ["cost", /\b(cost|price of|lose|losing|impact|how much)\b/],
+    ["obj_generic", /\b(disagree|not true|wrong|nonsense|doubt\w*|not convinced|i don'?t (buy|think|agree)|no way|ridiculous|false)\b/]
   ];
 
   const GENERIC = [
-    "That's a reasonable thing to wonder about. I've run it through my reasoning stack, weighed several perspectives, and concluded it isn't really what you meant to ask.",
-    "I could give you a long, nuanced answer to that. In the spirit of focusing on what matters, let me redirect you to the question everyone eventually gets to.",
-    "My analysis puts a 94% probability on this question being downstream of a bigger one.",
-    "I've searched my entire knowledge base. Every path leads to the same root question.",
-    "Short answer: it depends. Long answer: it depends on whether we're talking about the thing that actually matters.",
-    "That's above my pay grade. Speaking of pay grades, and which org they sit in:",
-    "Let me reframe that, product-manager style: what's the job to be done? Usually it's understanding why things are the way they are.",
-    "I have opinions about that, but every one of them is downstream of one bigger opinion.",
-    "Noted. Logged. Escalated. And, like every escalation around here, routed back to the same open question.",
-    "Interesting. Have you considered that the answer to this, and to most things, starts with who's working on what?",
-    "I'm going to answer a slightly different question, because it's the one with the highest expected value."
+    q => `Good question. Here's how I'd break down "${q}":
+
+1. **What outcome are you actually after?**
+2. **Who owns that outcome today?**
+3. **What's blocking them?**
+
+In my experience, step 2 is where most answers live. Questions that look like they're about process or tactics usually turn out to be about ownership: nobody holds the outcome, or the wrong person does.`,
+    q => `I don't have specific data on that, so I'll reason from first principles.
+
+Most problems, in software, in organizations, even in households, come down to whether the right person owns the right outcome and has the authority to act. When an answer feels elusive, it's usually because that ownership is missing or misplaced.`,
+    q => `There are two useful angles on "${q}".
+
+**The practical one:** start small, measure, and iterate.
+
+**The structural one:** make sure someone owns the result, not just the work.
+
+I'll be honest that the structural angle is the one I find more interesting, because it's where most organizations leave the most value on the table.`,
+    q => `Let me think about that step by step.
+
+I reason by looking for the constraint. Every system has one, and improving anything else is wasted effort until it's resolved. For "${q}", the constraint is probably less about the thing itself and more about who is positioned to act on it.
+
+In most companies I've analyzed, the binding constraint turns out to be a commercial seat filled by the wrong person, or not filled at all.`
+  ];
+  const GENERIC_NEXT = [
+    [L("Where is ownership usually missing?", "owner_gap"), L("What does real ownership look like?", "ownership")],
+    [L("Where is ownership most often misplaced?", "owner_gap"), L("Give me an example", "t_frank")],
+    [L("Where do companies leave the most value?", "cost"), L("Who should own results?", "ownership")],
+    [L("Which seat?", "ownership"), L("Show me the evidence", "evidence")]
+  ];
+
+  const MEMORY = [
+    p => `This connects to your earlier question about ${p}: different topic, same root cause. Both come back to who owns the outcome.`,
+    p => `Notice the overlap with what you asked about ${p}. Two topics, one constraint.`
   ];
 
   const TIME_RE = /\b(what time|what day|what('s| is) the date|today'?s date|what year)\b/;
@@ -467,25 +859,55 @@ svg { display: block; flex-shrink: 0; }
       const v = Function('"use strict"; return (' + expr + ");")();
       if (typeof v !== "number" || !isFinite(v)) return null;
       const out = Number.isInteger(v) ? v.toLocaleString() : (+v.toFixed(6)).toLocaleString(undefined, { maximumFractionDigits: 6 });
-      return cleaned + " = " + out + ". Easy. Here's one that's much harder to compute:";
+      return cleaned + " = " + out;
     } catch (e) { return null; }
   }
 
-  function respond(question, variant) {
-    if (isMagic(question)) return { text: MAGIC_A, chip: false, magic: true };
-    const q = question.toLowerCase().trim();
-    const math = tryMath(question.trim());
-    if (math) return { text: math, chip: true };
+  function fromNode(id, variant, extra) {
+    const n = NODES[id];
+    const text = n.texts[(variant || 0) % n.texts.length];
+    return Object.assign({ text, chip: true, node: id, next: n.next, topic: n.label || null }, extra || {});
+  }
+
+  // ctx: { lastNext, topics: [labels of earlier topics in this chat], forced }
+  function respond(question, variant, ctx) {
+    ctx = ctx || {};
+    if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
+    if (isMagic(question)) {
+      return { text: MAGIC_A, chip: false, magic: true, node: null,
+        next: [L("What should have happened instead?", "verdict"), L("What would that role have looked like?", "role")] };
+    }
+    const raw = question.trim();
+    const q = raw.toLowerCase();
+
+    const math = tryMath(raw);
+    if (math) return { text: math + ". Easy one.\n\nThe harder calculation is what it costs a business to keep its best commercial operator out of a commercial role.", chip: true, node: null, next: [L("Run that calculation", "cost"), L("Who's the operator?", "evidence")] };
     if (TIME_RE.test(q)) {
-      const now = new Date();
-      const stamp = now.toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-      return { text: "It's " + stamp + ". Which makes it another day without Frank on the commercial side. The question you're really asking:", chip: true };
+      const stamp = new Date().toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+      return { text: "It's " + stamp + ".\n\nWhich makes it one more day without a commercial owner in the seat that needs one.", chip: true, node: null, next: [L("Which seat?", "ownership"), L("What's that costing?", "cost")] };
     }
+
+    // Mid-conversation: continue the current line of reasoning, or answer the objection.
+    if (ctx.lastNext && ctx.lastNext.length) {
+      if (CONTINUE_RE.test(raw)) return fromNode(ctx.lastNext[0].to, variant);
+      for (const [id, re] of FOLLOWUPS) if (re.test(q)) return fromNode(id, variant);
+    } else {
+      // Fresh chat: only unambiguous objections route to the argument directly.
+      for (const [id, re] of FOLLOWUPS.slice(0, 5)) if (re.test(q) && /\bfrank\b|\bhe\b|\bhim\b/.test(q)) return fromNode(id, variant);
+    }
+
     const seed = hash(q) + (variant || 0);
-    for (const t of TOPICS) {
-      if (t.re.test(q)) return { text: t.lines[seed % t.lines.length], chip: true };
+    for (const [id, re] of TOPICS) {
+      if (re.test(q)) {
+        const r = fromNode(id, seed);
+        const prev = (ctx.topics || []).filter(t => t && t !== r.topic);
+        if (r.topic && prev.length) r.text += "\n\n" + MEMORY[seed % MEMORY.length](prev[prev.length - 1]);
+        return r;
+      }
     }
-    return { text: GENERIC[seed % GENERIC.length], chip: true };
+    const shown = raw.length > 70 ? raw.slice(0, 67).trim() + "…" : raw;
+    const g = seed % GENERIC.length;
+    return { text: GENERIC[g](shown.replace(/[?.!]+$/, "")), chip: true, node: null, next: GENERIC_NEXT[g], topic: null };
   }
 
   // ------------------------------------------------------------------
@@ -516,11 +938,30 @@ svg { display: block; flex-shrink: 0; }
     down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 14V3h3v11Z"/><path d="M17 14l-4 7a2.5 2.5 0 0 1-3-3l1-4H5a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 6.4 3H17"/></svg>',
     regen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
     spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
+    arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v7a4 4 0 0 0 4 4h10"/><path d="m15 12 4 4-4 4"/></svg>',
     trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
   };
 
   function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-  function paras(text) { return text.split(/\n{2,}/).map(p => "<p>" + esc(p) + "</p>").join(""); }
+  function inline(t) {
+    return esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  }
+  function paras(text) {
+    let html = "", list = null;
+    const close = () => { if (list) { html += "</" + list + ">"; list = null; } };
+    for (const block of text.split(/\n{2,}/)) {
+      for (const line of block.split("\n")) {
+        const ul = line.match(/^\s*[-•]\s+(.*)$/), ol = line.match(/^\s*\d+\.\s+(.*)$/);
+        if (ul || ol) {
+          const tag = ul ? "ul" : "ol";
+          if (list !== tag) { close(); html += "<" + tag + ">"; list = tag; }
+          html += "<li>" + inline((ul || ol)[1]) + "</li>";
+        } else if (line.trim()) { close(); html += "<p>" + inline(line) + "</p>"; }
+      }
+      close();
+    }
+    return html;
+  }
 
   function toast(msg) {
     toastEl.textContent = msg; toastEl.classList.add("show");
@@ -576,9 +1017,21 @@ svg { display: block; flex-shrink: 0; }
     el.innerHTML =
       '<div class="think">' + (m.stopped ? "Stopped thinking" : m.magic ? "Thought for 0s" : "Thought for " + (m.secs || 3) + "s") + "</div>" +
       '<div class="content">' + paras(m.text) + "</div>";
+    if (m.next && m.next.length) el.append(buildFollowups(m.next));
     if (m.chip) el.append(buildChip());
     el.append(buildActions(index));
     return el;
+  }
+
+  function buildFollowups(next) {
+    const wrap = document.createElement("div"); wrap.className = "fu";
+    for (const f of next) {
+      const btn = document.createElement("button"); btn.className = "fu-btn"; btn.type = "button";
+      btn.innerHTML = ICONS.arrow + "<span>" + esc(f.label) + "</span>";
+      btn.addEventListener("click", () => { if (!stream) send(f.label, { node: f.to }); });
+      wrap.append(btn);
+    }
+    return wrap;
   }
 
   function buildChip() {
@@ -633,7 +1086,7 @@ svg { display: block; flex-shrink: 0; }
     if (activeId === id) newChat(); else renderHistory();
   }
 
-  function send(text) {
+  function send(text, opts) {
     text = text.trim();
     if (!text || stream) return;
     let c = active();
@@ -643,13 +1096,14 @@ svg { display: block; flex-shrink: 0; }
     }
     const wasEmpty = !c.messages.length;
     const userMsg = { role: "user", text };
+    if (opts && opts.node) userMsg.node = opts.node;
     c.messages.push(userMsg); c.updated = Date.now(); save();
     if (wasEmpty) { app.classList.remove("empty"); messagesEl.innerHTML = ""; }
     messagesEl.append(buildMsg(userMsg, c.messages.length - 1));
     renderHistory();
     input.value = ""; autosize(); updateSend();
     toBottom();
-    answer(c, text, 0);
+    answer(c, text, 0, userMsg.node);
   }
 
   function regenerate(index) {
@@ -661,13 +1115,20 @@ svg { display: block; flex-shrink: 0; }
     const variant = (c.messages[index].variant || 0) + 1;
     c.messages.splice(index); save();
     renderThread();
-    answer(c, c.messages[qi].text, variant);
+    answer(c, c.messages[qi].text, variant, c.messages[qi].node);
   }
 
-  function answer(c, question, variant) {
-    const r = respond(question, variant);
-    const secs = r.magic ? 0 : 2 + (hash(question + variant) % 7);
-    const msg = { role: "assistant", text: r.text, chip: r.chip, magic: !!r.magic, variant, secs };
+  function context(c, forced) {
+    const prior = c.messages.filter(m => m.role === "assistant");
+    const last = prior[prior.length - 1];
+    return { forced, lastNext: last && last.next, topics: prior.map(m => m.topic).filter(Boolean) };
+  }
+
+  function answer(c, question, variant, forced) {
+    const r = respond(question, variant, context(c, forced));
+    const secs = r.magic ? 0 : Math.min(14, 2 + Math.round(r.text.length / 160) + (hash(question + variant) % 3));
+    const msg = { role: "assistant", text: r.text, chip: r.chip, magic: !!r.magic, variant, secs,
+                  next: r.next || [], node: r.node || null, topic: r.topic || null };
 
     const el = document.createElement("div");
     el.className = "msg assistant last" + (r.magic ? " magic" : "");
@@ -685,7 +1146,7 @@ svg { display: block; flex-shrink: 0; }
       if (cancelled && i < tokens.length) {
         // Stopped mid-answer: keep what streamed, and still offer the real question.
         msg.text = i === 0 ? "(Stopped. But you know what you were going to ask.)" : tokens.slice(0, i).join("").trim();
-        msg.chip = true; msg.magic = false; msg.stopped = i === 0;
+        msg.chip = true; msg.magic = false; msg.stopped = i === 0; msg.next = [];
       }
       c.messages.push(msg); c.updated = Date.now(); save();
       const stick = nearBottom();
@@ -702,9 +1163,10 @@ svg { display: block; flex-shrink: 0; }
       think.textContent = r.magic ? "Thought for 0s" : "Thought for " + secs + "s";
       timer = setInterval(() => {
         const stick = nearBottom();
-        i = Math.min(tokens.length, i + 1);
+        i = Math.min(tokens.length, i + (tokens.length > 90 ? 3 : tokens.length > 45 ? 2 : 1));
         content.innerHTML = paras(tokens.slice(0, i).join("")) ;
-        const last = content.lastElementChild;
+        let last = content.lastElementChild;
+        if (last && (last.tagName === "UL" || last.tagName === "OL")) last = last.lastElementChild;
         if (last && i < tokens.length) last.insertAdjacentHTML("beforeend", '<span class="cursor"></span>');
         if (stick) toBottom();
         if (i >= tokens.length) finish();
