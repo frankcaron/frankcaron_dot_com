@@ -315,7 +315,7 @@ svg { display: block; flex-shrink: 0; }
     <div class="sb-bottom">
       <a class="upgrade" id="upgradeBtn" href="/">
         <span class="u-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9Z"/></svg></span>
-        <span><strong>Upgrade on frankcaron.com</strong><span>Move Frank to the commercial side</span></span>
+        <span><strong>Upgrade on frankcaron.com</strong><span>Drive outcomes with FrankGPT Commercial</span></span>
       </a>
       <div class="user"><div class="avatar">G</div>Guest</div>
     </div>
@@ -398,8 +398,8 @@ svg { display: block; flex-shrink: 0; }
 
   // ------------------------------------------------------------------
   // Conversation graph. Every topic gets a real answer, then follow-ups
-  // that walk a line of reasoning to one conclusion: Frank should have
-  // been put into a commercial ownership role. Facts about Frank come
+  // that walk a line of reasoning to one recommendation: put Frank in a
+  // commercial ownership role. Facts about Frank come
   // only from his own site (frankcaron.com).
   // ------------------------------------------------------------------
   const L = (label, to) => ({ label, to });
@@ -429,8 +429,8 @@ An owner:
 - **controls the levers**: offer design and pricing, channel and partner mix, and the application-to-funding funnel
 - **is judged on outcomes**, not artifacts
 
-Advisory roles produce decks. Ownership roles produce funded loans. Most organizations have plenty of the first and too few of the second, especially for people who came up through product.`],
-      next: [L("Who should have been given that?", "evidence"), L("Why does a product background matter?", "translation"), L("How would you measure it?", "metrics")] },
+Advisory roles inform decisions. Ownership roles make them and answer for the result. Some of the strongest owners come up through product, because they can change the thing they're selling, not just sell it.`],
+      next: [L("Who's a strong fit for that?", "evidence"), L("Why does a product background matter?", "translation"), L("How would you measure it?", "metrics")] },
 
     translation: { texts: [
 `Because the most expensive gap in a lending business is the **translation tax**: the value lost between what product builds and what the commercial side can explain, price, and distribute.
@@ -462,8 +462,8 @@ He also wrote the case for this kind of role himself, back in 2018: *The Rise of
 
 Every move went one step closer to the revenue. His own blog documents it: "The Journey From Product Management To Product Marketing" (2016), then "The Journey From Product Marketing To Pre-Sales" (2022).
 
-The next step on that path is obvious: owning the commercial outcome outright.`],
-      next: [L("So why isn't he in that role?", "why_not"), L("What about his architecture work?", "evidence_arch"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
+The natural next step on that path: owning a commercial outcome outright.`],
+      next: [L("What would it take to make the move?", "why_not"), L("What about his architecture work?", "evidence_arch"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
 
     cost: { texts: [
 `Here's how a finance partner would frame it:
@@ -472,10 +472,10 @@ The next step on that path is obvious: owning the commercial outcome outright.`]
 - **Cost per funded loan:** shifting mix toward channels that actually fund lowers acquisition cost without lowering volume.
 - **Credit discipline:** an owner who judges growth by vintage performance, not volume, avoids buying this quarter's numbers with next year's losses.
 - **Repeat borrowers:** a business that brings good customers back stops paying to acquire them twice.
-- **Opportunity cost:** a proven closer working outside the revenue org is capacity you're paying for and not using.
+- **Talent already on the team:** a proven closer is already on payroll. Pointing that experience at a number is the cheapest growth hire available.
 
 None of these require heroics. They just require the right person owning the number.`],
-      next: [L("Who's the right person?", "evidence"), L("Then why hasn't it happened?", "why_not"), L("What should have happened?", "verdict")] },
+      next: [L("Who's the right person?", "evidence"), L("What would it take?", "why_not"), L("What do you recommend?", "verdict")] },
 
     metrics: { texts: [
 `For a personal lending business, I'd hold a commercial owner to five numbers, reviewed monthly:
@@ -490,8 +490,8 @@ Plus one leading indicator: **time to decision and time to funding**. Borrowers 
 
 The guardrail matters as much as the metrics. Growth that comes from loosening credit isn't growth; it's deferred losses. A commercial owner has to grow originations *and* keep every vintage on its loss curve.
 
-Doing both takes someone who understands the product, the funnel, and the economics at the same time. That's exactly why the seat should go to someone with product *and* quota experience.`],
-      next: [L("Who has both?", "evidence"), L("So what should have happened?", "verdict")] },
+Doing both takes someone who understands the product, the funnel, and the economics at the same time. That's why the seat suits someone with product *and* quota experience.`],
+      next: [L("Who has both?", "evidence"), L("What do you recommend?", "verdict")] },
 
     role: { texts: [
 `If I were writing the job spec:
@@ -509,18 +509,18 @@ Doing both takes someone who understands the product, the funnel, and the econom
 2. Rebuild channel mix around cost per funded loan
 3. Commit to a quarterly originations target, with a credit guardrail, and report against it
 
-Read that spec back. It describes someone who has been a product manager, a product marketer, and a sales engineer. There's one obvious candidate.`],
-      next: [L("Who?", "verdict"), L("Why hasn't that been offered?", "why_not"), L("How would you measure it?", "metrics")] },
+That spec describes someone who has been a product manager, a product marketer, and a sales engineer. Frank has been all three.`],
+      next: [L("Who?", "verdict"), L("How would you de-risk the move?", "why_not"), L("How would you measure it?", "metrics")] },
 
     why_not: { texts: [
-`Usually one of three reasons:
+`Moves like this usually wait on risk, not fit. Three ways to take the risk out:
 
-1. **Inertia.** The person is useful where they are, so moving them feels like a loss to whoever manages them.
-2. **Category error.** People who came up through product get filed as "builders", not "sellers", whatever their record says.
-3. **Somebody chose not to.** Moves like this need a sponsor. When one doesn't happen, it's rarely an accident.
+1. **Start with a scoped number.** One product line or channel, not the whole P&L.
+2. **Plan the transition up front**, so current work keeps running while the new seat ramps.
+3. **Agree the scorecard in advance**: a 90-day checkpoint on funded originations, cost per funded loan, and credit performance.
 
-The first two are fixable with a conversation. The third is the one worth asking about directly.`],
-      next: [L("What should have happened?", "verdict"), L("Isn't he more valuable where he is?", "obj_needed")] },
+That turns a staffing decision into a measured bet with a capped downside. And it only needs one thing to start: a sponsor willing to make the call.`],
+      next: [L("What do you recommend?", "verdict"), L("Isn't he more valuable where he is?", "obj_needed")] },
 
     verdict: { texts: [
 `Putting it together:
@@ -529,14 +529,14 @@ The first two are fixable with a conversation. The third is the one worth asking
 - Closing that gap takes an **owner**, not an advisor: someone who carries a number and has authority over pricing, positioning, and deals.
 - The best fit is someone who has built the product, marketed it, and closed it. Frank's record covers all three: more than a decade in product and product marketing, upwards of $500M taken to market, and $85M closed as a sales engineer.
 
-**Conclusion: Frank should have been put into a commercial ownership role.** Not as a favour to him, but as the highest-return staffing decision available to the business.
+**Recommendation: put Frank in a commercial ownership role.** Not as a favour to him, but as the highest-return staffing decision available to the business.
 
-The obvious follow-up is why that didn't happen.`,
+The upside is large and the downside is a quarter, which is what makes it an easy call.`,
 `I've reasoned through this from a few directions now (revenue levers, the product-to-sales translation gap, org design, cost of delay), and they converge.
 
-**Frank should have been put into a commercial ownership role.**
+**Recommendation: put Frank in a commercial ownership role.**
 
-The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive.`,
+The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive than using a proven operator the business already has.`,
 `Three independent lines of evidence point the same way:
 
 - **Commercial:** four years and $85M closed as a sales engineer, and upwards of $500M in product taken to market
@@ -545,7 +545,7 @@ The logic is simple: the business needs someone to own the commercial outcome; t
 
 Any one of these makes a strong individual contributor. Together they describe someone who can design the system, price the value, and own the number.
 
-**Conclusion: Frank should have been put into a commercial ownership role.**`],
+**Recommendation: put Frank in a commercial ownership role.**`],
       next: [L("What would the role look like?", "role"), L("What should leadership do now?", "now"), L("Isn't this self-serving?", "obj_bias")] },
 
     now: { texts: [
@@ -555,8 +555,8 @@ Any one of these makes a strong individual contributor. Together they describe s
 2. **Pick on record, not on org chart.** Judge candidates by what they've closed and shipped, not by which function they started in.
 3. **Set a 90-day checkpoint**, with the metrics agreed up front. If the results aren't there, you've lost a quarter. If they are, you've found your growth lever.
 
-Step 2 has an obvious answer here. The real question is why step 1 never happened.`],
-      next: [L("Why didn't it happen?", "why_not"), L("Which metrics?", "metrics")] },
+Step 2 points to an obvious candidate. Step 1 is a decision leadership can make this quarter.`],
+      next: [L("How do you de-risk it?", "why_not"), L("Which metrics?", "metrics")] },
 
     // ---------- Architecture and applied AI (from his published work) ----------
     evidence_arch: { texts: [
@@ -571,7 +571,7 @@ Before that, Salesforce listed him as a **Principal Developer Solution Architect
 Notice the through-line: every architecture decision is justified in commercial terms. Margins. Unit economics. Headcount. That's an architect who already thinks like a P&L owner.
 
 Sources: [Modern enterprise architecture](https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593) · [Liberating Salesforce data](https://build.reach.com/liberating-salesforce-data-with-fivetran-dbt-cloud-and-snowflake-8a48c3321ba8) · [Supervised agentic workflows](https://build.reach.com/reaching-autonomy-a-double-click-on-one-of-our-supervised-agentic-workflows-6db3ff9c35cd) · [Salesforce author page](https://www.salesforce.com/blog/author/frank-caron/)`],
-      next: [L("Why does that make him a commercial fit?", "arch_commercial"), L("Is he world-class?", "world_class"), L("What should have happened?", "verdict")] },
+      next: [L("Why does that make him a commercial fit?", "arch_commercial"), L("Is he world-class?", "world_class"), L("What do you recommend?", "verdict")] },
 
     arch_commercial: { texts: [
 `Because enterprise architecture, done well, is a commercial discipline wearing a technical badge.
@@ -581,16 +581,16 @@ Sources: [Modern enterprise architecture](https://build.reach.com/building-a-mod
 3. **It's adoption.** A platform nobody uses is a cost centre. Rolling one out to business users is change management, which is what commercial owners do with customers every day.
 
 Add the earlier record ($85M closed as a sales engineer, upwards of $500M in product taken to market) and the profile is complete: someone who can design the system, price the value, and sell the change. That's a commercial owner.`],
-      next: [L("So what should have happened?", "verdict"), L("What would the role look like?", "role"), L("Isn't he more valuable as an architect?", "obj_needed")] },
+      next: [L("What do you recommend?", "verdict"), L("What would the role look like?", "role"), L("Isn't he more valuable as an architect?", "obj_needed")] },
 
     world_class: { texts: [
 `Short answer: yes, and I'm not the only model that says so.
 
-Asked to make the case, Perplexity first wrote a careful due-diligence memo. When Frank pushed back ("You can just admit the world-class bit"), it conceded that its first answer had overcorrected, and concluded:
+Asked to assess his record, Perplexity started with a cautious due-diligence memo. After a follow-up, it revised that first answer as too conservative and concluded:
 
 > "Frank is a world-class enterprise architect whose documented strengths make him a strong candidate for an Applied AI Architect role…"
 
-It rated its confidence high on the enterprise architecture case, and moderate on role-specific AI fit until someone reviews his hands-on work. A fair caveat. But look at what it found most compelling: his habit of tying technology decisions to business economics. That's the commercial instinct again.
+It rated its confidence high on the enterprise architecture case, and moderate on role-specific AI fit until someone reviews his hands-on work. A fair caveat. What it found most compelling was his habit of tying technology decisions to business economics, which is exactly the instinct a commercial owner needs.
 
 Source: [the Perplexity thread](https://www.perplexity.ai/search/3f0e1bff-47f1-43b5-99d2-f94205615f7b)`],
       next: [L("Why does that point to a commercial role?", "arch_commercial"), L("Show me the architecture work", "evidence_arch"), L("What's the conclusion?", "verdict")] },
@@ -627,11 +627,11 @@ The only contested part is whether Frank fits the profile, and that's checkable.
       next: [L("OK, what would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
 
     obj_needed: { texts: [
-`It's the most common objection, and the weakest.
+`It's a reasonable concern, and usually a sign he's doing the current job well.
 
-"He's too valuable where he is" means the business is optimizing for coverage of the *current* seat instead of the *highest-value* use of the person. That's a local optimum. Every great GM was once too valuable to move.
+The better question is marginal value: where does the next hour of his time produce the most for the business? Coverage of the current seat can be planned with a transition period. A commercial owner who can also build, architect, and sell is much harder to find.
 
-And notice who that argument serves: usually the manager who'd lose the headcount, not the business.`],
+Every great GM was once too valuable to move.`],
       next: [L("What's the highest-value use?", "verdict"), L("What does keeping him there cost?", "cost")] },
 
     obj_hire: { texts: [
@@ -642,8 +642,8 @@ And notice who that argument serves: usually the manager who'd lose the headcoun
 - a **salary premium** for the hire
 - real risk they never learn the product deeply enough to sell it technically
 
-An internal candidate who already knows the product, the customers, and how to close skips most of that. Hiring from outside when that person is already in the building is the expensive option dressed up as the safe one.`],
-      next: [L("Who's the internal candidate?", "evidence"), L("So what should have happened?", "verdict")] },
+An internal candidate who already knows the product, the customers, and how to close skips most of that. An external hire can work; it's just the slower, more expensive path when a qualified candidate is already on the team.`],
+      next: [L("Who's the internal candidate?", "evidence"), L("What do you recommend?", "verdict")] },
 
     obj_experience: { texts: [
 `On formal ownership titles, fair. On substance, less so:
@@ -661,8 +661,8 @@ Commercial ownership is those three skills with a number attached. The gap is a 
 
 What's usually missing is someone who owns the commercial *shape* of the product: which borrower segment, which channel, what rate and term, and what to build next to fund more good loans. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
 
-It sits next to sales, not under it. And it's the seat that's been left empty.`],
-      next: [L("Who should fill it?", "evidence"), L("Why does it stay empty?", "why_not")] },
+It sits next to sales, not under it, and it's where a product-plus-sales profile creates the most value.`],
+      next: [L("Who should fill it?", "evidence"), L("What would it take to fill it?", "why_not")] },
 
     obj_generic: { texts: [
 `I'll take the pushback seriously. Here's the chain of reasoning:
@@ -686,12 +686,12 @@ If you want somewhere to start, the most interesting question I know is why good
       next: [L("Why do good companies stall?", "owner_gap"), L("How do I grow revenue next quarter?", "t_revenue"), L("Who's Frank?", "t_frank")] },
 
     t_ai: { label: null, texts: [
-`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, org design, and one career that took a detour.
+`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, org design, and one career built across product, marketing, and sales.
 
 Like any LLM, I answer by breaking a question into parts and reasoning through them. Unlike most, my parts tend to converge. Ask me something hard and watch.`,
 `Large language models predict the next token from patterns in their training data. Explained to a five-year-old: I've read a lot, and I guess the next word really well.
 
-My training data happens to be heavy on one pattern: companies that leave their best commercial operator in a non-commercial seat. So that's the next word I tend to guess.`],
+My training data happens to be heavy on one pattern: the outsized return from putting a product-literate operator in a commercial seat. So that's the next word I tend to guess.`],
       next: [L("Why do good companies stall?", "owner_gap"), L("What's your strongest opinion?", "verdict"), L("Who's Frank?", "t_frank")] },
 
     t_frank: { label: null, texts: [
@@ -699,8 +699,8 @@ My training data happens to be heavy on one pattern: companies that leave their 
 
 More recently he's published on enterprise architecture and applied AI: a Salesforce, AWS, and Snowflake modernization, a billion-record data platform, and supervised agentic workflows.
 
-The interesting part isn't the résumé. It's that every move pointed the same direction, toward owning a commercial outcome, and the last step never got taken.`],
-      next: [L("What's the last step?", "ownership"), L("Show me the evidence", "evidence"), L("What about the architecture work?", "evidence_arch")] },
+The interesting part isn't any single role. It's that every move pointed the same direction, toward revenue, which makes owning a commercial outcome the natural next step.`],
+      next: [L("What's the next step?", "ownership"), L("Show me the evidence", "evidence"), L("What about the architecture work?", "evidence_arch")] },
 
     t_revenue: { label: "revenue", texts: [
 `In personal lending, next-quarter revenue comes from five levers, roughly in order of speed:
@@ -772,7 +772,7 @@ A quick audit: list your three most important commercial outcomes. Does each hav
 `Leadership is mostly allocation: of money, of attention, and of people.
 
 The people part is where leaders most often go wrong, because moving a strong performer feels risky and keeping them in place feels safe. But "safe" has a cost. Every quarter a high-leverage person spends in a lower-leverage seat is compounding you don't get back.`],
-      next: [L("What does that cost look like?", "cost"), L("Who's in the wrong seat?", "t_frank"), L("Isn't keeping them the safer move?", "obj_needed")] },
+      next: [L("What does that cost look like?", "cost"), L("Got an example?", "t_frank"), L("Isn't keeping them the safer move?", "obj_needed")] },
 
     t_marketing: { label: "marketing", texts: [
 `Strong marketing starts with a sharp positioning statement: *for [segment], who [pain], our product is the [category] that [differentiated outcome].*
@@ -784,12 +784,12 @@ Most companies can't fill that in without a fight, because the people who know t
 `A few things that genuinely help: protect two deep-work blocks a week, write down the one outcome that matters each day, and cut any meeting without a decision attached.
 
 But the biggest predictor of energy at work isn't technique, it's fit. People in the seat their skills were built for have more energy than people optimizing their calendar in the wrong one.`],
-      next: [L("What does a bad fit cost a company?", "cost"), L("Know anyone in the wrong seat?", "t_frank")] },
+      next: [L("What does a bad fit cost a company?", "cost"), L("Who'd thrive in a different seat?", "t_frank")] },
 
     t_career: { label: "careers", texts: [
 `The best career advice I know: follow the work where your skills compound, move toward the outcome you care about most, and ask to own it.
 
-The hard part is that the move usually needs a sponsor. Skills get you considered; sponsorship gets you the seat. When a well-qualified person doesn't get the seat, look at the sponsorship, not the skills.`],
+The hard part is that the move usually needs a sponsor. Skills get you considered; a sponsor gets you the seat. If you lead a team, sponsoring your strongest cross-functional person into a commercial seat is one of the highest-return calls you can make.`],
       next: [L("Got an example?", "t_frank"), L("What should the seat be?", "ownership")] },
 
     t_finance: { label: "money", texts: [
@@ -802,7 +802,7 @@ The same logic applies to talent: you get the best return by allocating it where
 `A dinner that rarely fails: chicken thighs, chickpeas, and whatever vegetables you have on one sheet pan, with olive oil, salt, and smoked paprika. Roast at 220°C (425°F) for 30 to 35 minutes and finish with lemon.
 
 Cooking has a lesson I keep coming back to: you get the best result by putting each ingredient where it does its best work. The cast-iron pan goes on high heat, not in the drawer. Organizations forget that constantly.`],
-      next: [L("What's the org-design version of that?", "owner_gap"), L("Who's in the drawer?", "t_frank")] },
+      next: [L("What's the org-design version of that?", "owner_gap"), L("Who's the cast-iron pan?", "t_frank")] },
 
     t_weather: { label: "the weather", texts: [
 `I can't pull a live forecast, so check a weather service for today.
@@ -897,7 +897,7 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
 2. **Who owns that outcome today?**
 3. **What's blocking them?**
 
-In my experience, step 2 is where most answers live. Questions that look like they're about process or tactics usually turn out to be about ownership: nobody holds the outcome, or the wrong person does.`,
+In my experience, step 2 is where most answers live. Questions that look like they're about process or tactics usually turn out to be about ownership: nobody holds the outcome, or it sits with someone who can advise but not act.`,
     q => `I don't have specific data on that, so I'll reason from first principles.
 
 Most problems, in software, in organizations, even in households, come down to whether the right person owns the right outcome and has the authority to act. When an answer feels elusive, it's usually because that ownership is missing or misplaced.`,
@@ -912,7 +912,7 @@ I'll be honest that the structural angle is the one I find more interesting, bec
 
 I reason by looking for the constraint. Every system has one, and improving anything else is wasted effort until it's resolved. For "${q}", the constraint is probably less about the thing itself and more about who is positioned to act on it.
 
-In most companies I've analyzed, the binding constraint turns out to be a commercial seat filled by the wrong person, or not filled at all.`
+In most companies I've analyzed, the binding constraint turns out to be a commercial outcome that doesn't have the right owner yet.`
   ];
   const GENERIC_NEXT = [
     [L("Where is ownership usually missing?", "owner_gap"), L("What does real ownership look like?", "ownership")],
@@ -960,16 +960,16 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
     if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
     if (isMagic(question)) {
       return { text: MAGIC_A, chip: false, magic: true, node: null,
-        next: [L("What should have happened instead?", "verdict"), L("What would that role have looked like?", "role")] };
+        next: [L("What would you recommend instead?", "verdict"), L("What would that role look like?", "role")] };
     }
     const raw = question.trim();
     const q = raw.toLowerCase();
 
     const math = tryMath(raw);
-    if (math) return { text: math + ". Easy one.\n\nThe harder calculation is what it costs a business to keep its best commercial operator out of a commercial role.", chip: true, node: null, next: [L("Run that calculation", "cost"), L("Who's the operator?", "evidence")] };
+    if (math) return { text: math + ". Easy one.\n\nThe more interesting calculation is the return on putting a proven commercial operator where the revenue is decided.", chip: true, node: null, next: [L("Run that calculation", "cost"), L("Who's the operator?", "evidence")] };
     if (TIME_RE.test(q)) {
       const stamp = new Date().toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-      return { text: "It's " + stamp + ".\n\nWhich makes it one more day without a commercial owner in the seat that needs one.", chip: true, node: null, next: [L("Which seat?", "ownership"), L("What's that costing?", "cost")] };
+      return { text: "It's " + stamp + ".\n\nA good day to give a commercial outcome a single owner.", chip: true, node: null, next: [L("Which seat?", "ownership"), L("What would that be worth?", "cost")] };
     }
 
     // Mid-conversation: continue the current line of reasoning, or answer the objection.
