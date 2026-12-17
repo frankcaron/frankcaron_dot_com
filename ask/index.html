@@ -407,16 +407,16 @@ svg { display: block; flex-shrink: 0; }
   const NODES = {
     // ---------- The argument spine ----------
     owner_gap: { texts: [
-`Here's the pattern I see in most companies that stall:
+`Here's the pattern I see in most lending businesses that stall:
 
-1. **Functions own activities, not outcomes.** Product owns the roadmap, sales owns the quota, marketing owns the leads.
-2. **The commercial outcome falls between them.** Nobody owns the full path from *what we build* to *what a customer pays for and renews*.
-3. **So the problems get misdiagnosed** as execution issues ("sales needs to sell better", "product needs to ship faster") when they're really ownership issues.
+1. **Functions own activities, not outcomes.** Product owns the application flow, marketing owns traffic, credit owns approvals, partnerships own channels.
+2. **The commercial outcome falls between them.** Nobody owns the full path from *a click* to *a funded loan that performs*.
+3. **So the problems get misdiagnosed** as execution issues ("marketing needs more volume", "credit needs to approve more") when they're really ownership issues.
 
 The fix is rarely a new process. It's putting someone who understands both sides in a seat that's accountable for the number.`,
-`Short version: companies stall when nobody owns the commercial outcome end to end.
+`Short version: lenders stall when nobody owns the commercial outcome end to end.
 
-Product ships what it thinks matters. Sales sells what it can explain. Marketing generates leads for both. Each function hits its own metrics, and the business still misses, because the outcome that matters (revenue that renews) belongs to the space *between* them.
+Marketing buys applications. Credit protects the book. Product tunes the flow. Partnerships add channels. Each function hits its own metrics, and the business still misses, because the outcome that matters (profitable loans that fund and perform) belongs to the space *between* them.
 
 The companies that break out of this usually do one thing: they give a single, product-literate person a commercial number and the authority to move it.`],
       next: [L("Who understands both sides?", "evidence"), L("What does \"accountable for the number\" mean?", "ownership"), L("Isn't that what a VP of Sales is for?", "obj_vp")] },
@@ -425,22 +425,22 @@ The companies that break out of this usually do one thing: they give a single, p
 `Commercial *ownership* is different from commercial *involvement*.
 
 An owner:
-- **carries a number**: ARR, net revenue retention, segment bookings, or a product line's P&L
-- **controls the levers**: pricing, packaging, positioning, and strategy on the deals that matter
+- **carries a number**: funded originations, risk-adjusted yield, or a product line's P&L
+- **controls the levers**: offer design and pricing, channel and partner mix, and the application-to-funding funnel
 - **is judged on outcomes**, not artifacts
 
-Advisory roles produce decks. Ownership roles produce revenue. Most organizations have plenty of the first and too few of the second, especially for people who came up through product.`],
+Advisory roles produce decks. Ownership roles produce funded loans. Most organizations have plenty of the first and too few of the second, especially for people who came up through product.`],
       next: [L("Who should have been given that?", "evidence"), L("Why does a product background matter?", "translation"), L("How would you measure it?", "metrics")] },
 
     translation: { texts: [
-`Because the most expensive gap in a software company is the **translation tax**: the value lost between what product builds and what sales can explain, price, and close.
+`Because the most expensive gap in a lending business is the **translation tax**: the value lost between what product builds and what the commercial side can explain, price, and distribute.
 
 You see it as:
-- deals that stall on "but what does it actually do for us?"
-- discounting to make up for weak positioning
-- a roadmap shaped by the loudest prospect instead of the best segment
+- borrowers who get approved and then never fund, because the offer or the flow didn't land
+- partner deals priced on volume promises instead of funded-loan economics
+- a roadmap shaped by the loudest channel instead of the best borrower segment
 
-Someone who has built the product *and* sold it removes that tax. They can scope a deal, defend a price, and bring a product insight back to the roadmap in the same week.`],
+Someone who has built the product *and* sold it removes that tax. They can negotiate a partner deal, defend a price, and bring a funnel insight back to the roadmap in the same week.`],
       next: [L("Does anyone here fit that?", "evidence"), L("What does the tax cost?", "cost")] },
 
     evidence: { texts: [
@@ -468,9 +468,10 @@ The next step on that path is obvious: owning the commercial outcome outright.`]
     cost: { texts: [
 `Here's how a finance partner would frame it:
 
-- **Win rate:** if sharper technical positioning lifts win rate even a couple of points on a healthy pipeline, that compounds every quarter.
-- **Discounting:** a price defended by someone who can articulate value means less margin given away.
-- **Retention:** customers sold on the right use case churn less, and net revenue retention is where software companies make their money.
+- **Take rate:** lifting approval-to-funded conversion even a couple of points turns acquisition spend you've already made into originations.
+- **Cost per funded loan:** shifting mix toward channels that actually fund lowers acquisition cost without lowering volume.
+- **Credit discipline:** an owner who judges growth by vintage performance, not volume, avoids buying this quarter's numbers with next year's losses.
+- **Repeat borrowers:** a business that brings good customers back stops paying to acquire them twice.
 - **Opportunity cost:** a proven closer working outside the revenue org is capacity you're paying for and not using.
 
 None of these require heroics. They just require the right person owning the number.`],
@@ -498,15 +499,15 @@ Doing both takes someone who understands the product, the funnel, and the econom
 **Title:** Commercial owner, or GM, for a segment or product line
 
 **Owns:**
-- the revenue number for that segment
-- pricing and packaging decisions
-- the most important deals, personally
+- the originations and yield number for that product line
+- offer design and pricing, inside credit's risk appetite
+- the most important channel and partner deals, personally
 - the feedback loop back into product
 
 **First 90 days:**
-1. Audit the last two quarters of losses and discounts
-2. Rebuild the pitch around the three use cases that actually close
-3. Commit to a quarterly revenue target and report against it
+1. Map where approved borrowers drop out before funding, by channel
+2. Rebuild channel mix around cost per funded loan
+3. Commit to a quarterly originations target, with a credit guardrail, and report against it
 
 Read that spec back. It describes someone who has been a product manager, a product marketer, and a sales engineer. There's one obvious candidate.`],
       next: [L("Who?", "verdict"), L("Why hasn't that been offered?", "why_not"), L("How would you measure it?", "metrics")] },
@@ -656,9 +657,9 @@ Commercial ownership is those three skills with a number attached. The gap is a 
       next: [L("What would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
 
     obj_vp: { texts: [
-`A VP of Sales owns *selling*: converting the pipeline they're given.
+`A VP of Sales owns *selling*: closing the partners and volume they're pointed at.
 
-What's usually missing is someone who owns the commercial *shape* of the product: which segment, which use case, what price, what package, and what to build next to win more of it. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
+What's usually missing is someone who owns the commercial *shape* of the product: which borrower segment, which channel, what rate and term, and what to build next to fund more good loans. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
 
 It sits next to sales, not under it. And it's the seat that's been left empty.`],
       next: [L("Who should fill it?", "evidence"), L("Why does it stay empty?", "why_not")] },
@@ -702,21 +703,22 @@ The interesting part isn't the résumé. It's that every move pointed the same d
       next: [L("What's the last step?", "ownership"), L("Show me the evidence", "evidence"), L("What about the architecture work?", "evidence_arch")] },
 
     t_revenue: { label: "revenue", texts: [
-`Next-quarter revenue comes from four levers, roughly in order of speed:
+`In personal lending, next-quarter revenue comes from five levers, roughly in order of speed:
 
-1. **Win rate** on deals already in the pipeline
-2. **Price realization**: stop discounting what you could defend
-3. **Expansion** in existing accounts
-4. **New pipeline**, which is the slowest to show up
+1. **Convert the demand you already have.** Approval-to-funded take rate, time to decision, and document friction. Approved borrowers who never fund are the cheapest growth you'll find.
+2. **Channel mix.** Judge marketplaces, partners, and direct by *cost per funded loan*, not cost per application.
+3. **Returning borrowers.** Good past borrowers cost the least to acquire and come with known performance.
+4. **Offer design.** Rate, term, and amount ladders priced inside your risk appetite.
+5. **Credit expansion**, last: the slowest and riskiest lever, and only with vintage evidence behind it.
 
-Levers 1 to 3 share a dependency: someone who can explain the product's value in the customer's terms *and* owns the outcome. Most companies don't lack leads. They lack that owner.`,
-`Growth problems are rarely demand problems. Before you spend on new pipeline, check three things:
+Levers 1 to 4 cut across product, marketing, credit, and partnerships. Each team owns a piece of the funnel; nobody owns the funded, performing loan. That's the gap.`,
+`Growth problems in personal lending are rarely demand problems. Before you buy more applications, check three things:
 
-- **Are you losing deals you should win?** Look at your last ten losses.
-- **Are you giving away margin?** Average discount trending up is a positioning problem.
-- **Are existing customers expanding?** If not, they were probably sold the wrong use case.
+- **Where do approved borrowers drop off before funding?** That leak is revenue you've already paid to acquire.
+- **What does a funded loan cost by channel?** A cheap application from a channel that rarely funds isn't cheap.
+- **Are good borrowers coming back?** If repeat volume is flat, you're re-buying customers you already earned.
 
-All three trace back to the same gap: nobody owns the commercial outcome with enough product depth to fix it.`],
+All three trace back to the same gap: nobody owns the outcome end to end, from first click to a loan that funds and performs.`],
       next: [L("Who should own that?", "ownership"), L("What does it cost not to have one?", "cost"), L("Why do good companies stall?", "owner_gap")] },
 
     t_sales: { label: "deals", texts: [
