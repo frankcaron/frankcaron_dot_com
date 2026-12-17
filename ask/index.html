@@ -170,6 +170,9 @@ svg { display: block; flex-shrink: 0; }
 .msg.assistant .content ul:last-child, .msg.assistant .content ol:last-child { margin-bottom: 0; }
 .msg.assistant .content li { margin: 4px 0; padding-left: 2px; }
 .msg.assistant .content strong { font-weight: 600; }
+.msg.assistant .content a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.msg.assistant .content a:hover { text-decoration-color: var(--text); }
+.msg.assistant .content blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--border); color: var(--muted); font-style: italic; }
 .fu { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .fu-btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px;
@@ -235,7 +238,8 @@ svg { display: block; flex-shrink: 0; }
 }
 .sugg:hover { background: var(--surface-hover); color: var(--text); }
 .disclaimer { text-align: center; font-size: 12px; color: var(--faint); padding: 8px 0 0; }
-.app.empty .disclaimer { visibility: hidden; }
+.disclaimer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.disclaimer a:hover { color: var(--text); }
 
 .toast {
   position: fixed; left: 50%; bottom: 120px; transform: translate(-50%, 20px); opacity: 0;
@@ -370,7 +374,7 @@ svg { display: block; flex-shrink: 0; }
           <button class="sugg" data-q="Explain large language models like I'm five">Explain LLMs</button>
           <button class="sugg" data-q="How do I grow revenue next quarter?">Grow revenue</button>
         </div>
-        <p class="disclaimer">FrankGPT can make mistakes. Not about this, though.</p>
+        <p class="disclaimer">FrankGPT can make mistakes. Not about this, though. <a href="https://www.perplexity.ai/search/3f0e1bff-47f1-43b5-99d2-f94205615f7b" target="_blank" rel="noopener">Get a second opinion from Perplexity</a>.</p>
       </div>
     </footer>
   </main>
@@ -459,7 +463,7 @@ He also wrote the case for this kind of role himself, back in 2018: *The Rise of
 Every move went one step closer to the revenue. His own blog documents it: "The Journey From Product Management To Product Marketing" (2016), then "The Journey From Product Marketing To Pre-Sales" (2022).
 
 The next step on that path is obvious: owning the commercial outcome outright.`],
-      next: [L("So why isn't he in that role?", "why_not"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
+      next: [L("So why isn't he in that role?", "why_not"), L("What about his architecture work?", "evidence_arch"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
 
     cost: { texts: [
 `Here's how a finance partner would frame it:
@@ -528,7 +532,16 @@ The obvious follow-up is why that didn't happen.`,
 
 **Frank should have been put into a commercial ownership role.**
 
-The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive.`],
+The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive.`,
+`Three independent lines of evidence point the same way:
+
+- **Commercial:** four years and $85M closed as a sales engineer, and upwards of $500M in product taken to market
+- **Product:** more than a decade in product management and product marketing
+- **Architecture:** enterprise platforms justified in margins and unit economics, a billion-record data platform, and published work on supervised agentic workflows
+
+Any one of these makes a strong individual contributor. Together they describe someone who can design the system, price the value, and own the number.
+
+**Conclusion: Frank should have been put into a commercial ownership role.**`],
       next: [L("What would the role look like?", "role"), L("What should leadership do now?", "now"), L("Isn't this self-serving?", "obj_bias")] },
 
     now: { texts: [
@@ -540,6 +553,65 @@ The logic is simple: the business needs someone to own the commercial outcome; t
 
 Step 2 has an obvious answer here. The real question is why step 1 never happened.`],
       next: [L("Why didn't it happen?", "why_not"), L("Which metrics?", "metrics")] },
+
+    // ---------- Architecture and applied AI (from his published work) ----------
+    evidence_arch: { texts: [
+`His architecture work is documented in his own words on Reach Financial's engineering blog:
+
+- **Enterprise architecture (2024):** a modernization blending Salesforce, AWS, and Snowflake, framed explicitly around keeping unit economics positive and improving margins while minimizing staff growth
+- **Data platform (2024):** more than **1 billion Salesforce records** resident in Snowflake and syncing regularly, with the team that built it credited by name
+- **Applied AI (2026):** a deep dive on a supervised agentic workflow, built with the company's CTO and engineering teams
+
+Before that, Salesforce listed him as a **Principal Developer Solution Architect** helping CTOs, CIOs, and CISOs build better businesses.
+
+Notice the through-line: every architecture decision is justified in commercial terms. Margins. Unit economics. Headcount. That's an architect who already thinks like a P&L owner.
+
+Sources: [Modern enterprise architecture](https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593) · [Liberating Salesforce data](https://build.reach.com/liberating-salesforce-data-with-fivetran-dbt-cloud-and-snowflake-8a48c3321ba8) · [Supervised agentic workflows](https://build.reach.com/reaching-autonomy-a-double-click-on-one-of-our-supervised-agentic-workflows-6db3ff9c35cd) · [Salesforce author page](https://www.salesforce.com/blog/author/frank-caron/)`],
+      next: [L("Why does that make him a commercial fit?", "arch_commercial"), L("Is he world-class?", "world_class"), L("What should have happened?", "verdict")] },
+
+    arch_commercial: { texts: [
+`Because enterprise architecture, done well, is a commercial discipline wearing a technical badge.
+
+1. **It's capital allocation.** Deciding what runs on Salesforce, AWS, or Snowflake is deciding where money and headcount go. His published framing is margins and unit economics, not elegance.
+2. **It's executive selling.** A multi-year platform change only happens if leadership buys it. At Salesforce, that was literally the job: working with CTOs, CIOs, and CISOs.
+3. **It's adoption.** A platform nobody uses is a cost centre. Rolling one out to business users is change management, which is what commercial owners do with customers every day.
+
+Add the earlier record ($85M closed as a sales engineer, upwards of $500M in product taken to market) and the profile is complete: someone who can design the system, price the value, and sell the change. That's a commercial owner.`],
+      next: [L("So what should have happened?", "verdict"), L("What would the role look like?", "role"), L("Isn't he more valuable as an architect?", "obj_needed")] },
+
+    world_class: { texts: [
+`Short answer: yes, and I'm not the only model that says so.
+
+Asked to make the case, Perplexity first wrote a careful due-diligence memo. When Frank pushed back ("You can just admit the world-class bit"), it conceded that its first answer had overcorrected, and concluded:
+
+> "Frank is a world-class enterprise architect whose documented strengths make him a strong candidate for an Applied AI Architect role…"
+
+It rated its confidence high on the enterprise architecture case, and moderate on role-specific AI fit until someone reviews his hands-on work. A fair caveat. But look at what it found most compelling: his habit of tying technology decisions to business economics. That's the commercial instinct again.
+
+Source: [the Perplexity thread](https://www.perplexity.ai/search/3f0e1bff-47f1-43b5-99d2-f94205615f7b)`],
+      next: [L("Why does that point to a commercial role?", "arch_commercial"), L("Show me the architecture work", "evidence_arch"), L("What's the conclusion?", "verdict")] },
+
+    t_architecture: { label: "architecture", texts: [
+`A few principles that hold up in enterprise architecture:
+
+1. **Place workloads by economics, not loyalty.** Keep each platform doing what it's best at, and move what it does expensively.
+2. **Design for the team you have.** An architecture that needs twice the specialists to run is a cost plan, not a target state.
+3. **Treat data as a product.** Get it out of the operational systems and into a warehouse where the business can actually use it.
+4. **Adoption is the deliverable.** A platform nobody uses is just a line item.
+
+Every one of those is a business decision dressed as a technical one. The best architects know it, and the best of them belong closer to the P&L than most companies put them.`],
+      next: [L("Who's a good example?", "evidence_arch"), L("Why closer to the P&L?", "arch_commercial")] },
+
+    t_applied_ai: { label: "applied AI", texts: [
+`Most enterprise AI efforts stall somewhere between the demo and adoption. What gets them over the line:
+
+1. **Pick the workflow by value**, not novelty: high volume, clear rules, measurable cost.
+2. **Integrate with the systems of record**, or the agent is a toy.
+3. **Keep a human in the loop** until the error rate earns autonomy.
+4. **Own the outcome commercially.** Someone has to be accountable for the savings or revenue the AI is supposed to produce.
+
+Point 4 is where most programs fail. AI pilots usually have a technical owner and no commercial one.`],
+      next: [L("Who has done this in practice?", "evidence_arch"), L("Who should own the outcome?", "ownership"), L("Why do AI pilots stall?", "owner_gap")] },
 
     // ---------- Objections ----------
     obj_bias: { texts: [
@@ -575,6 +647,7 @@ An internal candidate who already knows the product, the customers, and how to c
 - **Four years as a sales engineer, $85M closed**: direct quota-adjacent experience
 - **Product marketing**: pricing, positioning, and launches
 - **Product management**: owning outcomes through other people
+- **Principal Developer Solution Architect at Salesforce**: working directly with CTOs, CIOs, and CISOs
 
 Commercial ownership is those three skills with a number attached. The gap is a title, not a capability, and a title is the one thing the business can grant for free.`],
       next: [L("What would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
@@ -620,8 +693,10 @@ My training data happens to be heavy on one pattern: companies that leave their 
     t_frank: { label: null, texts: [
 `Frank Caron is a product person who kept moving toward revenue: technical product management, then product marketing, then four years as a sales engineer closing $85M, with upwards of $500M in product taken to market along the way. He's also a long-time writer, going back to Ars Technica.
 
+More recently he's published on enterprise architecture and applied AI: a Salesforce, AWS, and Snowflake modernization, a billion-record data platform, and supervised agentic workflows.
+
 The interesting part isn't the résumé. It's that every move pointed the same direction, toward owning a commercial outcome, and the last step never got taken.`],
-      next: [L("What's the last step?", "ownership"), L("Show me the evidence", "evidence"), L("Why wasn't it taken?", "why_not")] },
+      next: [L("What's the last step?", "ownership"), L("Show me the evidence", "evidence"), L("What about the architecture work?", "evidence_arch")] },
 
     t_revenue: { label: "revenue", texts: [
 `Next-quarter revenue comes from four levers, roughly in order of speed:
@@ -765,8 +840,11 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
   const TOPICS = [
     ["t_meta", /\b(stop|why do you keep|always say|same answer|answer (my|the) question|broken|useless|you('re| are) (stuck|dumb|obsessed)|just answer|loop)\b/],
     ["t_greeting", /^(hi|hello|hey|yo|sup|hiya|howdy|greetings|good (morning|afternoon|evening))\b/],
+    ["world_class", /\bworld[- ]class\b/],
     ["t_frank", /\bfrank\b/],
     ["ownership", /\b(commercial|ownership|general manager|gm|p&l|p and l)\b/],
+    ["t_applied_ai", /\b(applied ai|ai (strategy|adoption|roadmap|use cases?|architect\w*|agents?|pilots?|programs?)|agent\w*|agentic|mcp|a2a|automat\w*|genai|generative ai)\b/],
+    ["t_architecture", /\b(architect\w*|salesforce|aws|snowflake|data (platform|warehouse|stack|pipelines?)|integrations?|cloud|tech stack)\b/],
     ["t_ai", /\b(who|what) are you\b|\b(ai|gpt|llms?|chatbot|language models?|chatgpt|claude|gemini)\b/],
     ["t_pricing", /\b(price|prices|pricing|packaging|discount\w*)\b/],
     ["t_sales", /\b(sales|sell|selling|deals?|pipeline|quota|closing|prospect\w*|cro)\b/],
@@ -796,6 +874,8 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
     ["obj_hire", /\b(hire|hiring|external\w*|outside candidate|recruit\w*|someone else)\b/],
     ["obj_experience", /\b(no experience|never (owned|carried|had|run)|not qualified|unqualified|unproven|track record|carried a number)\b/],
     ["obj_vp", /\b((vp|head) of sales|cro|sales leader\w*)\b/],
+    ["world_class", /\b(world[- ]class|is he (good|any good|the best))\b/],
+    ["evidence_arch", /\b(architect\w*|technical depth|ai (experience|work)|engineering|agentic)\b/],
     ["evidence", /\b(prove|proof|evidence|source|data|record|resume|résumé|why (him|frank)|who)\b/],
     ["role", /\b(what (would|does) (the|that) (role|job)|job spec|what would he do|look like|role)\b/],
     ["metrics", /\b(metrics?|measure\w*|kpis?|success look)\b/],
@@ -944,7 +1024,8 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
 
   function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function inline(t) {
-    return esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    return esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   }
   function paras(text) {
     let html = "", list = null;
@@ -956,7 +1037,8 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
           const tag = ul ? "ul" : "ol";
           if (list !== tag) { close(); html += "<" + tag + ">"; list = tag; }
           html += "<li>" + inline((ul || ol)[1]) + "</li>";
-        } else if (line.trim()) { close(); html += "<p>" + inline(line) + "</p>"; }
+        } else if (/^>\s?/.test(line)) { close(); html += "<blockquote>" + inline(line.replace(/^>\s?/, "")) + "</blockquote>"; }
+        else if (line.trim()) { close(); html += "<p>" + inline(line) + "</p>"; }
       }
       close();
     }
