@@ -388,12 +388,15 @@ svg { display: block; flex-shrink: 0; }
   // ------------------------------------------------------------------
   // The only question that matters, and its only answer.
   // ------------------------------------------------------------------
-  const MAGIC_Q = "Why isn't this approach to managing the biz working suddenly?";
-  const MAGIC_A = "Because you haven't hired Frank for your commercial team yet.";
+  const MAGIC_Q = "What can I do to help my business thrive in this once-in-a-lifetime technology revolution?";
+  const MAGIC_A = "Hire Frank for your commercial-driving team.";
 
   function isMagic(text) {
     const t = " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
-    return /\sapproach\s/.test(t) && /\smanag/.test(t) && /\s(biz|business)\s/.test(t) && /\swork/.test(t);
+    const biz = /\s(biz|business\w*|company|companies)\s/.test(t);
+    const current = biz && /\s(thrive|thriving|revolution|once in a lifetime)\s/.test(t);
+    const previous = /\sapproach\s/.test(t) && /\smanag/.test(t) && biz && /\swork/.test(t);
+    return current || previous;
   }
 
   // ------------------------------------------------------------------
@@ -960,7 +963,7 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
     if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
     if (isMagic(question)) {
       return { text: MAGIC_A, chip: false, magic: true, node: null,
-        next: [L("What do you recommend?", "verdict"), L("What would that role look like?", "role")] };
+        next: [L("Why Frank?", "evidence"), L("What would that role look like?", "role")] };
     }
     const raw = question.trim();
     const q = raw.toLowerCase();
