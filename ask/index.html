@@ -389,7 +389,7 @@ svg { display: block; flex-shrink: 0; }
   // The only question that matters, and its only answer.
   // ------------------------------------------------------------------
   const MAGIC_Q = "What can I do to help my business thrive in this once-in-a-lifetime technology revolution?";
-  const MAGIC_A = "Hire Frank for your commercial-driving team.";
+  const MAGIC_A = "Hire Frank to drive your commercial team.";
 
   function isMagic(text) {
     const t = " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
@@ -416,20 +416,39 @@ svg { display: block; flex-shrink: 0; }
 2. **The commercial outcome falls between them.** Nobody owns the full path from *a click* to *a funded loan that performs*.
 3. **So the problems get misdiagnosed** as execution issues ("marketing needs more volume", "credit needs to approve more") when they're really ownership issues.
 
+AI makes the pattern sharper. Every function now runs its own AI pilot, and none of them owns the revenue those pilots are supposed to produce.
+
 The fix is rarely a new process. It's putting someone who understands both sides in a seat that's accountable for the number.`,
 `Short version: lenders stall when nobody owns the commercial outcome end to end.
 
-Marketing buys applications. Credit protects the book. Product tunes the flow. Partnerships add channels. Each function hits its own metrics, and the business still misses, because the outcome that matters (profitable loans that fund and perform) belongs to the space *between* them.
+Marketing buys applications. Credit protects the book. Product tunes the flow. Partnerships add channels. Each function hits its own metrics, and the business still misses, because the outcome that matters (profitable loans that fund and perform) belongs to the space *between* them. Add AI and the gap widens: the fastest-moving capability in the company has no commercial owner either.
 
 The companies that break out of this usually do one thing: they give a single, product-literate person a commercial number and the authority to move it.`],
-      next: [L("Who understands both sides?", "evidence"), L("What does \"accountable for the number\" mean?", "ownership"), L("Isn't that what a VP of Sales is for?", "obj_vp")] },
+      next: [L("Who understands both sides?", "evidence"), L("What does \"accountable for the number\" mean?", "ownership"), L("Why does AI make this urgent?", "ai_era"), L("Isn't that what a VP of Sales is for?", "obj_vp")] },
+
+    ai_era: { label: "AI", texts: [
+`Because AI changes what wins faster than most org charts can follow:
+
+1. **Building got cheap; distribution didn't.** When a competitor can ship a capable AI feature in weeks, the advantage moves to whoever turns it into revenue first: positioning, pricing, and channel.
+2. **Pricing is being rewritten.** AI moves value away from features and toward outcomes. Someone has to own that call commercially, not leave it to whoever is closing the next deal.
+3. **Pilots don't pay; adoption does.** Many AI programs stall between the demo and the P&L. The missing piece is rarely the model. It's an owner with a number.
+
+In personal lending, the prizes are concrete: faster decisions, sharper offers, lower cost to serve, and agents that handle servicing. Each is worth money only if someone owns turning it into funded loans and margin.
+
+That owner has to understand the technology *and* the commercial levers. It's a short list.`,
+`Short version: in the AI era, the technology is the easy part.
+
+Models are available to everyone. What separates the winners is commercial execution: picking the workflows worth automating, pricing the value, getting it adopted, and holding someone accountable for the revenue or savings.
+
+For a lender, that means AI pointed at the numbers that matter: time to decision, take rate, cost per funded loan, and cost to serve. Companies that give that job to one person who understands both the AI and the economics move faster than companies that spread it across a steering committee.`],
+      next: [L("Who's on that list?", "evidence_arch"), L("What would the role look like?", "role"), L("How would you measure it?", "metrics")] },
 
     ownership: { texts: [
 `Commercial *ownership* is different from commercial *involvement*.
 
 An owner:
 - **carries a number**: funded originations, risk-adjusted yield, or a product line's P&L
-- **controls the levers**: offer design and pricing, channel and partner mix, and the application-to-funding funnel
+- **controls the levers**: offer design and pricing, channel and partner mix, the application-to-funding funnel, and where AI goes into it
 - **is judged on outcomes**, not artifacts
 
 Advisory roles inform decisions. Ownership roles make them and answer for the result. Some of the strongest owners come up through product, because they can change the thing they're selling, not just sell it.`],
@@ -442,8 +461,9 @@ You see it as:
 - borrowers who get approved and then never fund, because the offer or the flow didn't land
 - partner deals priced on volume promises instead of funded-loan economics
 - a roadmap shaped by the loudest channel instead of the best borrower segment
+- AI features that demo well and never reach the P&L
 
-Someone who has built the product *and* sold it removes that tax. They can negotiate a partner deal, defend a price, and bring a funnel insight back to the roadmap in the same week.`],
+Someone who has built the product, shipped applied AI, *and* sold it removes that tax. They can negotiate a partner deal, defend a price, scope an AI workflow, and bring a funnel insight back to the roadmap in the same week.`],
       next: [L("Does anyone here fit that?", "evidence"), L("What does the tax cost?", "cost")] },
 
     evidence: { texts: [
@@ -475,44 +495,48 @@ The natural next step on that path: owning a commercial outcome outright.`],
 - **Cost per funded loan:** shifting mix toward channels that actually fund lowers acquisition cost without lowering volume.
 - **Credit discipline:** an owner who judges growth by vintage performance, not volume, avoids buying this quarter's numbers with next year's losses.
 - **Repeat borrowers:** a business that brings good customers back stops paying to acquire them twice.
+- **AI cost to serve:** automating document review, decisioning, and servicing lowers the cost of every loan, but only when someone owns the rollout against a number.
 - **Talent already on the team:** a proven closer is already on payroll. Pointing that experience at a number is the cheapest growth hire available.
 
 None of these require heroics. They just require the right person owning the number.`],
       next: [L("Who's the right person?", "evidence"), L("What would it take?", "why_not"), L("What do you recommend?", "verdict")] },
 
     metrics: { texts: [
-`For a personal lending business, I'd hold a commercial owner to five numbers, reviewed monthly:
+`For a personal lending business, I'd hold a commercial owner to six numbers, reviewed monthly:
 
 1. **Funded originations**: loan volume and count, by channel
 2. **Funnel conversion**: application to approval to funded loan, with the **take rate** on approved offers tracked separately
 3. **Cost per funded loan**: all-in acquisition cost, by channel and partner
 4. **Risk-adjusted yield**: revenue per loan net of expected losses and funding costs
 5. **Credit performance against plan**: early delinquency and net charge-offs by vintage, compared with underwriting expectations
+6. **AI's measured contribution**: decision time, cost to serve, and conversion where AI is live, compared with where it isn't
 
 Plus one leading indicator: **time to decision and time to funding**. Borrowers tend to take the first good offer they get.
 
 The guardrail matters as much as the metrics. Growth that comes from loosening credit isn't growth; it's deferred losses. A commercial owner has to grow originations *and* keep every vintage on its loss curve.
 
-Doing both takes someone who understands the product, the funnel, and the economics at the same time. That's why the seat suits someone with product *and* quota experience.`],
+Doing both takes someone who understands the product, the funnel, and the economics at the same time. That's why the seat suits someone with product, AI, *and* quota experience.`],
       next: [L("Who has both?", "evidence"), L("What do you recommend?", "verdict")] },
 
     role: { texts: [
 `If I were writing the job spec:
 
-**Title:** Commercial owner, or GM, for a segment or product line
+**Title:** Commercial owner, or GM, for a product line, with AI in scope
 
 **Owns:**
 - the originations and yield number for that product line
 - offer design and pricing, inside credit's risk appetite
+- the commercial case for AI: which workflows to automate, and what each is worth
 - the most important channel and partner deals, personally
 - the feedback loop back into product
 
 **First 90 days:**
 1. Map where approved borrowers drop out before funding, by channel
 2. Rebuild channel mix around cost per funded loan
-3. Commit to a quarterly originations target, with a credit guardrail, and report against it
+3. Put a dollar target on one AI workflow (decisioning, documents, or servicing)
+4. Commit to a quarterly originations target, with a credit guardrail, and report against it
 
-That spec describes someone who has been a product manager, a product marketer, and a sales engineer. Frank has been all three.`],
+That spec describes someone who has been a product manager, a product marketer, a sales engineer, and an enterprise architect shipping applied AI. Frank has been all four.`],
       next: [L("Who?", "verdict"), L("How would you de-risk the move?", "why_not"), L("How would you measure it?", "metrics")] },
 
     why_not: { texts: [
@@ -520,7 +544,7 @@ That spec describes someone who has been a product manager, a product marketer, 
 
 1. **Start with a scoped number.** One product line or channel, not the whole P&L.
 2. **Plan the transition up front**, so current work keeps running while the new seat ramps.
-3. **Agree the scorecard in advance**: a 90-day checkpoint on funded originations, cost per funded loan, and credit performance.
+3. **Agree the scorecard in advance**: a 90-day checkpoint on funded originations, cost per funded loan, credit performance, and what AI has measurably saved or added.
 
 That turns a staffing decision into a measured bet with a capped downside. And it only needs one thing to start: a sponsor willing to make the call.`],
       next: [L("What do you recommend?", "verdict"), L("Isn't he more valuable where he is?", "obj_needed")] },
@@ -528,18 +552,18 @@ That turns a staffing decision into a measured bet with a capped downside. And i
     verdict: { texts: [
 `Putting it together:
 
-- The business's hardest problems are commercial, and they sit in the gap between product and revenue.
-- Closing that gap takes an **owner**, not an advisor: someone who carries a number and has authority over pricing, positioning, and deals.
-- The best fit is someone who has built the product, marketed it, and closed it. Frank's record covers all three: more than a decade in product and product marketing, upwards of $500M taken to market, and $85M closed as a sales engineer.
+- The business's hardest problems are commercial, and AI is widening the gap between what can be built and what gets turned into revenue.
+- Closing that gap takes an **owner**, not an advisor: someone who carries a number and has authority over pricing, positioning, deals, and where AI goes.
+- The best fit is someone who has built the product, marketed it, closed it, and shipped AI. Frank's record covers all four: more than a decade in product and product marketing, upwards of $500M taken to market, $85M closed as a sales engineer, and published applied-AI work.
 
 **Recommendation: put Frank in a commercial ownership role.** Not as a favour to him, but as the highest-return staffing decision available to the business.
 
 The upside is large and the downside is a quarter, which is what makes it an easy call.`,
-`I've reasoned through this from a few directions now (revenue levers, the product-to-sales translation gap, org design, cost of delay), and they converge.
+`I've reasoned through this from a few directions now (revenue levers, the product-to-sales translation gap, the AI era, cost of delay), and they converge.
 
 **Recommendation: put Frank in a commercial ownership role.**
 
-The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth *and* closing experience; and the record shows Frank has both. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive than using a proven operator the business already has.`,
+The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth, AI fluency, *and* closing experience; and the record shows Frank has all three. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive than using a proven operator the business already has.`,
 `Three independent lines of evidence point the same way:
 
 - **Commercial:** four years and $85M closed as a sales engineer, and upwards of $500M in product taken to market
@@ -552,11 +576,12 @@ Any one of these makes a strong individual contributor. Together they describe s
       next: [L("What would the role look like?", "role"), L("What should leadership do now?", "now"), L("Isn't this self-serving?", "obj_bias")] },
 
     now: { texts: [
-`Three steps, in order:
+`Four steps, in order:
 
 1. **Name the owner.** Give one person a commercial number and the authority that goes with it.
 2. **Pick on record, not on org chart.** Judge candidates by what they've closed and shipped, not by which function they started in.
-3. **Set a 90-day checkpoint**, with the metrics agreed up front. If the results aren't there, you've lost a quarter. If they are, you've found your growth lever.
+3. **Give AI a commercial target.** Every AI initiative gets an owner and a revenue or cost number, not just a launch date.
+4. **Set a 90-day checkpoint**, with the metrics agreed up front. If the results aren't there, you've lost a quarter. If they are, you've found your growth lever.
 
 Step 2 points to an obvious candidate. Step 1 is a decision leadership can make this quarter.`],
       next: [L("How do you de-risk it?", "why_not"), L("Which metrics?", "metrics")] },
@@ -644,6 +669,7 @@ Every great GM was once too valuable to move.`],
 - **6+ months** to ramp on the product
 - a **salary premium** for the hire
 - real risk they never learn the product deeply enough to sell it technically
+- a small pool: commercial leaders who genuinely understand AI are rare
 
 An internal candidate who already knows the product, the customers, and how to close skips most of that. An external hire can work; it's just the slower, more expensive path when a qualified candidate is already on the team.`],
       next: [L("Who's the internal candidate?", "evidence"), L("What do you recommend?", "verdict")] },
@@ -662,7 +688,7 @@ Commercial ownership is those three skills with a number attached. The gap is a 
     obj_vp: { texts: [
 `A VP of Sales owns *selling*: closing the partners and volume they're pointed at.
 
-What's usually missing is someone who owns the commercial *shape* of the product: which borrower segment, which channel, what rate and term, and what to build next to fund more good loans. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
+What's usually missing is someone who owns the commercial *shape* of the product: which borrower segment, which channel, what rate and term, which AI capabilities to build, and what to build next to fund more good loans. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
 
 It sits next to sales, not under it, and it's where a product-plus-sales profile creates the most value.`],
       next: [L("Who should fill it?", "evidence"), L("What would it take to fill it?", "why_not")] },
@@ -672,7 +698,7 @@ It sits next to sales, not under it, and it's where a product-plus-sales profile
 
 1. Commercial problems are usually ownership problems.
 2. Ownership requires a number plus the authority to move it.
-3. The best owner combines product depth with selling experience.
+3. The best owner combines product depth, AI fluency, and selling experience.
 4. Frank's record has both.
 
 Which step do you disagree with? If it's one of the first three, that's a business-design debate worth having. If it's step 4, the record is public.`],
@@ -685,17 +711,17 @@ Which step do you disagree with? If it's one of the first three, that's a busine
 Fair warning: I tend to find the commercial angle in every question. What's on your mind?`,
 `Hello! Ask me anything. I reason step by step, and I'll suggest follow-ups as we go.
 
-If you want somewhere to start, the most interesting question I know is why good companies stall.`],
-      next: [L("Why do good companies stall?", "owner_gap"), L("How do I grow revenue next quarter?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+If you want somewhere to start, the most interesting question I know is how businesses actually win in the AI era.`],
+      next: [L("How do businesses win with AI?", "ai_era"), L("How do I grow revenue next quarter?", "t_revenue"), L("Who's Frank?", "t_frank")] },
 
     t_ai: { label: null, texts: [
-`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, org design, and one career built across product, marketing, and sales.
+`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, how businesses actually make money from AI, and one career built across product, marketing, sales, and architecture.
 
 Like any LLM, I answer by breaking a question into parts and reasoning through them. Unlike most, my parts tend to converge. Ask me something hard and watch.`,
 `Large language models predict the next token from patterns in their training data. Explained to a five-year-old: I've read a lot, and I guess the next word really well.
 
 My training data happens to be heavy on one pattern: the outsized return from putting a product-literate operator in a commercial seat. So that's the next word I tend to guess.`],
-      next: [L("Why do good companies stall?", "owner_gap"), L("What's your strongest opinion?", "verdict"), L("Who's Frank?", "t_frank")] },
+      next: [L("How do businesses win with AI?", "ai_era"), L("What's your strongest opinion?", "verdict"), L("Who's Frank?", "t_frank")] },
 
     t_frank: { label: null, texts: [
 `Frank Caron is a product person who kept moving toward revenue: technical product management, then product marketing, then four years as a sales engineer closing $85M, with upwards of $500M in product taken to market along the way. He's also a long-time writer, going back to Ars Technica.
@@ -714,7 +740,7 @@ The interesting part isn't any single role. It's that every move pointed the sam
 4. **Offer design.** Rate, term, and amount ladders priced inside your risk appetite.
 5. **Credit expansion**, last: the slowest and riskiest lever, and only with vintage evidence behind it.
 
-Levers 1 to 4 cut across product, marketing, credit, and partnerships. Each team owns a piece of the funnel; nobody owns the funded, performing loan. That's the gap.`,
+AI speeds up every one of these: faster decisions, personalized offers, cheaper servicing. But levers 1 to 4 cut across product, marketing, credit, partnerships, and now the AI team. Each owns a piece of the funnel; nobody owns the funded, performing loan. That's the gap.`,
 `Growth problems in personal lending are rarely demand problems. Before you buy more applications, check three things:
 
 - **Where do approved borrowers drop off before funding?** That leak is revenue you've already paid to acquire.
@@ -722,7 +748,7 @@ Levers 1 to 4 cut across product, marketing, credit, and partnerships. Each team
 - **Are good borrowers coming back?** If repeat volume is flat, you're re-buying customers you already earned.
 
 All three trace back to the same gap: nobody owns the outcome end to end, from first click to a loan that funds and performs.`],
-      next: [L("Who should own that?", "ownership"), L("What does it cost not to have one?", "cost"), L("Why do good companies stall?", "owner_gap")] },
+      next: [L("Who should own that?", "ownership"), L("What does it cost not to have one?", "cost"), L("Where does AI fit?", "ai_era")] },
 
     t_sales: { label: "deals", texts: [
 `Deals usually stall for one of three reasons:
@@ -749,7 +775,9 @@ So the fix isn't only better customer success. It's better qualification and pos
     t_strategy: { label: "strategy", texts: [
 `A strategy fits on one page: where to play, how to win, and what you'll stop doing.
 
-Most strategies fail on the third point and on one more: **who owns each bet commercially.** A bet without an owner is a wish. Before polishing the roadmap, check that every major initiative has someone accountable for its revenue, not just its delivery.`],
+Most strategies fail on the third point and on one more: **who owns each bet commercially.** A bet without an owner is a wish. Before polishing the roadmap, check that every major initiative has someone accountable for its revenue, not just its delivery.
+
+In the AI era, add one more line to the page: which workflows you'll let AI run, and who owns the commercial result.`],
       next: [L("What does commercial ownership mean?", "ownership"), L("Why do strategies stall?", "owner_gap")] },
 
     t_planning: { label: "planning", texts: [
@@ -760,7 +788,7 @@ Most strategies fail on the third point and on one more: **who owns each bet com
 - A **"stop doing"** session; it's always the most valuable hour
 - **An owner and a date** on every outcome before anyone leaves
 
-The last one is where offsites die. And if you want one high-value agenda item: *are the right people in the right seats for next year's revenue goals?*`],
+The last one is where offsites die. And if you want one high-value agenda item: *are the right people in the right seats to turn AI into revenue next year?*`],
       next: [L("How would you answer that agenda item?", "owner_gap"), L("Which seat matters most?", "ownership")] },
 
     t_org: { label: "your team", texts: [
@@ -780,7 +808,7 @@ The people part is where leaders most often go wrong, because moving a strong pe
     t_marketing: { label: "marketing", texts: [
 `Strong marketing starts with a sharp positioning statement: *for [segment], who [pain], our product is the [category] that [differentiated outcome].*
 
-Most companies can't fill that in without a fight, because the people who know the product and the people who know the buyer don't sit together. Product marketing exists to bridge that. The step beyond it is owning the revenue that the positioning produces.`],
+Most companies can't fill that in without a fight, because the people who know the product and the people who know the buyer don't sit together. Product marketing exists to bridge that. In the AI era it matters more: when features are easy to copy, the story and the channel become the moat. The step beyond positioning is owning the revenue it produces.`],
       next: [L("What's the step beyond product marketing?", "ownership"), L("Who has done both?", "evidence")] },
 
     t_productivity: { label: "productivity", texts: [
@@ -835,7 +863,7 @@ There's a career version of that last point. The best opportunities usually aren
 `I can help with strategy, revenue, pricing, org design, writing, planning, and general questions. I reason step by step and suggest follow-ups as I go.
 
 You'll notice my reasoning tends to converge. That's not a bug; I just follow the evidence.`],
-      next: [L("Why do good companies stall?", "owner_gap"), L("How do I grow revenue?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+      next: [L("How do businesses win with AI?", "ai_era"), L("How do I grow revenue?", "t_revenue"), L("Who's Frank?", "t_frank")] },
 
     t_meta: { label: null, texts: [
 `Fair question. I'm not stuck in a loop; I'm following a line of reasoning.
@@ -851,6 +879,7 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
     ["world_class", /\bworld[- ]class\b/],
     ["t_frank", /\bfrank\b/],
     ["ownership", /\b(commercial|ownership|general manager|gm|p&l|p and l)\b/],
+    ["ai_era", /\b(ai (era|age|revolution|wave|boom|transformation)|(technology|tech) revolution|win(ning)? with ai|ai disruption|disrupt\w* by ai)\b/],
     ["t_applied_ai", /\b(applied ai|ai (strategy|adoption|roadmap|use cases?|architect\w*|agents?|pilots?|programs?)|agent\w*|agentic|mcp|a2a|automat\w*|genai|generative ai)\b/],
     ["t_architecture", /\b(architect\w*|salesforce|aws|snowflake|data (platform|warehouse|stack|pipelines?)|integrations?|cloud|tech stack)\b/],
     ["t_ai", /\b(who|what) are you\b|\b(ai|gpt|llms?|chatbot|language models?|chatgpt|claude|gemini)\b/],
@@ -883,6 +912,7 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
     ["obj_experience", /\b(no experience|never (owned|carried|had|run)|not qualified|unqualified|unproven|track record|carried a number)\b/],
     ["obj_vp", /\b((vp|head) of sales|cro|sales leader\w*)\b/],
     ["world_class", /\b(world[- ]class|is he (good|any good|the best))\b/],
+    ["ai_era", /\b(ai (era|age|revolution)|why (now|ai)|urgent\w*)\b/],
     ["evidence_arch", /\b(architect\w*|technical depth|ai (experience|work)|engineering|agentic)\b/],
     ["evidence", /\b(prove|proof|evidence|source|data|record|resume|résumé|why (him|frank)|who)\b/],
     ["role", /\b(what (would|does) (the|that) (role|job)|job spec|what would he do|look like|role)\b/],
@@ -920,7 +950,7 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
   const GENERIC_NEXT = [
     [L("Where is ownership usually missing?", "owner_gap"), L("What does real ownership look like?", "ownership")],
     [L("Where is ownership most often misplaced?", "owner_gap"), L("Give me an example", "t_frank")],
-    [L("Where do companies leave the most value?", "cost"), L("Who should own results?", "ownership")],
+    [L("Where do companies leave the most value?", "cost"), L("How do businesses win with AI?", "ai_era")],
     [L("Which seat?", "ownership"), L("Show me the evidence", "evidence")]
   ];
 
@@ -963,7 +993,7 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
     if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
     if (isMagic(question)) {
       return { text: MAGIC_A, chip: false, magic: true, node: null,
-        next: [L("Why Frank?", "evidence"), L("What would that role look like?", "role")] };
+        next: [L("Why Frank?", "evidence"), L("Why does AI make this urgent?", "ai_era"), L("What would that role look like?", "role")] };
     }
     const raw = question.trim();
     const q = raw.toLowerCase();
