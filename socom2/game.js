@@ -8,7 +8,6 @@ import * as THREE from 'three';
 const TILE = 4;
 const MAP_W = 60;
 const MAP_H = 60;
-const PLAYER_HEIGHT = 1.7;
 const PLAYER_RADIUS = 0.4;
 const CAM_DIST = 6;
 const CAM_HEIGHT = 3.5;
@@ -139,12 +138,6 @@ function buildMap() {
 }
 buildMap();
 
-function isSolid(wx, wz) {
-  const tx = Math.floor(wx / TILE);
-  const tz = Math.floor(wz / TILE);
-  if (tx < 0 || tx >= MAP_W || tz < 0 || tz >= MAP_H) return true;
-  return map[tz][tx] >= 1;
-}
 function isSolidForMove(wx, wz) {
   const tx = Math.floor(wx / TILE);
   const tz = Math.floor(wz / TILE);
@@ -154,7 +147,6 @@ function isSolidForMove(wx, wz) {
 
 // --- Build 3D geometry ---
 const wallMat = new THREE.MeshStandardMaterial({ color: 0x5a5a50, roughness: 0.9 });
-const wallTopMat = new THREE.MeshStandardMaterial({ color: 0x6a6a5e, roughness: 0.85 });
 const crateMat = new THREE.MeshStandardMaterial({ color: 0x7a6040, roughness: 0.8 });
 const sandbagMat = new THREE.MeshStandardMaterial({ color: 0x6a6a4a, roughness: 0.95 });
 const floorMat = new THREE.MeshStandardMaterial({ color: 0x3a4430, roughness: 1 });
@@ -173,10 +165,6 @@ function buildScene() {
   const crateGeo = new THREE.BoxGeometry(TILE * 0.8, 1.5, TILE * 0.8);
   const sandbagGeo = new THREE.CylinderGeometry(TILE * 0.35, TILE * 0.4, 0.8, 8);
 
-  const wallMeshes = [];
-  const crateMeshes = [];
-  const sandbagMeshes = [];
-
   for (let z = 0; z < MAP_H; z++) {
     for (let x = 0; x < MAP_W; x++) {
       const wx = x * TILE + TILE / 2;
@@ -188,28 +176,24 @@ function buildScene() {
         m.castShadow = true;
         m.receiveShadow = true;
         scene.add(m);
-        wallMeshes.push(m);
       } else if (t === 2) {
         const m = new THREE.Mesh(crateGeo, crateMat);
         m.position.set(wx, 0.75, wz);
         m.castShadow = true;
         m.receiveShadow = true;
         scene.add(m);
-        crateMeshes.push(m);
       } else if (t === 3) {
         const m = new THREE.Mesh(sandbagGeo, sandbagMat);
         m.position.set(wx, 0.4, wz);
         m.castShadow = true;
         m.receiveShadow = true;
         scene.add(m);
-        sandbagMeshes.push(m);
       }
     }
   }
-  return { wallMeshes, crateMeshes, sandbagMeshes };
 }
 
-const sceneObjects = buildScene();
+buildScene();
 
 // --- Player model (simple geometric soldier) ---
 function createSoldierMesh(color) {
@@ -289,7 +273,6 @@ function dist2D(x1, z1, x2, z2) {
   const dx = x2 - x1, dz = z2 - z1;
   return Math.sqrt(dx * dx + dz * dz);
 }
-function angleTo2D(x1, z1, x2, z2) { return Math.atan2(x2 - x1, z2 - z1); }
 function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
 // Circle-vs-tile collision
@@ -474,7 +457,6 @@ let aimStickId = null, aimStartX = 0, aimStartY = 0;
 let aimStickDX = 0, aimStickDY = 0; // continuous aim stick displacement (-1 to 1)
 let touchFiring = false;
 
-const STICK_RADIUS = 60; // half of .stick-base width
 const STICK_MAX = 35;    // max thumb travel in px
 
 const touchLeft = document.getElementById('touch-left');
@@ -652,9 +634,6 @@ function showBanner(text, dur) {
   el.style.opacity = '1';
   setTimeout(() => { el.style.opacity = '0'; }, dur || 2000);
 }
-
-// --- Raycaster for shooting ---
-const raycaster = new THREE.Raycaster();
 
 // --- Bot AI ---
 function updateBot(bot, dt, now) {

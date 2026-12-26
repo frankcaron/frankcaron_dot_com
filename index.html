@@ -29,15 +29,14 @@
   <!-- Preconnect to external origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
 
   <!-- CSS -->
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <link href="css/grayscale.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome Kit -->
-  <script src="https://kit.fontawesome.com/9c80f7570c.js" crossorigin="anonymous" defer></script>
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css" rel="stylesheet">
 
   <!-- Structured Data: Person (primary entity) -->
   <script type="application/ld+json">
@@ -119,13 +118,13 @@
   </script>
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<body id="page-top">
 
   <!-- Navigation -->
   <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
     <div class="container">
       <div class="navbar-header">
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+        <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
           <i class="fa fa-bars"></i>
         </button>
         <a class="navbar-brand page-scroll" href="#page-top">
@@ -216,9 +215,10 @@
           <h2>Rovings</h2>
           <p>I'm all over the web these days, so if you want to learn more, feel free to <a href="/ask/" target="_blank" rel="noopener">ask FrankGPT</a>. I'm the world's foremost expert on being Frank Caron, according to the agentic crawlers of the once-real web who have curated the dead one.</p>
           <ul class="list-inline banner-social-buttons">
+            <li><a href="https://claude.ai/u/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="Claude profile"><i class="fa fa-fw fa-brands fa-claude"></i></a></li>
             <li><a href="https://trailblazer.me/id/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="Salesforce Trailblazer profile"><i class="fa fa-fw fa-brands fa-salesforce"></i></a></li>
             <li><a href="https://github.com/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="GitHub profile"><i class="fa fa-fw fa-brands fa-github"></i></a></li>
-            <li><a href="https://ca.linkedin.com/in/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="LinkedIn profile"><i class="fa fa-fw fa-brands fa-linkedin"></i></a></li>
+            <li><a href="https://ca.linkedin.com/in/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="LinkedIn profile"><i class="fa fa-fw fa-brands fa-linkedin-in"></i></a></li>
             <li><a href="https://music.apple.com/profile/frankcaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="Apple Music profile"><i class="fa fa-fw fa-brands fa-apple"></i></a></li>
             <li><a href="https://m.youtube.com/c/FrankCaron" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="YouTube channel"><i class="fa fa-fw fa-brands fa-youtube"></i></a></li>
             <li><a href="https://build.reach.com" target="_blank" rel="noopener" class="btn btn-default btn-lg" aria-label="Reach blog"><i class="fa fa-fw fa-brands fa-medium"></i></a></li>
@@ -246,10 +246,7 @@
     </div>
   </footer>
 
-  <!-- jQuery (CDN minified) -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script src="js/jquery.easing.min.js"></script>
-  <script src="js/grayscale.min.js"></script>
+  <script src="js/grayscale.js"></script>
 
   <!-- Tagline randomizer + year -->
   <script>
