@@ -108,18 +108,6 @@ a:focus {
     background-color: transparent;
 }
 
-.navbar-custom .nav li.active {
-    outline: 0;
-}
-
-.navbar-custom .nav li.active a {
-    background-color: rgba(255, 255, 255, 0.3);
-}
-
-.navbar-custom .nav li.active a:hover {
-    color: #fff;
-}
-
 @media (min-width: 768px) {
     .navbar-custom {
         padding: 20px 0;
@@ -352,11 +340,6 @@ blockquote {
 /* =========================================
    Misc
    ========================================= */
-
-a.biz {
-    text-decoration: underline;
-    text-decoration-style: dotted;
-}
 
 ::selection {
     text-shadow: none;
