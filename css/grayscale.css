@@ -217,6 +217,11 @@ a:focus {
     background: rgba(255, 255, 255, 0.1);
 }
 
+/* Font Awesome 7 makes every icon 1.25em wide; keep natural widths (.fa-fw still applies) */
+:root {
+    --fa-width: auto;
+}
+
 .btn-circle i.animated {
     transition-property: transform;
     transition-duration: 1s;
