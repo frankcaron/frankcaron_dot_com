@@ -6,8 +6,6 @@
 const NATIVE_W = 256;
 const NATIVE_H = 240;
 const TILE_SIZE = 16;
-const COLS = NATIVE_W / TILE_SIZE; // 16
-const ROWS = NATIVE_H / TILE_SIZE; // 15
 const SCROLL_SPEED = 28; // pixels per second base scroll
 const PLAYER_SPEED = 80;
 const BULLET_SPEED = 260;
@@ -26,12 +24,12 @@ const PAL = {
   black: '#0f0f0f',
   dkGreen: '#005800', green: '#00a800', ltGreen: '#00e840',
   dkBrown: '#783000', brown: '#a85400', ltBrown: '#c89040',
-  dkBlue: '#0000a8', blue: '#0058f8', ltBlue: '#3cbcfc',
+  blue: '#0058f8',
   red: '#a80000', ltRed: '#f83800', orange: '#f87858',
   yellow: '#f8d878', white: '#fcfcfc', gray: '#bcbcbc',
   dkGray: '#747474', sand: '#c8a040', skin: '#fca860',
-  dkSkin: '#c87418', water: '#0078f8', dkWater: '#0040c0',
-  jungle: '#186800', dkJungle: '#004000', ltJungle: '#30b818',
+  water: '#0078f8', dkWater: '#0040c0',
+  jungle: '#186800', dkJungle: '#004000',
   teal: '#008888', purple: '#6844fc',
 };
 
@@ -86,10 +84,8 @@ function createSpriteCanvas(w, h, pixelData) {
 }
 
 // Player sprite facing up (like Guerrilla War - small soldier, blue/teal outfit)
-const B = PAL.blue, T = PAL.teal, S = PAL.skin, K = PAL.black, W = PAL.white;
-const Br = PAL.brown, G = PAL.green, R = PAL.red, Y = PAL.yellow, Gr = PAL.gray;
-const DG = PAL.dkGreen, LG = PAL.ltGreen, DB = PAL.dkBlue, LB = PAL.ltBlue;
-const O = PAL.orange, DR = PAL.dkBrown;
+const T = PAL.teal, S = PAL.skin, K = PAL.black, W = PAL.white;
+const Br = PAL.brown, DG = PAL.dkGreen;
 
 // Player sprites - 16x16 commando in blue outfit (matches the cyan/blue player from screenshots)
 const playerUp1 = createSpriteCanvas(16, 16, [
@@ -442,7 +438,6 @@ function playDeath() { playTone(300, 0.1, 'sawtooth'); playTone(150, 0.2, 'sawto
 function playTankHit() { playTone(100, 0.15, 'sawtooth'); }
 
 // NES-style background music loop
-let musicInterval = null;
 const musicNotes = [
   // March/action melody in NES style
   [262, 0.12], [330, 0.12], [392, 0.12], [523, 0.24],
@@ -492,7 +487,7 @@ function startMusic() {
     }
   }
   
-  musicInterval = setInterval(scheduleNotes, 100);
+  setInterval(scheduleNotes, 100);
   scheduleNotes();
 }
 
@@ -622,7 +617,6 @@ let score = 0;
 let lives = 4;
 let currentWeapon = 'standard'; // standard, spread, flame, launcher
 let weaponName = 'MACHINE GUN';
-let continues = 0;
 
 // Player
 let player = {
@@ -641,7 +635,6 @@ let player = {
 };
 
 // Scrolling
-let scrollY = 0;
 let totalScrolled = 0;
 const LEVEL_LENGTH = 3200; // pixels total to scroll through
 
@@ -663,7 +656,6 @@ let enemySpawnRate = 2.0; // seconds between spawns
 let waveNum = 0;
 let bossSpawned = false;
 let bossDefeated = false;
-let stageNum = 1;
 
 // --- TERRAIN GENERATION ---
 // Generate a scrolling jungle terrain using NES-style tiles
@@ -825,7 +817,6 @@ function spawnEnemy(type = 'soldier') {
   // Spawn mostly from the top (like Guerrilla War scrolling downward toward player)
   if (side < 0.7) {
     // Spawn from top, spread across screen but biased toward player
-    const spread = 60;
     x = player.x + (Math.random() - 0.5) * NATIVE_W * 0.8;
     x = Math.max(16, Math.min(NATIVE_W - 32, x));
     y = -16;
@@ -953,7 +944,6 @@ function update(dt) {
   }
   
   // Scroll
-  scrollY += SCROLL_SPEED * dt;
   totalScrolled += SCROLL_SPEED * dt;
   
   // Check victory
@@ -962,7 +952,6 @@ function update(dt) {
     // Stop scrolling during boss
   }
   if (bossSpawned && !bossDefeated) {
-    scrollY -= SCROLL_SPEED * dt;
     totalScrolled -= SCROLL_SPEED * dt;
   }
   if (bossDefeated && bosses.length === 0) {
@@ -1383,7 +1372,6 @@ function hitPlayer() {
   
   if (lives < 0) {
     // Infinite continues like the original - just reset lives
-    continues++;
     lives = 4;
     score = Math.max(0, score - 500);
     player.invincible = 3.0;
@@ -1407,7 +1395,6 @@ function resetGame() {
   lives = 4;
   currentWeapon = 'standard';
   weaponName = 'MACHINE GUN';
-  scrollY = 0;
   totalScrolled = 0;
   bullets = [];
   enemyBullets = [];
@@ -1423,8 +1410,6 @@ function resetGame() {
   waveNum = 0;
   enemySpawnTimer = 1;
   enemySpawnRate = 1.5;
-  stageNum = 1;
-  continues = 0;
   
   player = {
     x: NATIVE_W / 2 - 8,
