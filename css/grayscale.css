@@ -326,6 +326,28 @@ footer p {
 }
 
 /* =========================================
+   Homepage Parlay + footer: inverted orange band
+   ========================================= */
+
+.parlay-band {
+    margin-top: 60px;
+    color: #000;
+    background-color: #ff9900;
+}
+
+.parlay-band a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.parlay-band a:hover,
+.parlay-band a:focus {
+    color: #000;
+    text-decoration-thickness: 3px;
+}
+
+/* =========================================
    Quotes
    ========================================= */
 

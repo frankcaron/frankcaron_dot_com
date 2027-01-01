@@ -7,4 +7,25 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- Ramblings featured on the homepage; the rest stay noindexed -->
+  <url>
+    <loc>https://www.frankcaron.com/blogs/2025-08-18_Debt-Is-No-Hallucination--On-LLMs--A-New-Digital-Imperative--And-Reach-s-Path-Forward.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.frankcaron.com/blogs/2024-01-29_Building-A-Modern-Financial-Services-Enterprise-Architecture-With-Salesforce--AWS--and-Snowflake.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.frankcaron.com/blogs/2022-01-30_The-Journey-From-Product-Marketing-To-Pre-Sales---Yet--A-nother--Rationalization-For-Posterity.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.frankcaron.com/blogs/2018-03-13_My-New-Product-Mantra--Start-With-The-Story.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.frankcaron.com/blogs/2018-02-26_The-Secret-To-Listening-Like-A-Product-Manager.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
 </urlset>
