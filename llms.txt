@@ -28,5 +28,6 @@ Core expertise areas:
 - GitHub: https://github.com/frankcaron
 - Salesforce Trailblazer: https://trailblazer.me/id/frankcaron
 - Medium: https://frankycaron.medium.com
+- Substack: https://substack.com/@frankcaron
 - YouTube: https://m.youtube.com/c/FrankCaron
 - Reach Blog: https://build.reach.com
