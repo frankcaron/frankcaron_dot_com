@@ -492,6 +492,7 @@ ul.pull-quotes q {
     font-size: 22px;
     font-weight: 700;
     line-height: 1.35;
+    text-wrap: balance;
     quotes: none;
     transition: color 0.2s ease-in-out;
 }
