@@ -233,14 +233,15 @@ a:focus {
     padding-top: 10px;
 }
 
-.contact-section {
-    padding-top: 50px;
-}
-
 @media (min-width: 767px) {
     .content-section {
         padding-top: 50px;
     }
+}
+
+/* Keep these headings clear of the fixed navbar when jumped to */
+.contact-section {
+    padding-top: 80px;
 }
 
 /* =========================================
@@ -459,6 +460,81 @@ ul.blog-posts a:hover {
     color: #ff9900;
     font-size: 13px;
     font-weight: 600;
+}
+
+/* =========================================
+   Homepage Ramblings: pull quotes
+   ========================================= */
+
+ul.pull-quotes {
+    display: grid;
+    gap: 0 40px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px;
+}
+
+ul.pull-quotes li {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+ul.pull-quotes a {
+    display: block;
+    height: 100%;
+    padding: 24px 0 32px;
+    color: #fff;
+}
+
+ul.pull-quotes q {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    quotes: none;
+    transition: color 0.2s ease-in-out;
+}
+
+ul.pull-quotes q::before {
+    content: "\201C";
+    display: block;
+    height: 30px;
+    color: #ff9900;
+    font-family: Georgia, serif;
+    font-size: 56px;
+    line-height: 1;
+}
+
+.pull-quote-title,
+.pull-quote-year {
+    display: block;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #bbb;
+}
+
+.pull-quote-year {
+    color: #999;
+}
+
+ul.pull-quotes a:hover q,
+ul.pull-quotes a:focus q {
+    color: #ff9900;
+}
+
+@media (min-width: 768px) {
+    ul.pull-quotes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    ul.pull-quotes li:first-child {
+        grid-column: 1 / -1;
+    }
+
+    ul.pull-quotes li:first-child q {
+        font-size: 38px;
+        line-height: 1.2;
+    }
 }
 
 /* =========================================
