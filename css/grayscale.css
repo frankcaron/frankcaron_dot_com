@@ -480,8 +480,9 @@ ul.pull-quotes li {
 
 ul.pull-quotes a {
     display: block;
+    position: relative;
     height: 100%;
-    padding: 24px 0 32px;
+    padding: 28px 0 32px 40px;
     color: #fff;
 }
 
@@ -497,8 +498,9 @@ ul.pull-quotes q {
 
 ul.pull-quotes q::before {
     content: "\201C";
-    display: block;
-    height: 30px;
+    position: absolute;
+    top: 24px;
+    left: 0;
     color: #ff9900;
     font-family: Georgia, serif;
     font-size: 56px;
@@ -531,9 +533,17 @@ ul.pull-quotes a:focus q {
         grid-column: 1 / -1;
     }
 
+    ul.pull-quotes li:first-child a {
+        padding-left: 60px;
+    }
+
     ul.pull-quotes li:first-child q {
-        font-size: 38px;
+        font-size: 36px;
         line-height: 1.2;
+    }
+
+    ul.pull-quotes li:first-child q::before {
+        font-size: 88px;
     }
 }
 
