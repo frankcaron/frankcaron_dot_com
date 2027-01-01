@@ -335,6 +335,14 @@ footer p {
     background-color: #ff9900;
 }
 
+.parlay-band .contact-section p {
+    margin-bottom: 0;
+}
+
+.parlay-band footer {
+    padding: 40px 0 30px;
+}
+
 .parlay-band a {
     color: #000;
     text-decoration: underline;
