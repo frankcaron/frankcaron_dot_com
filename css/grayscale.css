@@ -516,8 +516,29 @@ ul.pull-quotes q::before {
     color: #bbb;
 }
 
+.pull-quote-title {
+    position: relative;
+    padding-left: 22px;
+}
+
+.pull-quote-title .fa {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    color: #ff9900;
+    font-size: 12px;
+}
+
+.pull-quote-title span {
+    text-decoration: underline;
+    text-decoration-color: #ff9900;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
 .pull-quote-year {
     color: #999;
+    padding-left: 22px;
 }
 
 ul.pull-quotes a:hover q,
