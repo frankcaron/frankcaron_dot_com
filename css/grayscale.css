@@ -330,7 +330,6 @@ footer p {
    ========================================= */
 
 .parlay-band {
-    margin-top: 60px;
     color: #000;
     background-color: #ff9900;
 }
@@ -340,7 +339,7 @@ footer p {
 }
 
 .parlay-band footer {
-    padding: 40px 0 30px;
+    padding: 60px 0 40px;
 }
 
 .parlay-band a {
@@ -353,6 +352,56 @@ footer p {
 .parlay-band a:focus {
     color: #000;
     text-decoration-thickness: 3px;
+}
+
+/* =========================================
+   Homepage section spacing: 80px above and below every section
+   ========================================= */
+
+.home .content-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.home #download {
+    padding: 0;
+}
+
+.home .download-section {
+    padding: 80px 0;
+}
+
+.home .content-section .row > div > :last-child {
+    margin-bottom: 0;
+}
+
+/* Gaps between buttons, so the last row adds no space below itself */
+.home ul.banner-social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 14px;
+    margin-bottom: 0;
+    margin-left: 0;
+}
+
+.home ul.banner-social-buttons li {
+    margin: 0;
+    padding: 0;
+}
+
+.home ul.pull-quotes li:last-child a {
+    padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .home ul.pull-quotes li:nth-last-child(2) a {
+        padding-bottom: 0;
+    }
+}
+
+/* The footer supplies the space below Parlay */
+.home .parlay-band .content-section {
+    padding-bottom: 0;
 }
 
 /* =========================================
