@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="After four years working at Salesforce and supporting customers of all stages, from small 30-person start-ups to 300,000-person Fortune 100 companies, I walked away with a number of lessons. None remain more crystal in my mind these years later than the following:">
+      <meta name="author" content="Frank Caron">
+<meta name="keywords" content="product management, sales engineering, product marketing, technical writing, documentation, content marketing, marketing, content writing, blogging, blogs, blog, writing, documents, API, APIs, SDKs, SDK, API documentation, knowledge management, knowledgebases, consulting, freelance">
+    <link rel="canonical" href="https://www.frankcaron.com/blogs/2024-10-19_Liberating-Salesforce-Data-With-Fivetran--dbt-Cloud--and-Snowflake.html">
+    <meta property="og:url" content="https://www.frankcaron.com/blogs/2024-10-19_Liberating-Salesforce-Data-With-Fivetran--dbt-Cloud--and-Snowflake.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Liberating Salesforce Data With Fivetran, dbt Cloud, and Snowflake">
+    <meta property="og:description" content="After four years working at Salesforce and supporting customers of all stages, from small 30-person start-ups to 300,000-person Fortune 100 companies, I walked away with a number of lessons. None remain more crystal in my mind these years later than the following:">
+    <meta property="og:image" content="https://www.frankcaron.com/img/frankcaron-logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Liberating Salesforce Data With Fivetran, dbt Cloud, and Snowflake">
+    <meta name="twitter:description" content="After four years working at Salesforce and supporting customers of all stages, from small 30-person start-ups to 300,000-person Fortune 100 companies, I walked away with a number of lessons. None remain more crystal in my mind these years later than the following:">
+    <meta property="article:published_time" content="2024-10-19T16:19:11.000Z">
+    <meta property="article:author" content="https://www.frankcaron.com/#frank-caron">
+
+    <title>Liberating Salesforce Data With Fivetran, dbt Cloud, and Snowflake — Frank Caron</title>
+
+    <!-- Preconnect to external origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="../css/bootstrap.min.css?v=2" rel="stylesheet">
+  <link href="../css/grayscale.css?v=2" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css?v=2" rel="stylesheet">
+
+<!-- Buy Me A Coffee -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="frankcaron" data-description="Support me on Buy me a coffee!" data-message="Support my writing so that someday I can escape the shackles of corporate America. " data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XVJ667VF2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1XVJ667VF2');
+  </script>
+
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.frankcaron.com/blogs/2024-10-19_Liberating-Salesforce-Data-With-Fivetran--dbt-Cloud--and-Snowflake.html",
+  "headline": "Liberating Salesforce Data With Fivetran, dbt Cloud, and Snowflake",
+  "url": "https://www.frankcaron.com/blogs/2024-10-19_Liberating-Salesforce-Data-With-Fivetran--dbt-Cloud--and-Snowflake.html",
+  "datePublished": "2024-10-19",
+  "dateModified": "2024-10-19",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.frankcaron.com/#frank-caron",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/frankcaron",
+      "https://github.com/frankcaron",
+      "https://frankycaron.medium.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.frankcaron.com/#website",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.frankcaron.com/img/frankcaron-logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.frankcaron.com/blog.html",
+    "name": "The Ramblings",
+    "url": "https://www.frankcaron.com/blog.html"
+  },
+  "inLanguage": "en-US",
+  "image": "https://www.frankcaron.com/img/frankcaron-logo.png"
+}
+  </script>
+</head>
+  <body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-custom" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand page-scroll" href="/index.html#page-top">
+                    <i class="fa fa-play-circle"></i>  <span class="light">Frank</span> Caron
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
+                    <li class="hidden">
+                        <a href="/index.html#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#about">Aboot</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#download">Rovings</a>
+                    </li>
+                    <li>
+                        <a href="/blog.html">Ramblings</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#contact">Parlay</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="p-name">Liberating Salesforce Data With Fivetran, dbt Cloud, and Snowflake</h1>
+      </header>
+      <section data-field="body" class="e-content">
+        <section class="section section--body section--first section--last">
+
+          <div class="section-content">
+            <div class="section-inner sectionLayout--insetColumn">
+<p class="graf graf--p"><em>Hi there! </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/u/b9c0d0feb747" rel="noopener" target="_blank"><em>Frank</em></a><em> here. Super hyped to share another engineering deep dive. For more context on this blog, see </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/reach-financial-engineering-blog/hello-world-2dde9e1eec94" rel="noopener" target="_blank"><em>our inaugural “Hello, World”</em></a><em> post.</em></p>
+<p class="graf graf--p">After four years working at Salesforce and supporting customers of all stages, from small 30-person start-ups to 300,000-person Fortune 100 companies, I walked away with a number of lessons. None remain more crystal in my mind these years later than the following:</p>
+<blockquote class="graf graf--blockquote">Forward-looking net profit growth in an organization can be projected based on a single leading indicator: comma-separated value.</blockquote>
+<p class="graf graf--p">In fact, after seeing inside so many different operating financial services businesses, it became possible to define said value with a simple formula:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/423/1*jer0DyyTjcppKq-Bhah7JQ.png" alt="" />
+  <figcaption class="imageCaption">Comma-Separated Value</figcaption>
+</figure>
+<p class="graf graf--p">A business’ <em>comma-separated value (</em><strong><em>csv</em></strong><em>) </em>can be defined as <em>the sum of its</em> <em>operating data incidents</em> (<strong>di</strong>) times <em>the sum of data artifacts that the business depends on (</em><strong><em>csvs</em></strong><em>)</em> divided by its<em> time-to-insight</em> (<strong>tti</strong>).</p>
+<p class="graf graf--p">Stated another way, you can easily forecast whether a business will make good decisions that drive profitable growth based on the number of incidents, where data is wrong or unavailable, multiplied by the number of data artifacts it relies on as a proportion of its time to make a decision.</p>
+<p class="graf graf--p">That lesson directly informed <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593" rel="noopener" target="_blank">why we made data central to our enterprise architecture evolution here at Reach Financial</a> and an equal pillar with our loan origination and servicing domains as we began our transformation in 2023. After all, per the (ridiculous) formula, the company’s future growth depends on it.</p>
+<h3 class="graf graf--h3">The Challenge At Hand</h3>
+<p class="graf graf--p">Alas, the <em>true</em> challenge in the business of technology is <em>never</em> in knowing the technical solution but rather in <em>understanding the domain problem </em>and figuring out how to <em>help the business want and be able to change</em>.</p>
+<p class="graf graf--p">Turns out those challengers are, in an insufficient word, <strong>hard</strong>.</p>
+<p class="graf graf--p">As we’ve <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593" rel="noopener" target="_blank">wrote</a> before, Reach has operated almost entirely on top of Salesforce, and as such, Reach in its early years enjoyed the benefit of one of Salesforce’s undeniably strengths: its standard reporting.</p>
+<p class="graf graf--p">Say what you will about the platform, but Salesforce <em>nails</em> basic reporting. It’s easy to get the hang of, and it’s incredibly simple to roll out and rely on—particularly when your data is simple and your volumes are small.</p>
+<p class="graf graf--p">But as was true of many businesses, Reach’s data grew, and slowly, Salesforce core reporting grew insufficient. 7 years in, Reach sat on more than a billion records of data, spread across hundreds of standard and custom objects, with necessary reports oft requiring joins of upwards of six or seven entities.</p>
+<p class="graf graf--p">To survive, Reach “scaled” countless (literally, not countable) opaque ad hoc data processes and literally thousands of floating CSVs downloaded from Salesforce or swiped via Python scripts pointed at the API to ultimately Excel-ify into the necessary format for use.</p>
+<p class="graf graf--p">What came next to attempt to quell the storm as data shenannigans became shenannanigans-ier? Why, <a class="markup--anchor markup--p-anchor" href="https://salesforce.stackexchange.com/questions/104141/what-is-salesforce-wave-analytics-what-is-the-need-for-it" rel="noopener" target="_blank">Wave</a>, slash <a class="markup--anchor markup--p-anchor" href="https://revenuegrid.com/blog/einstein-analytics/" rel="noopener" target="_blank">Einstein Analytics</a>, slash <a class="markup--anchor markup--p-anchor" href="https://www.youtube.com/watch?v=aPwndqsmaGk" rel="noopener" target="_blank">Tableau CRM</a>, slash <a class="markup--anchor markup--p-anchor" href="https://www.salesforce.com/solutions/mobile/app-suite/analytics/" rel="noopener" target="_blank">CRM Analytics</a>, of course.</p>
+<p class="graf graf--p">Three years and 70+ production-only recipes later, the little pod that could was struggle-bussing with its mass transformation orchestration, routine data sync failures, and mounting count of data incidents tied to mission-critical business processes that risked serious damage to the business.</p>
+<p class="graf graf--p">No amount of Salesforce support tickets, hopes, and dreams could bail the company out this time.</p>
+<p class="graf graf--p">To its credit, the fledgling Data team at the time did everything it could to keep the lights on, all the way up to and including working around the clock in two different timezones on both sides of the planet to make sure jobs finished in time for the daily and month-end artifact delivery of a CSV that the business could literally end without.</p>
+<p class="graf graf--p">And yet, in spite of that existential threat, the sheer size and scope of a modernization seemed too daunting to get folks aligned and bought in on — doubly so when attempts to break down the problem and understand what all those unregulated CSVs and shadow API data pulls were actually used proved painful for all.</p>
+<p class="graf graf--p">Suffice to say, a full calendar year was spent winning alignment and making transparent once opaque tribal knowledge in order to define clear requirements and a sensible roadmap for progressive delivery.</p>
+<p class="graf graf--p">I’ve no glamorous trade secrets there and no shortcuts to share: that work is credit to our Data &amp; Intelligence Automation team’s incredible patience and stamina. Great documentation, constant stakeholder engagement, and not just learning about but <em>becoming</em> the business to internalize its use cases was ultimately the “trick”.</p>
+<h3 class="graf graf--h3">The Approach Achieved</h3>
+<p class="graf graf--p">With that clarity and alignment, painting the path forward for this once Salesforce-dependent shop to modernize its data infrastructure was Bob Ross‘d: <a class="markup--anchor markup--p-anchor" href="https://www.youtube.com/watch?v=YLO7tCdBVrA" rel="noopener" target="_blank">our happy little cloud</a> was to be an off-platform one.</p>
+<p class="graf graf--p">The Data &amp; Intelligence team got to work. They built upon the initial vision of anchoring ourselves on Salesforce’s strategic partner in Snowflake and leaning towards the big blue’s alternative analytics tool in Tableau to deliver a simple but operationally efficient serverless data platform architecture:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*6tTRxerIg8SAoKZPZ2upbg.png" alt="" />
+  <figcaption class="imageCaption">Huge shout out to our Lead Data Engineer Joe Bloom for his work painting the clear picture here</figcaption>
+</figure>
+<p class="graf graf--p">As of this Monday, we’ve launched this new platform, internally referred to as “Data 2.0”, to our first wave of Data Champions, who represent select business users with the excitement for and the understanding of what this more modern approach unlocks for them.</p>
+<p class="graf graf--p">In brief, we broke down our use of the Salesforce CRMA platform into its constituent functions and then strategically and surgically replaced each portion with its best-in-class, cost-effective, serverless equivalent:</p>
+<ul class="postList">
+  <li class="graf graf--li">For the “EL” of “ELT”, extraction and loading is handled by <strong>Fivetran</strong></li>
+  <li class="graf graf--li">For the data warehousing, the big store in the sky is <strong>Snowflake</strong></li>
+  <li class="graf graf--li">For ye old “T”, transformations are orchestrated and executed via source-controlled models in <strong>dbt Cloud</strong></li>
+  <li class="graf graf--li">For said source control and continuous delivery, <strong>Github and Github Actions along with Terraform </strong>carry the torch</li>
+  <li class="graf graf--li">For observability and monitoring, as well as production incident management and response, <strong>Datadog, Slack, and PagerDuty</strong> fit the bill</li>
+</ul>
+<p class="graf graf--p">At the center of this strategy is Snowflake, which <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593" rel="noopener" target="_blank">as previously discussed</a>, will be increasingly connected to both other external partners via data shares and back to Salesforce for data virtualization via <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.snowflake_setup.htm&amp;language=en_US&amp;type=5" rel="noopener" target="_blank">Salesforce Connect</a>. Snowflake makes a natural pair for Salesforce given the respective company’s strategic investments and native integrations with one another.</p>
+<p class="graf graf--p">Alongside the warehouse itself, Fivetran proves a natural pair given the significant investment they've made into the nuanced game of <a class="markup--anchor markup--p-anchor" href="https://www.fivetran.com/blog/automatically-sync-formula-field-values-in-salesforce" rel="noopener" target="_blank">Salesforce formula reconciliation</a> by way of dbt Core, which we also adopted via its managed cloud flavor.</p>
+<p class="graf graf--p">As of this writing, our 1B+ Salesforce core records are now resident in Snowflake and syncing regularly, with dbt Cloud running transforms to reconcile dates, resolve formula fields, and ensure we can realize our medallion architecture:</p>
+<ul class="postList">
+  <li class="graf graf--li">Bronze data exists in dbt Models and a Snowflake schema representing in place source data</li>
+  <li class="graf graf--li">Silver and Gold schemas exists to provide intermediary and final form views and data artifacts to the rest of the business</li>
+  <li class="graf graf--li">End-users can both receive automated artifacts in their beloved format of CSV as well as point Tableau to it all</li>
+</ul>
+<p class="graf graf--p">This approach not only all but eliminates the data incidents and performance issues that plague CRMA given our data size and shape, it also tees us up for substantially less data integration work for our financial services partners as the industry further consolidates onto Data Sharing — which we’ve already started working through with one of our affiliate partners.</p>
+<h4 class="graf graf--h4">But Wait: What About Salesforce Data Cloud?</h4>
+<p class="graf graf--p">For those in the know, this architecture raises two clear questions:</p>
+<ol class="postList">
+  <li class="graf graf--li">Isn’t this expensive in comparison to CRMA?</li>
+  <li class="graf graf--li">Why not Salesforce Data Cloud?</li>
+</ol>
+<p class="graf graf--p">We did actually run a full pilot with the production consumption credits that Salesforce offered up last Dreamforce. As former Salesforce mothership graduates, we should have represented the perfect early adopters for its use.</p>
+<p class="graf graf--p">Unfortunately, when we started to go down this road, we realized a few key things:</p>
+<ul class="postList">
+  <li class="graf graf--li">Salesforce Data Cloud is, for all intents and purposes, the successor to CRMA, in all meaningful ways: it is a composite product that pulls all aspects of ELT, data warehousing, and data activation into a single product, which forces the business to forgo composability and optionality for a similar notional monolith that tightly couples a customer’s outcomes to Salesforce’s willingness to keep investing in engineering across so many different technical domains.</li>
+  <li class="graf graf--li">Salesforce Data Cloud, like <a class="markup--anchor markup--p-anchor" href="https://help.heroku.com/0YVA2DRW/why-are-calculated-fields-not-syncable-in-heroku-connect" rel="noopener" target="_blank">Heroku Connect before it</a>, struggles with formula fields in what are understandably edge case use cases for SF’s product team but are existential issues for an operating business like ours that so heavily relies on them for mission critical automation. We found at the time of the POC that cross-object formula fields would only be refreshed on a two week cadence when Data Cloud does a full table scan, and that was insufficient for our BI needs. That has surely improved by now, but the ambiguity and <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.c360_a_limits_and_guidelines.htm&amp;type=5" rel="noopener" target="_blank">lack of clarity in the docs</a> on something so sensitive was not reassuring.</li>
+  <li class="graf graf--li">At our size, core spend, and discount level, the sum of Data Cloud licensing exceeded the cost of all of Fivetran, dbt Cloud, and Snowflake combined.</li>
+</ul>
+<p class="graf graf--p">But there’s a much bigger concern I had that far outweighs all of the above.</p>
+<p class="graf graf--p">As consumption-based products, all of Snowflake, dbt Cloud, FiveTran, and Salesforce Data Cloud are ultimately going to require specialist staff to operate because you can get royally <em>fucked</em> if you don’t carefully monitor, manage, and continuously optimize your usage.</p>
+<p class="graf graf--p">This year, we were almost hit with a $300,000 overage bill for Salesforce Core storage. We had to stop the presses to purge operational data that the business relied on in order to avoid that opportunity costful storage tax. Had we not had Data 2.0 in shape, for which the equivalent 1TB of data storage is <strong>three orders of magnitude cheaper</strong>, we would’ve taken a huge OpEx hit because of Salesforce’s margin preservation push.</p>
+<p class="graf graf--p">Data Cloud is <em>destined</em> to generate many of those same stories. And to avoid that, savvy Salesforce customers who opt for Data Cloud will <em>need</em> to employ highly-skilled niche professionals that can manage those costs constantly.</p>
+<p class="graf graf--p">Given that operating concession, we chose to lean on the tools that are more broadly adopted by the specialist data engineer community for which we can more easily find and hire for — and which provide vastly superior cost control mechanisms.</p>
+<p class="graf graf--p">Snowflake’s budgeting tools are<em> </em><a class="markup--anchor markup--p-anchor" href="https://www.snowflake.com/en/blog/more-effective-spend-management-budgets/" rel="noopener" target="_blank"><em>light-years </em>ahead of anything Salesforce</a> has or will have any time soon. Same goes for <a class="markup--anchor markup--p-anchor" href="https://www.fivetran.com/blog/monitor-performance-and-control-costs-with-fivetran-platform-connector" rel="noopener" target="_blank">Fivetran</a>, who as a business partner has proven to be <em>far</em> more effective in meeting us in the middle of MAR (monthly active row) billables as we tune ourselves to perfection.</p>
+<p class="graf graf--p">To use Salesforce Data Cloud as the primary platform for the future of how Reach makes decisions with data? In the words of the immortal Randy Jackson: <em>yea, it’s a no from me, dawg.</em></p>
+<p class="graf graf--p">That said, there is<em> </em>a caveat here.</p>
+<p class="graf graf--p">Salesforce’s future roadmap on service, sales, and marketing automation will drive us in Data Cloud’s direction whether we like it or not. Salesforce remains a critical pillar of our operational strategy, and given the looming generative-fueled Agentforce is largely built on top of Data Cloud’s core<em>, </em>we will end up being sucked in regardless, obfuscating SKUs notwithstanding.</p>
+<p class="graf graf--p">Thankfully, pairing Data Cloud with Snowflake for said use cases won’t be anywhere near as painful as past ones were in the Einstein Discovery and CRMA era, given Salesforce Data Cloud’s native support for Snowflake Data Sharing and its native integration with both AWS Sagemaker—<a class="markup--anchor markup--p-anchor" href="https://build.reach.com/predictive-underwriting-with-salesforce-private-connect-flows-aws-sagemaker-and-lightgbm-8ff3e8ef1b8" rel="noopener" target="_blank">another existing production pillar</a> of our cohesive enterprise architecture—and Amazon Bedrock, in the unlikely event we roll our own LLMs.</p>
+<p class="graf graf--p">But I digress. This is about data-driven decision making, and for us, the future now present is clear: Snowflake is our path forward.</p>
+<h3 class="graf graf--h3">The Future Ahead</h3>
+<p class="graf graf--p">Such is the nature of our focus on comma-separated value and why we made the decision we’ve made to move forward with a new, elastic, serverless data platform on top of Snowflake.</p>
+<p class="graf graf--p">As we look towards the future, we have much more work to do to rationalize and migrate recipes and data flows that still exist in our legacy AWS infrastructure, in CRMA, and in our shadow API and Python pulls across various teams. But with the right tools and the right techniques in place, we’re off to the races as we help our company outsmart tech debt for good in pursuit of helping our borrowers outsmart debt for good.</p>
+<p class="graf graf--p">I couldn’t be more proud of the team for approaching this data project with stamina, patience, empathy, and most importantly, intelligence.</p>
+<p class="graf graf--p">Our comma-separated value is finally improving.</p>
+<p class="graf graf--p"><em>Huge thanks to our killer Data &amp; Intelligence team members Joe, Sojwal, Roman, Arun, Sab, Ruslan, and Afzan (as well as former member Ken!) for all their incredible and hard work to make this vision real.</em></p>
+<p class="graf graf--p"><em>We’d also like to give a massive public shout out to our early adopter Data Champions in Mikita, Rawan, Emily, Kristen, Steve, Demi, Cindy, Ken, Anthony, and Wenyan who worked with us on both requirements and feedback to make this launch a success.</em></p>
+<p class="graf graf--p"><em>And, as always, a thanks to our exec sponsor on these modernization efforts, our CEO Danny.</em></p>
+<p class="graf graf--p"><em>Interested in joining us for the fun? Stay tuned to </em><a class="markup--anchor markup--p-anchor" href="https://www.reach.com/corporate/careers" rel="noopener" target="_blank"><em>our careers site</em></a><em>. We’re always keeping an eye out for awesome intelligence engineers and strategists.</em></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p>
+          By
+          <a href="https://medium.com/@frankycaron" class="p-author h-card"
+            >Frank Caron</a
+          >
+          on
+          <a href="https://build.reach.com/liberating-salesforce-data-with-fivetran-dbt-cloud-and-snowflake-8a48c3321ba8"
+            ><time class="dt-published" datetime="2024-10-19T16:19:11.000Z"
+              >October 19, 2024</time
+            ></a
+          >. Originally published in
+          <a href="https://build.reach.com">Build @ Reach Financial</a>.
+        </p>
+      </footer>
+
+    <script src="/js/grayscale.js?v=2"></script>
+    </article>
+  </body>
+</html>

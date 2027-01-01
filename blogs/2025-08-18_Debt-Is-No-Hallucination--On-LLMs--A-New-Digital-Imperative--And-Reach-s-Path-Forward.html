@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In 2024, with much enthusiasm and an urgent sense of responsibility, the Product Engineering team at Reach publicly put itself out there by playing back the past and prescribing a better future for how Reach and our technology stack would evolve in the years ahead.">
+      <meta name="author" content="Frank Caron">
+<meta name="keywords" content="product management, sales engineering, product marketing, technical writing, documentation, content marketing, marketing, content writing, blogging, blogs, blog, writing, documents, API, APIs, SDKs, SDK, API documentation, knowledge management, knowledgebases, consulting, freelance">
+    <link rel="canonical" href="https://www.frankcaron.com/blogs/2025-08-18_Debt-Is-No-Hallucination--On-LLMs--A-New-Digital-Imperative--And-Reach-s-Path-Forward.html">
+    <meta property="og:url" content="https://www.frankcaron.com/blogs/2025-08-18_Debt-Is-No-Hallucination--On-LLMs--A-New-Digital-Imperative--And-Reach-s-Path-Forward.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Debt Is No Hallucination: On LLMs, A New Digital Imperative, And Reach’s Path Forward">
+    <meta property="og:description" content="In 2024, with much enthusiasm and an urgent sense of responsibility, the Product Engineering team at Reach publicly put itself out there by playing back the past and prescribing a better future for how Reach and our technology stack would evolve in the years ahead.">
+    <meta property="og:image" content="https://www.frankcaron.com/img/frankcaron-logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Debt Is No Hallucination: On LLMs, A New Digital Imperative, And Reach’s Path Forward">
+    <meta name="twitter:description" content="In 2024, with much enthusiasm and an urgent sense of responsibility, the Product Engineering team at Reach publicly put itself out there by playing back the past and prescribing a better future for how Reach and our technology stack would evolve in the years ahead.">
+    <meta property="article:published_time" content="2025-08-18T00:46:47.000Z">
+    <meta property="article:author" content="https://www.frankcaron.com/#frank-caron">
+
+    <title>Debt Is No Hallucination: On LLMs, A New Digital Imperative, And Reach’s Path Forward — Frank Caron</title>
+
+    <!-- Preconnect to external origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="../css/bootstrap.min.css?v=2" rel="stylesheet">
+  <link href="../css/grayscale.css?v=2" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css?v=2" rel="stylesheet">
+
+<!-- Buy Me A Coffee -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="frankcaron" data-description="Support me on Buy me a coffee!" data-message="Support my writing so that someday I can escape the shackles of corporate America. " data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XVJ667VF2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1XVJ667VF2');
+  </script>
+
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.frankcaron.com/blogs/2025-08-18_Debt-Is-No-Hallucination--On-LLMs--A-New-Digital-Imperative--And-Reach-s-Path-Forward.html",
+  "headline": "Debt Is No Hallucination: On LLMs, A New Digital Imperative, And Reach’s Path Forward",
+  "url": "https://www.frankcaron.com/blogs/2025-08-18_Debt-Is-No-Hallucination--On-LLMs--A-New-Digital-Imperative--And-Reach-s-Path-Forward.html",
+  "datePublished": "2025-08-18",
+  "dateModified": "2025-08-18",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.frankcaron.com/#frank-caron",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/frankcaron",
+      "https://github.com/frankcaron",
+      "https://frankycaron.medium.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.frankcaron.com/#website",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.frankcaron.com/img/frankcaron-logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.frankcaron.com/blog.html",
+    "name": "The Ramblings",
+    "url": "https://www.frankcaron.com/blog.html"
+  },
+  "inLanguage": "en-US",
+  "image": "https://www.frankcaron.com/img/frankcaron-logo.png"
+}
+  </script>
+</head>
+  <body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-custom" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand page-scroll" href="/index.html#page-top">
+                    <i class="fa fa-play-circle"></i>  <span class="light">Frank</span> Caron
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
+                    <li class="hidden">
+                        <a href="/index.html#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#about">Aboot</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#download">Rovings</a>
+                    </li>
+                    <li>
+                        <a href="/blog.html">Ramblings</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#contact">Parlay</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="p-name">Debt Is No Hallucination: On LLMs, A New Digital Imperative, And Reach’s Path Forward</h1>
+      </header>
+      <section data-field="body" class="e-content">
+        <section class="section section--body section--first section--last">
+
+          <div class="section-content">
+            <div class="section-inner sectionLayout--insetColumn">
+<p class="graf graf--p"><em>Hi there! </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/u/b9c0d0feb747" rel="noopener" target="_blank"><em>Frank</em></a><em> here. Super hyped to share another engineering deep dive. For more context on this blog, see </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/reach-financial-engineering-blog/hello-world-2dde9e1eec94" rel="noopener" target="_blank"><em>our inaugural “Hello, World”</em></a><em> post.</em></p>
+<p class="graf graf--p">In 2024, with much enthusiasm and an urgent sense of responsibility, the Product Engineering team at Reach publicly put itself out there by <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593" rel="noopener" target="_blank">playing back the past and prescribing a better future</a> for how Reach and our technology stack would evolve in the years ahead.</p>
+<p class="graf graf--p">We set a clear, if aggressive, target state goal, and as we pursued it, we’ve delivered iterative improvements to our underwriting engine while both staffing and skilling up to an incredible multi-squad unit as well as significantly improving both our margins and volumes.</p>
+<p class="graf graf--p">Pairing that kind of material product technology improvement with both staff and profit growth is no small feat. Yet, as we stand here these few hundred days later, my CTO counterpart Jonathan Schwartz and I remain humbled by our squads’ collective commitment to building a better Reach.</p>
+<p class="graf graf--p">As the old saying goes, “you must put your own oxygen mask on before you can help others”, and in our pursuit of helping others outsmart debt for good, we first had to prove — to ourselves and to each other—that we could outsmart our own debt first. And as we move through the second half of 2025, we’re finally breathing.</p>
+<h4 class="graf graf--h4">Helping Others</h4>
+<p class="graf graf--p">And so, as you do once your own mask is adjusted, we are now asking ourselves how we can best reach across the aisle to help. How do we live our goal of helping those others, our clients, <em>outsmart debt for good</em>?</p>
+<p class="graf graf--p">The answer is simple: we need to <strong>make it easier for clients to understand what we do</strong> and <strong>easier to get the help we provide</strong>. And, ideally, we want to <strong>do that for many more people in the process, too</strong>.</p>
+<p class="graf graf--p">Easy, right?</p>
+<p class="graf graf--p">Well, we definitely had our plan, but as we now move forward, we find ourselves ready to help clients while living through the single greatest shift in technology and client behavior since the advent of the internet. And we’d be foolish to not adapt our existing plan to that new reality.</p>
+<h4 class="graf graf--h4">What Language Models <em>Really</em> Change</h4>
+<p class="graf graf--p">A lot has been written about the changes that large language models, and more broadly the overloaded concept of “A.I.”, will have on the world. We won’t add more.</p>
+<p class="graf graf--p">What <em>is</em> clear and important and interesting to us at Reach, though, is that <strong>the way that people seek financial help and the way that we as a service provider can reach and help them is shifting</strong> — a bit for now and a bunch more tomorrow and a boatload before we know it.</p>
+<p class="graf graf--p">On behalf of the folks out there who need help outsmarting debt, <strong>we have an imperative</strong> <strong>to evolve</strong> for them. Not tomorrow. Not when we face external pressure as a business. Today. Now.</p>
+<p class="graf graf--p">Why? Well, even cursory market research will make clear what we’re seeing. Consider a <a class="markup--anchor markup--p-anchor" href="https://expresslegalfunding.com/chatgpt-study/" rel="noopener" target="_blank">recent survey</a> that showed that ~33% of ChatGPT users use the platform to seek financial advice and more than 30% seek recommendations on product and service purchases.</p>
+<blockquote class="graf graf--blockquote">33% of ChatGPT users use the platform to seek financial advice and more than 30% seek recommendations on product and service purchases</blockquote>
+<p class="graf graf--p">From those trends, one can draw the very sensible conclusion that <strong>the way people interact with and consume services on the internet is not <em>going</em> <em>to</em> change: it already has.</strong></p>
+<p class="graf graf--p">So what then do we, as Reach and as a financial services provider committed to helping people, do now?</p>
+<h4 class="graf graf--h4">Our Path Forward</h4>
+<p class="graf graf--p">When we set out to modernize our enterprise architecture in late 2022 and early 2023, we did so with a very simple goal in mind: we would equip ourselves technically and operationally to react to market changes faster and at a lower total cost of ownership than anyone else in our space.</p>
+<p class="graf graf--p">As we now look to iterate on the approach and our path forward, we need to ensure that, as with our data platform where we capitalized on last-mover advantage by leapfrogging past a generation of data warehouse tech evolution, we can once again leapfrog the boil on our digital experience and API platform.</p>
+<p class="graf graf--p">Our team at Reach sees a clear near-term reality where…</p>
+<ul class="postList">
+  <li class="graf graf--li">Consumers increasingly find themselves less exposed to traditional digital advertising and traditional content marketing as they shift away from sites like Google towards ChatGPT Search and Perplexity, particularly if <a class="markup--anchor markup--p-anchor" href="https://www.businessinsider.com/chrome-buyers-web-browser-google-antitrust-case-search-perplexity-yahoo-2025-8" rel="noopener" target="_blank">the ongoing anti-trust war ends in favor of a breakup</a></li>
+  <li class="graf graf--li">Consumers choose digital assistants like ChatGPT and search tools like Perplexity over legacy “Best Of” aggregator sites and third-party marketplaces for recommendations on what services to pursue</li>
+  <li class="graf graf--li">Those same digital assistant and LLM-driven search providers push to prioritize sources and service providers who allow <em>them</em> to fully control the user experience and to enable agentic-driven service and commerce fulfillment</li>
+  <li class="graf graf--li">Financial service providers with self-describing, well-structured, agent-friendly APIs will find themselves ahead of the game</li>
+  <li class="graf graf--li">Financial service providers who can best leverage the capabilities of these technologies with in-house use cases that drive company-specific value in their own business processes, reducing cost and improving returns, will move even faster</li>
+  <li class="graf graf--li">Major disruption in the fin-tech space as players feel the pinch of inflation and market instability will see various vendors raise prices and <a class="markup--anchor markup--p-anchor" href="https://www.cnbc.com/2025/07/28/jpmorgan-fintech-middlemen-plaid-data-requests-taxing-systems.html" rel="noopener" target="_blank">suffer drastic consequences</a>, making reliance on those vendors more and more complex for cost and time management</li>
+</ul>
+<p class="graf graf--p">Given that foresight, we have evolved our plan to accommodate all of these inevitabilities and opportunities as part and parcel with our goals:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*hdtMYzjP2nDhpmGpRleZYg.png" alt="" />
+  <figcaption class="imageCaption">Our Simplified Target State Enterprise Architecture</figcaption>
+</figure>
+<h4 class="graf graf--h4">Unpacking Our Path</h4>
+<p class="graf graf--p">As with our original target enterprise architecture, we continue to pursue shared investment in both our tech strategy and biz strategy as one singular shared concern.</p>
+<p class="graf graf--p"><strong>Our Missions</strong></p>
+<p class="graf graf--p">To action these plans operationally, we’ve increasingly shifted our company and our tech strategy to rally around <strong>Missions</strong>, where we align cross-functional pods from all teams to core KPIs and empower those pods to drive value-centered initiatives that positively affect their mission.</p>
+<p class="graf graf--p">Across all of these distinct missions is a common thread and a common constraint towards maximizing outcomes: the customer lifecycle and our ability to rapidly experiment and improve it.</p>
+<p class="graf graf--p">That’s where our investment is now heavily shifting as we move from the iterative optimizations to our behind-the-scenes underwriting engine and towards a more visible investment in our outward distribution engine: the client’s digital experience.</p>
+<p class="graf graf--p"><strong>Our Experience Layer</strong></p>
+<p class="graf graf--p">To that end, we are now moving full steam ahead into an overdue rethink with our <strong>new</strong> <strong>Experience</strong> <strong>layer</strong>, which will be designed to support many modalities with a consistent set of capabilities.</p>
+<p class="graf graf--p">We believe regardless of the device or the platform a client uses, our clients should be able to do everything from learn to apply to manage their financial products any way they prefer — whether entirely over the phone with a human or entirely absent a human with a digital assistant.</p>
+<p class="graf graf--p">Of particular note, and in lock-step with our strategy, we see an opportunity to enable digital assistants present today and looming tomorrow to crawl our website on a client’s behalf by delivering a well-structured, server-side rendered DOM free of the <a class="markup--anchor markup--p-anchor" href="https://frontendmasters.com/blog/light-dom-only/" rel="noopener" target="_blank">shadow</a>.</p>
+<p class="graf graf--p">We’ve already experimented with letting agentic browsers like <a class="markup--anchor markup--p-anchor" href="https://www.diabrowser.com/" rel="noopener" target="_blank">Dia</a> and <a class="markup--anchor markup--p-anchor" href="https://www.perplexity.ai/comet" rel="noopener" target="_blank">Comet</a> fully run loan applications for end-users, and we’re pushing ever forward on supporting that with intention, in the event that <a class="markup--anchor markup--p-anchor" href="https://www.salesforce.com/mulesoft/rpa/" rel="noopener" target="_blank">RPA</a> 2.0 becomes a predominant pattern over the next few years.</p>
+<p class="graf graf--p">Likewise, our observations on the slow decline of the importance of placement via content marketing (e.g., <em>Five Reasons Why Consolidation Loans Are Good For You!</em>) and the looming increase in importance of differentiation via product marketing (e.g., <em>Here’s What Differentiates Reach’s Consolidation Loan</em>) reinforce this choice, as we plan for content to come to our dot com for the first time and we layer in server-side static content management into our SSR approach.</p>
+<p class="graf graf--p">(N.B., Best of all? Investing in SSR and a well-structured, content-hydrated DOM makes our site friendly to screen-readers and narration attuned to <a class="markup--anchor markup--p-anchor" href="https://www.w3.org/TR/WCAG21/" rel="noopener" target="_blank">WCAG accessibility</a>, which allows us to help an important and under-served group of prospective clients in the process, too.)</p>
+<p class="graf graf--p"><strong>Our API Layer</strong></p>
+<p class="graf graf--p">That Experience layer, of course, will be built on <strong>our existing and evolving</strong> <strong>API layer</strong>, which is designed to drive velocity through simple abstraction and to support Agentic interactions intentionally.</p>
+<p class="graf graf--p">Here, we believe firmly the long-discussed, oft-maligned fever dream of <a class="markup--anchor markup--p-anchor" href="https://en.wikipedia.org/wiki/HATEOAS" rel="noopener" target="_blank">HATEOAS</a> that never came to pass as intended with the REST-ish APIs of the 2010s, will finally come to fruition.</p>
+<p class="graf graf--p">Strictly-defined and semantically-sound resource endpoints, and the links between them, will be much more easily adapted to MCP (or, inevitably, whatever <a class="markup--anchor markup--p-anchor" href="https://xkcd.com/927/" rel="noopener" target="_blank">USB-C to MCP’s USB-A emerges</a> in the years ahead).</p>
+<p class="graf graf--p"><a class="markup--anchor markup--p-anchor" href="https://www.stainless.com/docs/guides/generate-mcp-server-from-openapi?utm_source=google&amp;utm_medium=search&amp;utm_campaign=mcp_server&amp;gad_source=1&amp;gad_campaignid=22450377064&amp;gbraid=0AAAAA96AW-f8nUsXRJEBtn3tFFCm5Diru&amp;gclid=Cj0KCQjw-4XFBhCBARIsAAdNOkv4qgXp9mZiemom3Y6uTyO3dAl7gEWlZcDl7t-MT16AyFHVNKwCR-oaAlETEALw_wcB" rel="noopener" target="_blank">Generating MCP-capable APIs from solid RESTful ones is, as such, already trivial</a>, and we expect system-to-system interactions and APIs to become even more essential to any financial service provider’s success.</p>
+<p class="graf graf--p"><strong>Our ML Layer</strong></p>
+<p class="graf graf--p">All this talk of agents suggests our entire “ML” strategy is focused on distribution. But we’re not just becoming a wall socket for other agentic and ML providers.</p>
+<p class="graf graf--p">We are ourselves continuing to invest in our own ability to utilize probabilistic models and probabilistic automation to drive efficiency and underwriting efficacy.</p>
+<p class="graf graf--p">With our <strong>existing</strong> <strong>and expanding ML layer</strong>, we have already applied first- and third-party models to varied parts of our underwriting process, and we’ll be <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/predictive-underwriting-with-salesforce-private-connect-flows-aws-sagemaker-and-lightgbm-8ff3e8ef1b8" rel="noopener" target="_blank">continuing to invest in more in-house models to complement our existing production ones</a>, where we see clear ROI.</p>
+<p class="graf graf--p">Our technique toolbox is expanding too, as we expand beyond statistical scoring models.</p>
+<p class="graf graf--p">We’ve already seen the value of LLMs for the obvious use cases <a class="markup--anchor markup--p-anchor" href="https://medium.com/@rachel.blum_83237/enable-natural-language-querying-of-your-snowflake-marketplace-data-with-native-apps-cortex-7df994d1ae0d" rel="noopener" target="_blank">like natural language-based data search for our in-house B.I. and analytics practices</a> and we believe strongly in the value of <a class="markup--anchor markup--p-anchor" href="https://www.salesforce.com/customer-stories/agentforce-for-customer-support/" rel="noopener" target="_blank">agentic interaction in the Call Center to help with initial case triage and time-to-resolution</a>.</p>
+<p class="graf graf--p">That’s made us bullish to experiment with <a class="markup--anchor markup--p-anchor" href="https://openreview.net/forum?id=06ZvHHBR0i" rel="noopener" target="_blank">emerging techniques like multi-agent adversarial evaluations</a> for underwriting processes like document verification; if these experiments prove successful, the operationalized automation could represent a significant cost and complexity reduction for our vendor-heavy fraud program.</p>
+<p class="graf graf--p">And that ties into the last pillar of our strategy: protection through calculated but simple abstraction.</p>
+<p class="graf graf--p"><strong>Our Infra Layer</strong></p>
+<p class="graf graf--p">To consolidate and simplify our in-house operations and empower our vendor fluidity as markets and needs and costs change, our infra layer has continued to evolve with deliberate intent to insulate ourselves from any particular vendor’s whims — as well as the risks associated with owning our own in-house tech builds and our in-house data platform.</p>
+<p class="graf graf--p">Our Data Platform and our Call Center established a beachhead for platform infrastructure practice, and we now push to apply that quality of principled and protected resource management to the business writ large.</p>
+<h4 class="graf graf--h4">Mapping Missions To Outcomes</h4>
+<p class="graf graf--p">With that plan in place, we come back to our original goals as stated:</p>
+<ul class="postList">
+  <li class="graf graf--li">Make it easier for clients to understand what we do</li>
+  <li class="graf graf--li">Make it easier for clients to get the help we provide</li>
+  <li class="graf graf--li">Make it easier for many more people in the process</li>
+</ul>
+<p class="graf graf--p">Each of these three goals maps directly to our enterprise architecture and tech strategy as well as our biz strategy — because they’re the same strategy.</p>
+<p class="graf graf--p">To make it easier for clients to <strong>understand what we do</strong>, we’re investing in a <strong>digital experience and in content marketing tools that enable us to tell our own story to consumers who come to us</strong> — not to pump the numbers with slop designed to drive ads on Google.</p>
+<p class="graf graf--p">To make it easier for clients to <strong>get the help we provide</strong>, we’re equipping our loan origination and servicing systems with <strong>MCP-capable APIs and RPA-friendly accessible web experiences that enable agents and agentic platforms</strong> to do everything from get product info to fully submit applications, payments, and more — anything a client can do on our website or over the phone, they should be able to do with an assistant.</p>
+<p class="graf graf--p">To make it easier to <strong>help more people in the process</strong>, we’re streamlining our costs and improving our resilience to enable us to both reach and to handle 10x more clients in the years ahead.</p>
+<h4 class="graf graf--h4">Our Digital Imperative</h4>
+<p class="graf graf--p">As we once wrote on this blog, we’re emboldened as a team to <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593" rel="noopener" target="_blank">prove that Wall Street Bros can clickops and code, too</a>.</p>
+<p class="graf graf--p">But this go around, things are different. Now, it’s not just us advocating to improve tech in order to prove we’re a well-oiled, build-capable business.</p>
+<p class="graf graf--p">The world has already changed, and we as a team and a company remain committed to our mission to help our clients outsmart debt for good.</p>
+<p class="graf graf--p">You can’t hallucinate your way out of debt, and that’s why it is imperative that we meet all of the digital assistants, agentic platform providers, and our prospective clients not where they’re going to be but where they already are.</p>
+<p class="graf graf--p">And we will.</p>
+<p class="graf graf--p"><em>Huge thanks to our incredible product engineering organization, to my partner Jonathan, and to the rest of the exec team at Reach for giving us the runway and the support to help us embody Michigan J. Frog.</em></p>
+<p class="graf graf--p"><em>And hey, if you’re interested, stay tuned to </em><a class="markup--anchor markup--p-anchor" href="https://www.reach.com/corporate/careers" rel="noopener" target="_blank"><em>our careers site</em></a><em>. We’re always keeping an eye out for awesome engineers, product managers, and product designers — among other roles!</em></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p>
+          By
+          <a href="https://medium.com/@frankycaron" class="p-author h-card"
+            >Frank Caron</a
+          >
+          on
+          <a href="https://build.reach.com/debt-is-no-hallucination-on-llms-a-new-digital-imperative-and-reachs-path-forward-1411c2a1ffa2"
+            ><time class="dt-published" datetime="2025-08-18T00:46:47.000Z"
+              >August 18, 2025</time
+            ></a
+          >. Originally published in
+          <a href="https://build.reach.com">Build @ Reach Financial</a>.
+        </p>
+      </footer>
+
+    <script src="/js/grayscale.js?v=2"></script>
+    </article>
+  </body>
+</html>

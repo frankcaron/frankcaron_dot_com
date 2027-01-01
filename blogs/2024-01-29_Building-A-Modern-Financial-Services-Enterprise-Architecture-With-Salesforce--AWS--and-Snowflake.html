@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Here’s a hot take: the moniker “fin-tech” is one of the worst things that ever happened to the financial services industry.">
+      <meta name="author" content="Frank Caron">
+<meta name="keywords" content="product management, sales engineering, product marketing, technical writing, documentation, content marketing, marketing, content writing, blogging, blogs, blog, writing, documents, API, APIs, SDKs, SDK, API documentation, knowledge management, knowledgebases, consulting, freelance">
+    <link rel="canonical" href="https://www.frankcaron.com/blogs/2024-01-29_Building-A-Modern-Financial-Services-Enterprise-Architecture-With-Salesforce--AWS--and-Snowflake.html">
+    <meta property="og:url" content="https://www.frankcaron.com/blogs/2024-01-29_Building-A-Modern-Financial-Services-Enterprise-Architecture-With-Salesforce--AWS--and-Snowflake.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Building A Modern Financial Services Enterprise Architecture With Salesforce, AWS, and Snowflake">
+    <meta property="og:description" content="Here’s a hot take: the moniker “fin-tech” is one of the worst things that ever happened to the financial services industry.">
+    <meta property="og:image" content="https://www.frankcaron.com/img/frankcaron-logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Building A Modern Financial Services Enterprise Architecture With Salesforce, AWS, and Snowflake">
+    <meta name="twitter:description" content="Here’s a hot take: the moniker “fin-tech” is one of the worst things that ever happened to the financial services industry.">
+    <meta property="article:published_time" content="2024-01-29T11:46:19.000Z">
+    <meta property="article:author" content="https://www.frankcaron.com/#frank-caron">
+
+    <title>Building A Modern Financial Services Enterprise Architecture With Salesforce, AWS, and Snowflake — Frank Caron</title>
+
+    <!-- Preconnect to external origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="../css/bootstrap.min.css?v=2" rel="stylesheet">
+  <link href="../css/grayscale.css?v=2" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css?v=2" rel="stylesheet">
+
+<!-- Buy Me A Coffee -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="frankcaron" data-description="Support me on Buy me a coffee!" data-message="Support my writing so that someday I can escape the shackles of corporate America. " data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XVJ667VF2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1XVJ667VF2');
+  </script>
+
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.frankcaron.com/blogs/2024-01-29_Building-A-Modern-Financial-Services-Enterprise-Architecture-With-Salesforce--AWS--and-Snowflake.html",
+  "headline": "Building A Modern Financial Services Enterprise Architecture With Salesforce, AWS, and Snowflake",
+  "url": "https://www.frankcaron.com/blogs/2024-01-29_Building-A-Modern-Financial-Services-Enterprise-Architecture-With-Salesforce--AWS--and-Snowflake.html",
+  "datePublished": "2024-01-29",
+  "dateModified": "2024-01-29",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.frankcaron.com/#frank-caron",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/frankcaron",
+      "https://github.com/frankcaron",
+      "https://frankycaron.medium.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.frankcaron.com/#website",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.frankcaron.com/img/frankcaron-logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.frankcaron.com/blog.html",
+    "name": "The Ramblings",
+    "url": "https://www.frankcaron.com/blog.html"
+  },
+  "inLanguage": "en-US",
+  "image": "https://www.frankcaron.com/img/frankcaron-logo.png"
+}
+  </script>
+</head>
+  <body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-custom" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand page-scroll" href="/index.html#page-top">
+                    <i class="fa fa-play-circle"></i>  <span class="light">Frank</span> Caron
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
+                    <li class="hidden">
+                        <a href="/index.html#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#about">Aboot</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#download">Rovings</a>
+                    </li>
+                    <li>
+                        <a href="/blog.html">Ramblings</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#contact">Parlay</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="p-name">Building A Modern Financial Services Enterprise Architecture With Salesforce, AWS, and Snowflake</h1>
+      </header>
+      <section data-field="body" class="e-content">
+        <section class="section section--body section--first section--last">
+
+          <div class="section-content">
+            <div class="section-inner sectionLayout--insetColumn">
+<p class="graf graf--p"><em>Hi there! </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/u/b9c0d0feb747" rel="noopener" target="_blank"><em>Frank</em></a><em> here. Super hyped to share another engineering deep dive. For more context on this blog, see </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/reach-financial-engineering-blog/hello-world-2dde9e1eec94" rel="noopener" target="_blank"><em>our inaugural “Hello, World”</em></a><em> post.</em></p>
+<p class="graf graf--p">Here’s a hot take: the moniker “fin-tech” is one of the worst things that ever happened to the financial services industry.</p>
+<p class="graf graf--p">And if our team here at Reach Financial had fallen prey to drinking that hemlock, the company would’ve poisoned itself irreparably.</p>
+<p class="graf graf--p">Spoiler alert: it didn’t. We’re good. And we’re evolving the digital tech behind our business with calculated intention to maintain positive unit economics and improve our margins while minimizing staff growth.</p>
+<p class="graf graf--p">How? We’re building on top of a foundation that blends SaaS, PaaS, and IaaS in careful proportion, and we’re investing in our key team members vs. chasing <a class="markup--anchor markup--p-anchor" href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month" rel="noopener" target="_blank">the mythical (wo)man month</a> by hiring hundreds.</p>
+<h4 class="graf graf--h4">Reaching For The History Books</h4>
+<p class="graf graf--p">During the late 2000s through to the early 2020s, as low interest rates drove venture capital into the frothy pools of tech start-ups, there was born a belief across industry that adding “tech” to your business plan’s headline and dumping cash into custom software was the ultimate secret to success.</p>
+<p class="graf graf--p">“<a class="markup--anchor markup--p-anchor" href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/every-company-is-a-software-company-six-must-dos-to-succeed" rel="noopener" target="_blank">All companies must become software companies</a>,” a corporate slide deck too close to my heart proudly proclaimed as it attempted to sell software to non-software companies.</p>
+<p class="graf graf--p">The challenge with that mentality, however, is that it began to bleed deeply into the philosophy of the business itself and became—all too often as these last few years have proved—fatal to the underlying OpEx balance of that business. Tech for tech’s sake is, as it turns out, <em>super wasteful</em>.</p>
+<p class="graf graf--p">Finance companies, healthcare companies, manufacturing companies: these companies need to use technology to improve their unit economics, of that there is no question, but to become a software company, to invest like a software company, and to staff like a software company are <em>anti-goals</em> and, in fact, will more likely kill the business than save it.</p>
+<p class="graf graf--p">And that’s exactly what’s happening in industry now. Big Tech survives but “Mid” tech is dying, consolidation is happening, and suddenly the “legacy” industries of old are cool again while Big Tech starts to look and act more like the retail, auto, and oil companies of old. Big Tech isn’t cool anymore. It’s just business, like everything else.</p>
+<p class="graf graf--p">Thankfully, our executive team at Reach was keenly aware of this trend, and in its digitization journey, they chose to focus on our balance sheet instead of chasing the latest bouncing tech ball.</p>
+<p class="graf graf--p">Thanks to that behavior, the company remains profitable and poised for big things while many of its peers struggle with funding, poor yields, and other catastrophic problems.</p>
+<h4 class="graf graf--h4">The Reach From 0 To 1</h4>
+<p class="graf graf--p">So how, exactly, did Reach manage to do this while being a digital-only operation?</p>
+<p class="graf graf--p">Reach has no brick-and-mortar storefronts, and while we do have an incredible team of humans working directly with our clients over the phone, we are an entirely digital operation through and through.</p>
+<p class="graf graf--p">For most of our clients, we’re a website that gives them money.</p>
+<p class="graf graf--p">So how, exactly, did we do that so much more cost-effectively than other finance companies?</p>
+<p class="graf graf--p">The story begins with a simple decision that the founding team made from the jump: Salesforce was to be the company’s digital engine.</p>
+<p class="graf graf--p">As a managed SaaS (software-as-a-service) product, Salesforce CRM provides many out of the box and configurable tools for a business’ employees to manage workflows and get work done faster.</p>
+<p class="graf graf--p">Customer data lookups, sales opportunity management, service request triage, and even more recently things like telephony and digital engagement across messaging, email, and chat are all obvious “sales and service” jobs to be done that Salesforce is designed to solve beautifully.</p>
+<p class="graf graf--p">Behind those packaged products, though, is a PaaS (platform as a service) that runs fully managed by Salesforce but provides savvy administrators and developers the ability to build customer-facing experiences that run complex process automation like underwriting a loan. The platform can even act as the a basic data warehouse for complex financial analytics.</p>
+<p class="graf graf--p">Few folks, let alone most engineers, know Salesforce is a PaaS. It is, and it can be quite an effective one — soon <a class="markup--anchor markup--p-anchor" href="https://www.salesforce.com/news/press-releases/2021/09/20/idc-salesforce-economy-2021/" rel="noopener" target="_blank">a $1.6 trillion dollar economy</a> itself.</p>
+<p class="graf graf--p">Upon that platform, Reach built itself up to its current state: a profitable, two product company that was running with a team of less than ten product managers, engineers, and designers.</p>
+<p class="graf graf--p">That worked <em>wonderfully</em> for a spell.</p>
+<h4 class="graf graf--h4">Further Growth Proves Out Of Reach</h4>
+<p class="graf graf--p">However, as with all things digital, the architecture that got you from 0 to 1 is not the architecture that gets you from 1 to 100.</p>
+<p class="graf graf--p">And so, starting last year, we began a multi-year journey to extend our technical foundation to expand Reach’s market position <em>vertically</em> (in terms of volume) and <em>horizontally</em> (in terms of products and services offered).</p>
+<p class="graf graf--p">Making matters slightly more complicated was the fact that while Salesforce as a platform does enable you to do a ton, outside of forcing a certain amount of unit test coverage, it’s a woefully dangerous platform to get addicted to because of two simple facts:</p>
+<ol class="postList">
+  <li class="graf graf--li">It does not enforce in any way, nor even necessarily recommend, solid architecture patterns and development processes that scale well</li>
+  <li class="graf graf--li">It has generally attracted hobbyist “<a class="markup--anchor markup--p-anchor" href="https://trailhead.salesforce.com/" rel="noopener" target="_blank">administrator developers</a>” (adminlopers) who don’t have strong software engineering fundamentals and thus inevitably build things that can’t scale</li>
+</ol>
+<p class="graf graf--p">As a result of those two facts, Reach organically built a <em>robust</em> set of intermingling business logic, point-to-point integrations, and (affectionately-named after the CEO of Salesforce) Marc-itecture that was designed solely to circumvent <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm" rel="noopener" target="_blank">Salesforce system limits</a> instead of using that <em>very</em> <em>big brain</em> to drive actual business value.</p>
+<p class="graf graf--p">And in the process, Reach has struggled to scale its Salesforce Engineering practice, as great Salesforce engineers are extremely rare and <em>extremely</em> expensive. Hiring is already hard; finding unicorns is not a viable strategy for predictable, stable, and OpEx-effective growth.</p>
+<p class="graf graf--p">The fact that Reach got this far is a testament to the small pool of literally 1.5 day one engineers that put the entire company on their backs. They did amazing work with what they were given in terms of time, resources, and understanding — and they will forever be heroes at the center of our team.</p>
+<p class="graf graf--p">All that said, at the end of 2022, here we stood:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*DUzxGP2PTf6yyhVKMDjD4Q.png" alt="" />
+  <figcaption class="imageCaption">Salesforce As The Central Planet, With Moons Aplenty</figcaption>
+</figure>
+<p class="graf graf--p">With years of organic evolution, our platform had…</p>
+<ul class="postList">
+  <li class="graf graf--li">no clear enterprise architecture strategy,</li>
+  <li class="graf graf--li">no domain-driven software design model,</li>
+  <li class="graf graf--li">a database object model that does 4 different jobs at once (direct <a class="markup--anchor markup--p-anchor" href="https://en.wikipedia.org/wiki/Operational_data_store" rel="noopener" target="_blank">ODS</a> for the end consumer website and consumer facing automation; internal <a class="markup--anchor markup--p-anchor" href="https://en.wikipedia.org/wiki/Operational_data_store" rel="noopener" target="_blank">ODS</a> for employee jobs to be done and servicing tasks; data warehousing for BI and analytics; and <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.c360_a_bring_your_own_model.htm&amp;language=en_US&amp;type=5" rel="noopener" target="_blank">machine learning execution</a>),</li>
+  <li class="graf graf--li">no true observability, DR/BCP strategy, or documentation to handle daily mission critical underwriting operational tasks and fires, let alone true revenue-halting infrastructure failures,</li>
+  <li class="graf graf--li">and no ability to “pay to go faster” on a lot of the compute constraints enforced by the nature of Salesforce’s multi-tenant SaaS approach.</li>
+</ul>
+<p class="graf graf--p">The limits of what was possible on Salesforce for a company of this size were, if you’ll pardon the pun, Reached.</p>
+<h4 class="graf graf--h4">Extending Our Reach</h4>
+<p class="graf graf--p">And so, the time to go off-platform and build some real big boy and big girl software to support the business had arrived.</p>
+<p class="graf graf--p">And <em>boy howdy</em> did that scare folks.</p>
+<p class="graf graf--p">In looking at its peers in the industry, the next phase of growth seemed to require building a team of hundreds of engineers, going full custom software for everything, and ultimately investing in a technology and tech team OpEx which would be incredibly difficult to make work with the economic model and risk appetite of a traditional finance company.</p>
+<p class="graf graf--p">Reach isn’t a bank: it’s not collecting fees on mass consumer capital sitting around in savings accounts. Reach isn’t a predatory lender: it’s not extorting and drawing down huge takes from unfortunate people. And Reach has taken on no outside venture capital: this is a homegrown business profitable since inception in which profits — not employee equity— are reinvested for growth.</p>
+<p class="graf graf--p">An exit plan and passing the buck to the public market for a business model that can never work is not the reason Reach exists. Rather, Reach is just a good old fashioned <em>business</em>. It makes more than it takes.</p>
+<p class="graf graf--p">So how, then, could the business approach augmenting what it had built for scale without devolving into a 200 person engineering shop building <em>MyFaceSpaceBookFlix</em> when all it needed was a better pricing engine behind a web-to-lead form?</p>
+<p class="graf graf--p">A string of tech leaders had come into and then out of the business ready to throw the baby out with the bathwater, custom build literally everything, and disregard one of the very key competitive advantages that Reach had built itself up on.</p>
+<p class="graf graf--p">The answer, instead, lies as with most things: somewhere in the middle.</p>
+<p class="graf graf--p">Many of our team members on the technology team at Reach spent years (some of us decades) in the custom software business. But a few of us also spent time in the business of consulting for non-software companies on how to buy vs. build and how to manage overall operating costs.</p>
+<p class="graf graf--p">In doing so, we’ve developed a strong point of view around how to blend all of SaaS, PaaS, and IaaS to bring the best of the three worlds together while minimizing both the time to deliver and the total headcount required to do so — along with the risk involved in all of it.</p>
+<p class="graf graf--p">When you begin to deeply look at the Big Tech marketplace as of 2024, there are two things that become clear:</p>
+<ul class="postList">
+  <li class="graf graf--li">The technology company consolidation process has only just begun, and many vendors are going to either be bought and collapsed or otherwise die out as “free VC funding” dries up with no public market interest in shouldering the exit burden. That includes many, many popular platforms that millions use today that <a class="markup--anchor markup--p-anchor" href="https://www.invisionapp.com/inside-design/invision-design-collaboration-services-shutdown/" rel="noopener" target="_blank">will suddenly disappear</a></li>
+  <li class="graf graf--li">Integration, data management, and security get immensely more complex and time-consuming when you pick vendors that aren’t part of the same “family”, and nothing will kill a business faster than hugely complex ongoing OpEx to maintain integrations between systems</li>
+</ul>
+<p class="graf graf--p">To solve for those problems, you have three choices:</p>
+<ol class="postList">
+  <li class="graf graf--li">Build up a huge team of engineers to custom build it all, so you’re not dependent on anyone.</li>
+  <li class="graf graf--li">Invest in a huge middleware layer so you can integrate a bunch of tiny point solution vendors, potentially with lower-skilled resources than engineers, using middleware and infrastructure platforms like Mulesoft</li>
+  <li class="graf graf--li">Align your vendor and tech choices to one of the big “software mafia families” and manage the tackling of your business requirements against the OOTB synergies between those stacks</li>
+</ol>
+<p class="graf graf--p">Reach is choosing the third. Why? Three simple reasons:</p>
+<ul class="postList">
+  <li class="graf graf--li">Building custom software should always be the last answer. All custom software is immediately tech debt, and paying debt down always comes at a cost to the balance sheet (with <em>hella</em>-compounding interest)</li>
+  <li class="graf graf--li">If you’re buying or building software just to use your software (e.g., middleware), you’re spending resources on something that while necessary is draining both capital and opportunity cost in time</li>
+  <li class="graf graf--li">Consolidating vendors in reality allows you to more accurately predict, control, and negotiate your costs — particularly as the biggest tech players like Amazon and Microsoft invest further in their platforms as “service and software provider ecosystems”, with “App Stores” that allow you to buy resold underlying software and services through a single enterprise license agreement</li>
+</ul>
+<p class="graf graf--p">So with our foundation already built on top of Salesforce, where do we go? To the increasingly solidifying “anti-Microsoft” stack:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*WwqnRIM6UQufuCGegGt7Kg.png" alt="" />
+</figure>
+<p class="graf graf--p">In its shared pursuits to combat Microsoft, all of Amazon, Salesforce, and Snowflake have been for years now building direct integrations and synergistic product offerings that allow the three stacks to work harmoniously together while allowing businesses like Reach’s to avoid over-investing in custom dev on top of or between any of them as the center of the universe.</p>
+<p class="graf graf--p">When our organic architecture is re-conceived with these stacks in mind, and reconstituted around an enterprise domain model that orients technology around the end-user and use case it is facilitating, we end up with something much more manageable and 1000x more scalable, both from a technical and staffing perspective:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*DeAYOr_i0q5T5WF9kF5dyQ.png" alt="" />
+  <figcaption class="imageCaption">Our Three-Pillar, Domain-Driven Architecture Is Already Coming To Life</figcaption>
+</figure>
+<p class="graf graf--p">The salient takeaways here follow:</p>
+<ul class="postList">
+  <li class="graf graf--li"><strong>Salesforce</strong> remains the employee-facing hub for all of our internal opreational work. The platform’s strength lie in its ability to easily and rapidly expose both information and workflows to employees, with tools that eliminate virtually all of the custom dev work required to deliver bespoke UIs and complex process automation logistics</li>
+  <li class="graf graf--li"><strong>AWS</strong> becomes our mission critical, performance sensitive automation engine for three tasks: heavy computational biz logic that works across large data volumes and must be super fast, as in our underwriting engine; borrower-facing UI for which we want to use off-the-shelf UI libraries, analytics, and optimization (e.g., A/B) tools to minimize bespoke engineering and Marc-itecture; warm and cold data storage and data movement between platforms.</li>
+  <li class="graf graf--li"><strong>Snowflake</strong> paired with Tableau expands as our enterprise BI hub, liberating both our Risk and Finance teams as well as all teams in the business to explore years and hundreds of millions of rows of data without concern for underlying limits or obtuse query restrictions imposed by Salesforce</li>
+</ul>
+<p class="graf graf--p">The beauty in this “three-legged stool” is that the strategic roadmaps of these platforms are all intermingling.</p>
+<p class="graf graf--p">Salesforce Data Cloud and Snowflake support <a class="markup--anchor markup--p-anchor" href="https://www.snowflake.com/en/data-cloud/workloads/collaboration/" rel="noopener" target="_blank">data sharing</a> now, which eliminates the need to ETL data between the platforms (but alas doesn’t support formula field refresh on less than a biweekly basis, which is admittedly a rough constraint).</p>
+<p class="graf graf--p">Snowflake allows you to <a class="markup--anchor markup--p-anchor" href="https://www.snowflake.com/technology-partners/amazon-web-services/" rel="noopener" target="_blank">deploy on top of your AWS infrastructure</a>, allowing you to consolidate and centrally control both security and cost.</p>
+<p class="graf graf--p"><a class="markup--anchor markup--p-anchor" href="https://help.tableau.com/current/pro/desktop/en-us/examples_snowflake.htm" rel="noopener" target="_blank">Tableau (Salesforce) and Snowflake directly connect with one another</a> and have for years; they’re old college buddies.</p>
+<p class="graf graf--p">AWS, Snowflake, Salesforce all integrate directly with one another via PrivateLink, with Salesforce‘s implementation called <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/blogs/2020/05/introducing-salesforce-private-connect" rel="noopener" target="_blank">Private Connect</a> allowing a lot of interesting Salesforce-to-AWS NLBs outcomes, including private web service integrations via AWS Lambda, ECS, and more.</p>
+<p class="graf graf--p">Salesforce and AWS also allow slick <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.dynamoDB_adapter_about.htm&amp;type=5" rel="noopener" target="_blank">Salesforce-to-DynamoDB</a> and <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.salesforce_connect_athena.htm&amp;type=5" rel="noopener" target="_blank">Salesforce-to-S3-via-Athena</a> data virtualization as well as a native high volume <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/platform/event-relay/overview" rel="noopener" target="_blank">event-driven relay that pipe Salesforce data change events directly into EventBridge</a> for further automation.</p>
+<p class="graf graf--p"><a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/featured-partners/salesforce/" rel="noopener" target="_blank">Best of all? AWS and Salesforce are now reselling each other’s products</a>, providing us with more choices to procure and manage our spend.</p>
+<p class="graf graf--p">The list goes on, but the value proposition to us, to the vendors, and to our customers is clear: simpler solutions, focused around purpose-built products that require less jankitecture and enable more cost-effective velocity.</p>
+<p class="graf graf--p">And hell, if we were a full blown bank? Throw in <a class="markup--anchor markup--p-anchor" href="https://www.thoughtmachine.net/" rel="noopener" target="_blank">Thought Machine</a>, itself AWS-native, and off we go: a cloud-native financial services provider.</p>
+<p class="graf graf--p">This is what the future of tech as “legacy” biz enabler looks like. And it’s not sexy: it’s cost-effective and comparatively simple.</p>
+<h4 class="graf graf--h4">Unto The (B)reach</h4>
+<p class="graf graf--p">We’re a year into this three year journey at this point, and so far, we’ve learned a ton in the process.</p>
+<p class="graf graf--p">Some things have gone far better than we could have anticipated. <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/predictive-underwriting-with-salesforce-private-connect-flows-aws-sagemaker-and-lightgbm-8ff3e8ef1b8" rel="noopener" target="_blank">Integrating Sagemaker and moving our machine learning into a Private Connect’d stack</a> has been one of the big successes.</p>
+<p class="graf graf--p">Other efforts, less so. Trying to untangle our data warehouse and liquidate years and more than 1 billion data rows from Salesforce Core to Snowflake has proven to be super difficult. While we’re making inroads with tools like FiveTran to synchronize data between the two platforms, Salesforce’s unique data model infrastructure and nuanced formula field handling have posed significant problems for data sync.</p>
+<p class="graf graf--p">If we’re being honest, we’ve also leaned outside of the three providers for critical supporting resources: Datadog for observability; Github and Github Copilot for our CI/CD and continuous learning; OwnBackup, to begin a 2TB Salesforce data archival process of pain and agony; a host of modern tools for proper test automation including Playwright; and more. We also have a ton of <em>true</em> fin-tech integrations, including tools like Plaid, integrations with the credit bureaus, and more.</p>
+<p class="graf graf--p">Nevertheless, as the inevitable trials and tribulations continue to become triumphs, one thing remains clear: we’re building a modern enterprise architecture that makes well-reasoned trade-offs between complexity and simplicity, cost and cost-optimization, and risk versus reward to ensure that we don’t trip and stumble into the “fin-tech” trap.</p>
+<p class="graf graf--p">We’re a finance company. And we’re proud to be. We don’t need to be a software company to succeed and drive value for shareholders, employees, and customers alike, because as it turns out, Wall Street Bros can clickops and code, too.</p>
+<p class="graf graf--p"><em>Huge thanks to our killer automation engineering team members Jim, LJ, Anas, Michal, Afzan, Ruslan, Mujahid, Chris, Luca, Jon, Patrick, Torey, Juanito, Mike, Danny, and our intrepid Product and Design team as well as our CFO Alan and COO Alex for their support in this process.</em></p>
+<p class="graf graf--p"><em>And hey, if you’re interested, stay tuned to </em><a class="markup--anchor markup--p-anchor" href="https://www.reach.com/corporate/careers" rel="noopener" target="_blank"><em>our careers site</em></a><em>. We’re always keeping an eye out for awesome automation engineers and automation strategists.</em></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p>
+          By
+          <a href="https://medium.com/@frankycaron" class="p-author h-card"
+            >Frank Caron</a
+          >
+          on
+          <a href="https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593"
+            ><time class="dt-published" datetime="2024-01-29T11:46:19.000Z"
+              >January 29, 2024</time
+            ></a
+          >. Originally published in
+          <a href="https://build.reach.com">Build @ Reach Financial</a>.
+        </p>
+      </footer>
+
+    <script src="/js/grayscale.js?v=2"></script>
+    </article>
+  </body>
+</html>
