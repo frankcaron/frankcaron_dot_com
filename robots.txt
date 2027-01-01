@@ -2,7 +2,8 @@ User-agent: *
 Allow: /
 
 # The Ramblings (/blog.html, /blogs/) are hidden from search with a
-# <meta name="robots" content="noindex, nofollow"> tag on every page.
+# <meta name="robots" content="noindex, nofollow"> tag on every page,
+# except the posts featured on the homepage, which are listed in sitemap.xml.
 # Do NOT Disallow them here: crawlers blocked by robots.txt never see the
 # noindex tag, so already-indexed posts would linger in results.
 
