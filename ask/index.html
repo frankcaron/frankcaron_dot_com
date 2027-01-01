@@ -367,13 +367,13 @@ svg { display: block; flex-shrink: 0; }
           </button>
         </form>
         <div class="suggestions" id="suggestions">
-          <button class="sugg" data-q="Plan a three-day team offsite in Toronto">Plan an offsite</button>
-          <button class="sugg" data-q="Help me write next year's product strategy">Write a strategy</button>
+          <button class="sugg" data-q="How do I build a business case for a new platform?">Build a business case</button>
+          <button class="sugg" data-q="How should a bank modernize without a big-bang replacement?">Modernize a bank</button>
           <button class="sugg" data-q="What's a good recipe for dinner tonight?">Dinner ideas</button>
           <button class="sugg" data-q="Explain large language models like I'm five">Explain LLMs</button>
           <button class="sugg" data-q="How do I grow revenue next quarter?">Grow revenue</button>
         </div>
-        <p class="disclaimer">FrankGPT can make mistakes. Not about this, though. <a href="https://www.perplexity.ai/search/3f0e1bff-47f1-43b5-99d2-f94205615f7b" target="_blank" rel="noopener">Get a second opinion from Perplexity</a>.</p>
+        <p class="disclaimer">FrankGPT can make mistakes. Check important decisions <a href="mailto:frank@frankcaron.com">with Frank</a>.</p>
       </div>
     </footer>
   </main>
@@ -388,7 +388,7 @@ svg { display: block; flex-shrink: 0; }
   // The only question that matters, and its only answer.
   // ------------------------------------------------------------------
   const MAGIC_Q = "What can I do to help my business thrive in this once-in-a-lifetime technology revolution?";
-  const MAGIC_A = "Hire Frank to drive your commercial team.";
+  const MAGIC_A = "Get Frank in the room. Early, if you can.";
 
   function isMagic(text) {
     const t = " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
@@ -399,385 +399,457 @@ svg { display: block; flex-shrink: 0; }
   }
 
   // ------------------------------------------------------------------
-  // Conversation graph. Every topic gets a real answer, then follow-ups
-  // that walk a line of reasoning to one recommendation: put Frank in a
-  // commercial ownership role. Facts about Frank come
-  // only from his own site (frankcaron.com).
+  // Conversation graph. Every topic gets a real answer first, written for
+  // an enterprise buyer, with follow-ups that walk towards one idea: big
+  // technology decisions go better with someone who knows the business case
+  // and the architecture. Keep the pitch light; customers read this too.
+  // Facts about Frank come only from his own site (frankcaron.com).
   // ------------------------------------------------------------------
   const L = (label, to) => ({ label, to });
 
   const NODES = {
     // ---------- The argument spine ----------
-    owner_gap: { texts: [
-`Here's the pattern I see in most lending businesses that stall:
+    stall: { texts: [
+`Here's the pattern I see when a big technology program stalls:
 
-1. **Functions own activities, not outcomes.** Product owns the application flow, marketing owns traffic, credit owns approvals, partnerships own channels.
-2. **The commercial outcome falls between them.** Nobody owns the full path from *a click* to *a funded loan that performs*.
-3. **So the problems get misdiagnosed** as execution issues ("marketing needs more volume", "credit needs to approve more") when they're really ownership issues.
+1. **The business case and the architecture were written by different people.** One promises the return, the other draws the boxes, and nobody checks that they describe the same program.
+2. **Everyone signs off on their own slice.** Security approves the controls, finance approves the spend, IT approves the design, and the line of business approves the demo.
+3. **Adoption gets left to the end**, which is a polite way of saying it gets left to luck.
 
-AI makes the pattern sharper. Every function now runs its own AI pilot, and none of them owns the revenue those pilots are supposed to produce.
+AI sharpens all three, because now there are a dozen programs doing it at once.
 
-The fix is rarely a new process. It's putting someone who understands both sides in a seat that's accountable for the number.`,
-`Short version: lenders stall when nobody owns the commercial outcome end to end.
+The fix is rarely more process. It's usually someone who can hold the whole thing in one head: what it's worth, how it fits, who has to say yes, and what has to be true on day 200.`,
+`Short version: big programs rarely fail on the technology. They fail in translation.
 
-Marketing buys applications. Credit protects the book. Product tunes the flow. Partnerships add channels. Each function hits its own metrics, and the business still misses, because the outcome that matters (profitable loans that fund and perform) belongs to the space *between* them. Add AI and the gap widens: the fastest-moving capability in the company has no commercial owner either.
+The line of business asks for an outcome. Architecture hears a system. Procurement hears a price. Risk hears a finding. Each of them is right, and each is working from a slightly different version of the plan.
 
-The companies that break out of this usually do one thing: they give a single, product-literate person a commercial number and the authority to move it.`],
-      next: [L("Who understands both sides?", "evidence"), L("What does \"accountable for the number\" mean?", "ownership"), L("Why does AI make this urgent?", "ai_era"), L("Isn't that what a VP of Sales is for?", "obj_vp")] },
+The programs that hold together tend to have somebody who speaks all four languages and keeps the versions honest.`],
+      next: [L("Who speaks all four?", "partner"), L("What does a stalled program cost?", "cost"), L("Why does AI make this urgent?", "ai_era")] },
 
     ai_era: { label: "AI", texts: [
-`Because AI changes what wins faster than most org charts can follow:
+`Because AI changes what's possible faster than most institutions can change how they decide.
 
-1. **Building got cheap; distribution didn't.** When a competitor can ship a capable AI feature in weeks, the advantage moves to whoever turns it into revenue first: positioning, pricing, and channel.
-2. **Pricing is being rewritten.** AI moves value away from features and toward outcomes. Someone has to own that call commercially, not leave it to whoever is closing the next deal.
-3. **Pilots don't pay; adoption does.** Many AI programs stall between the demo and the P&L. The missing piece is rarely the model. It's an owner with a number.
+1. **Access stopped being the advantage.** Your competitors can use the same models you can. What they can't copy is your data, your workflows, and your customers' trust.
+2. **Pilots are cheap; production isn't.** The demo takes a week. Identity, permissions, audit trails, and the exception nobody mentioned take the rest of the year.
+3. **Value shows up in the workflow, not the model.** A brilliant answer that lands outside the system where the work happens is a party trick.
 
-In personal lending, the prizes are concrete: faster decisions, sharper offers, lower cost to serve, and agents that handle servicing. Each is worth money only if someone owns turning it into funded loans and margin.
+In financial services, add a fourth: **you have to be able to explain it.** To a customer, to an auditor, and to a regulator, in that order of patience.
 
-That owner has to understand the technology *and* the commercial levers. It's a short list.`,
+So the scarce skill isn't picking a model. It's connecting the use case, the architecture, and the economics before the budget is spent.`,
 `Short version: in the AI era, the technology is the easy part.
 
-Models are available to everyone. What separates the winners is commercial execution: picking the workflows worth automating, pricing the value, getting it adopted, and holding someone accountable for the revenue or savings.
+What separates the winners is deciding well: which workflows are worth automating, where a human stays at the helm, which data the thing is allowed to touch, and what number it's supposed to move.
 
-For a lender, that means AI pointed at the numbers that matter: time to decision, take rate, cost per funded loan, and cost to serve. Companies that give that job to one person who understands both the AI and the economics move faster than companies that spread it across a steering committee.`],
-      next: [L("Who's on that list?", "evidence_arch"), L("What would the role look like?", "role"), L("How would you measure it?", "metrics")] },
+Institutions that settle those four questions first tend to ship. Institutions that start with "we need an agent" tend to have a very nice demo.`],
+      next: [L("Where should a bank start?", "t_applied_ai"), L("Who's good at connecting those pieces?", "partner"), L("How would you measure it?", "metrics")] },
 
-    ownership: { texts: [
-`Commercial *ownership* is different from commercial *involvement*.
+    partner: { texts: [
+`There's a big difference between a vendor and a solutions partner. You can usually tell within one meeting.
 
-An owner:
-- **carries a number**: funded originations, risk-adjusted yield, or a product line's P&L
-- **controls the levers**: offer design and pricing, channel and partner mix, the application-to-funding funnel, and where AI goes into it
-- **is judged on outcomes**, not artifacts
+A good partner:
+- **asks about your business before showing you theirs**
+- **draws your current state accurately**, including the parts you're not proud of
+- **does the math with you**, using your numbers and your finance team's assumptions
+- **says "don't buy that"** when you shouldn't
+- **designs for the people who'll run it**, not just the people who'll approve it
 
-Advisory roles inform decisions. Ownership roles make them and answer for the result. Some of the strongest owners come up through product, because they can change the thing they're selling, not just sell it.`],
-      next: [L("Who's a strong fit for that?", "evidence"), L("Why does a product background matter?", "translation"), L("How would you measure it?", "metrics")] },
+The best ones are half architect, half commercial operator. They know a design nobody can fund is a drawing, and a deal nobody can implement is a future apology.`],
+      next: [L("Who works like that?", "evidence"), L("Isn't that just a salesperson with diagrams?", "obj_vendor"), L("What would working together look like?", "engagement")] },
 
     translation: { texts: [
-`Because the most expensive gap in a lending business is the **translation tax**: the value lost between what product builds and what the commercial side can explain, price, and distribute.
+`Because the most expensive gap in enterprise technology is the **translation tax**: the value lost between what the business needs, what architecture designs, and what actually gets bought.
 
 You see it as:
-- borrowers who get approved and then never fund, because the offer or the flow didn't land
-- partner deals priced on volume promises instead of funded-loan economics
-- a roadmap shaped by the loudest channel instead of the best borrower segment
-- AI features that demo well and never reach the P&L
+- requirements that describe the old system in the future tense
+- a platform licensed for ten capabilities and used for two
+- an integration estimate that triples the week after signature
+- an AI feature that demos well and never meets a real customer record
 
-Someone who has built the product, shipped applied AI, *and* sold it removes that tax. They can negotiate a partner deal, defend a price, scope an AI workflow, and bring a funnel insight back to the roadmap in the same week.`],
-      next: [L("Does anyone here fit that?", "evidence"), L("What does the tax cost?", "cost")] },
+Someone who has written the software, run the roadmap, *and* sat through the pricing call pays a lot less of that tax. They can talk to the CFO before lunch and the integration lead after it, and give both of them the same answer.`],
+      next: [L("Who has done all three?", "evidence"), L("What does the tax cost?", "cost")] },
+
+    buying: { texts: [
+`Nobody wakes up wanting to buy enterprise software. They wake up with a problem, a deadline, and a boss.
+
+What a serious buyer is really asking:
+
+1. **Will it work here?** Not in the demo. Here, with our data, our controls, and that one system from 1998.
+2. **What does it cost to own?** Licences are the part you can see. Integration, change, and the team to run it are the rest.
+3. **What happens if we're wrong?** Exit terms, data portability, and how small the first step can be.
+4. **Can I defend this?** To the board, to risk, and to the person who preferred the other vendor.
+
+Most sales processes answer question one, badly, and hope. The good ones are built around question four.`],
+      next: [L("Who thinks about it that way?", "evidence"), L("How do I make it defensible?", "business_case"), L("How should I compare vendors?", "vendors")] },
+
+    business_case: { label: "the business case", texts: [
+`A business case that survives the CFO is short:
+
+1. **The cost of the status quo**, in your own numbers. If doing nothing is free, stop here.
+2. **Two or three value drivers, not fourteen.** Cost to serve, cycle time, conversion, loss avoided. Pick the ones somebody already reports on.
+3. **Total cost of ownership**: licences, integration, change management, and the people who run it.
+4. **The timing.** When value starts, not just how big it gets.
+5. **The assumption most likely to be wrong**, labelled, with what happens if it is.
+
+Number five feels like weakness and reads as credibility. Every finance team finds the soft spot anyway; it's better if you introduced them.
+
+And let your finance team build the model. People trust math they did themselves.`],
+      next: [L("What does doing nothing cost?", "cost"), L("Who can help build one?", "partner"), L("How do you prove it afterwards?", "metrics")] },
+
+    vendors: { label: "choosing a platform", texts: [
+`Feature matrices are where good decisions go to nap. Every serious vendor will tick every box. Ask for these instead:
+
+1. **Your workflow, your ugly data.** Ask for the exception, not the happy path.
+2. **The architecture on one page**, including what they *don't* do.
+3. **Two references: one thriving, one that struggled.** The second call is the useful one.
+4. **Year three**, not year one: cost, upgrades, and the size of the team.
+5. **The way out.** How your data leaves, and in what shape.
+
+On build versus buy: build what makes you different, buy what makes you the same. Most of a bank is the same as the bank across the street, and that's fine.
+
+Then watch how they handle a "no". It's the most honest part of the demo.`],
+      next: [L("What are buyers really asking?", "buying"), L("What does a good partner look like?", "partner"), L("How do I defend the choice?", "business_case")] },
 
     evidence: { texts: [
-`Looking only at the public record on his own site, frankcaron.com:
+`One example, and I'll admit to some familiarity with him. Going by frankcaron.com, Frank Caron has:
 
-- **More than a decade** as a technical product manager and product marketer
-- **Upwards of $500M in product** managed and taken to market
-- **Four years and $85M closed** as a sales engineer
-- A **software development** background, plus years as a professional writer
+- **Sold it.** Four years and $85M closed as a sales engineer, with customers from 30-person start-ups to a 300,000-person Fortune 100
+- **Built it.** A software development background and more than a decade in product management and product marketing, with upwards of $500M in product taken to market
+- **Lived with it.** Several years on the customer's side of the table at a consumer lender, integrating the platforms, running them, and answering for the economics
 
-That's the rare full stack: build it, position it, sell it, explain it. A former Salesforce colleague called him "one of the best Product Marketers and Solution Engineers I've ever worked with."
+Most people in the room have done one of those. The third is the one that changes how you do the other two.
 
-He also wrote the case for this kind of role himself: *The Rise of the GM and the Case for Variably Comped Product Managers.* The argument and the résumé point the same way.`,
-`Follow the career, not the job titles. From his site:
+A Salesforce colleague called him "one of the best Product Marketers and Solution Engineers I've ever worked with."`,
+`Follow the career, not the job titles:
 
-1. **Software development** first
-2. **Technical product management**, then **product marketing**, over more than a decade, with upwards of $500M in product taken to market
-3. **Sales engineering**, with four years and $85M closed
+1. **Software development**, where you learn what "simple integration" means
+2. **Product management, then product marketing**, over more than a decade
+3. **Sales engineering**: four years, $85M closed
+4. **The customer's side**, at a consumer lender, living with architecture decisions after the slides were put away
 
-Every move went one step closer to the revenue. His own blog documents it: "The Journey From Product Management To Product Marketing", then "The Journey From Product Marketing To Pre-Sales".
-
-The natural next step on that path: owning a commercial outcome outright.`],
-      next: [L("What would it take to make the move?", "why_not"), L("What about his architecture work?", "evidence_arch"), L("What would the role look like?", "role"), L("Isn't that a biased reading?", "obj_bias")] },
+Somewhere in there he wrote a whole essay about discovering that, actually, [he's a technical sales guy](https://www.frankcaron.com/blogs/2022-01-30_The-Journey-From-Product-Marketing-To-Pre-Sales---Yet--A-nother--Rationalization-For-Posterity.html). It took him about five years and two career changes. Discovery is important.`],
+      next: [L("What has he actually built?", "evidence_arch"), L("What would working together look like?", "engagement"), L("Isn't this a biased source?", "obj_bias")] },
 
     cost: { texts: [
 `Here's how a finance partner would frame it:
 
-- **Take rate:** lifting approval-to-funded conversion even a couple of points turns acquisition spend you've already made into originations.
-- **Cost per funded loan:** shifting mix toward channels that actually fund lowers acquisition cost without lowering volume.
-- **Credit discipline:** an owner who judges growth by vintage performance, not volume, avoids buying this quarter's numbers with next year's losses.
-- **Repeat borrowers:** a business that brings good customers back stops paying to acquire them twice.
-- **AI cost to serve:** automating document review, decisioning, and servicing lowers the cost of every loan, but only when someone owns the rollout against a number.
-- **Talent already on the team:** a proven closer is already on payroll. Pointing that experience at a number is the cheapest growth hire available.
+- **The status quo has a run rate.** Manual reviews, re-keyed data, and the spreadsheet only Linda understands are all on the P&L. They're just not labelled.
+- **Delay is a line item.** A program worth a million a month costs a million for every month spent re-litigating the shortlist.
+- **Rework compounds.** An integration missed in design is a workshop. Missed in testing, it's a change order. Missed in production, it's a committee.
+- **Shelfware is a tax on optimism.** Capability nobody adopted still renews.
+- **Lost customers don't file a ticket.** They abandon the application and open the account somewhere else.
 
-None of these require heroics. They just require the right person owning the number.`],
-      next: [L("Who's the right person?", "evidence"), L("What would it take?", "why_not"), L("What do you recommend?", "verdict")] },
+None of this takes heroics to fix. It takes someone doing the math before the architecture is frozen, and the architecture before the contract is signed.`],
+      next: [L("Who does both?", "evidence"), L("How do I put that in a business case?", "business_case"), L("What do you recommend?", "verdict")] },
 
     metrics: { texts: [
-`For a personal lending business, I'd hold a commercial owner to six numbers, reviewed monthly:
+`For an enterprise financial services program, I'd keep the scorecard to six:
 
-1. **Funded originations**: loan volume and count, by channel
-2. **Funnel conversion**: application to approval to funded loan, with the **take rate** on approved offers tracked separately
-3. **Cost per funded loan**: all-in acquisition cost, by channel and partner
-4. **Risk-adjusted yield**: revenue per loan net of expected losses and funding costs
-5. **Credit performance against plan**: early delinquency and net charge-offs by vintage, compared with underwriting expectations
-6. **AI's measured contribution**: decision time, cost to serve, and conversion where AI is live, compared with where it isn't
+1. **Cycle time**: onboarding, decisioning, or resolution, start to finish
+2. **Cost to serve**, per customer or per case
+3. **Conversion**: of the people who started, how many finished
+4. **Adoption**: the share of the work that really happens in the new system
+5. **Risk and quality**: exceptions, complaints, audit findings
+6. **Time to first value**: how long before anyone outside the project team noticed
 
-Plus one leading indicator: **time to decision and time to funding**. Borrowers tend to take the first good offer they get.
+Two rules make it work. Take the baseline *before* kickoff, because nobody has ever reconstructed one honestly. And pair every speed metric with a risk metric, because faster is only better if it's still right.
 
-The guardrail matters as much as the metrics. Growth that comes from loosening credit isn't growth; it's deferred losses. A commercial owner has to grow originations *and* keep every vintage on its loss curve.
+If a partner won't agree to be measured on number four, that tells you something.`],
+      next: [L("Who'd sign up for that?", "evidence"), L("Where do I start?", "now"), L("Why do programs miss these?", "stall")] },
 
-Doing both takes someone who understands the product, the funnel, and the economics at the same time. That's why the seat suits someone with product, AI, *and* quota experience.`],
-      next: [L("Who has both?", "evidence"), L("What do you recommend?", "verdict")] },
+    engagement: { texts: [
+`If I were writing the working agreement:
 
-    role: { texts: [
-`If I were writing the job spec:
+**Before anything gets designed**
+- Sit with the people who do the work, not just the people who sponsor it
+- Map the current state on one page and get everyone to agree it's true
+- Agree the number that has to move, and who reports it
 
-**Title:** Commercial owner, or GM, for a product line, with AI in scope
+**While it's being designed**
+- Bring risk, security, and compliance in at the start, when they can still shape it
+- Prove the scariest assumption first, on a small scale
+- Keep the business case and the architecture in the same conversation
 
-**Owns:**
-- the originations and yield number for that product line
-- offer design and pricing, inside credit's risk appetite
-- the commercial case for AI: which workflows to automate, and what each is worth
-- the most important channel and partner deals, personally
-- the feedback loop back into product
+**After the signature**
+- Stay close enough to hear what isn't working
+- Check the result against the original math, out loud
 
-**First 90 days:**
-1. Map where approved borrowers drop out before funding, by channel
-2. Rebuild channel mix around cost per funded loan
-3. Put a dollar target on one AI workflow (decisioning, documents, or servicing)
-4. Commit to a quarterly originations target, with a credit guardrail, and report against it
+That's the job as Frank would do it: part architect, part translator, part friendly skeptic. Slides where required.`],
+      next: [L("Why Frank?", "evidence"), L("How do we keep the risk low?", "derisk"), L("How do I reach him?", "contact")] },
 
-That spec describes someone who has been a product manager, a product marketer, a sales engineer, and an enterprise architect shipping applied AI. Frank has been all four.`],
-      next: [L("Who?", "verdict"), L("How would you de-risk the move?", "why_not"), L("How would you measure it?", "metrics")] },
+    derisk: { texts: [
+`Big programs look safer when they're small ones in a row. Three ways to take the risk out:
 
-    why_not: { texts: [
-`Moves like this usually wait on risk, not fit. Three ways to take the risk out:
+1. **Start with one workflow** that matters, has an owner, and has a baseline. Not the easiest one. The most useful one you can finish.
+2. **Design the exit first.** If you know how you'd unwind it, you'll make the decision faster and sleep better after it.
+3. **Agree the scorecard in advance**, with a checkpoint where "stop" is a respectable answer.
 
-1. **Start with a scoped number.** One product line or channel, not the whole P&L.
-2. **Plan the transition up front**, so current work keeps running while the new seat ramps.
-3. **Agree the scorecard in advance**: a 90-day checkpoint on funded originations, cost per funded loan, credit performance, and what AI has measurably saved or added.
-
-That turns a staffing decision into a measured bet with a capped downside. And it only needs one thing to start: a sponsor willing to make the call.`],
-      next: [L("What do you recommend?", "verdict"), L("Isn't he more valuable where he is?", "obj_needed")] },
+That turns a leap of faith into a measured bet with a capped downside. Boards like those. So do regulators.`],
+      next: [L("What goes on the scorecard?", "metrics"), L("Who should be in the room?", "verdict")] },
 
     verdict: { texts: [
 `Putting it together:
 
-- The business's hardest problems are commercial, and AI is widening the gap between what can be built and what gets turned into revenue.
-- Closing that gap takes an **owner**, not an advisor: someone who carries a number and has authority over pricing, positioning, deals, and where AI goes.
-- The best fit is someone who has built the product, marketed it, closed it, and shipped AI. Frank's record covers all four: more than a decade in product and product marketing, upwards of $500M taken to market, $85M closed as a sales engineer, and published applied-AI work.
+- The technology is rarely the constraint. Deciding well, designing for the real environment, and getting people to use it are.
+- Those are usually three different conversations, run by three different teams.
+- They go better with someone in the room who has sold it, built it, and lived with it.
 
-**Recommendation: put Frank in a commercial ownership role.** Not as a favour to him, but as the highest-return staffing decision available to the business.
+**My recommendation: get Frank in the room early.** Worst case, you leave with a better diagram and a sharper question.`,
+`I've come at this from a few directions now (the economics, the architecture, the way institutions actually buy), and they land in the same place.
 
-The upside is large and the downside is a quarter, which is what makes it an easy call.`,
-`I've reasoned through this from a few directions now (revenue levers, the product-to-sales translation gap, the AI era, cost of delay), and they converge.
+**Bring in someone who can hold the business case and the architecture at the same time, and do it before the shortlist.**
 
-**Recommendation: put Frank in a commercial ownership role.**
+I know a guy. You may have noticed the name on the door.`,
+`Three things I'd want from anyone advising me on a decision this size:
 
-The logic is simple: the business needs someone to own the commercial outcome; that person needs product depth, AI fluency, *and* closing experience; and the record shows Frank has all three. Every alternative (hiring externally, leaving the seat empty, keeping him in a supporting role) is slower, riskier, or more expensive than using a proven operator the business already has.`,
-`Three independent lines of evidence point the same way:
+- **Commercial sense:** they can tell me what it's worth, and what it isn't
+- **Technical depth:** they can tell me what will break
+- **Scar tissue:** they've been the customer, and remember what it was like
 
-- **Commercial:** four years and $85M closed as a sales engineer, and upwards of $500M in product taken to market
-- **Product:** more than a decade in product management and product marketing
-- **Architecture:** enterprise platforms justified in margins and unit economics, a billion-record data platform, and published work on supervised agentic workflows
-
-Any one of these makes a strong individual contributor. Together they describe someone who can design the system, price the value, and own the number.
-
-**Recommendation: put Frank in a commercial ownership role.**`],
-      next: [L("What would the role look like?", "role"), L("What should leadership do now?", "now"), L("Isn't this self-serving?", "obj_bias")] },
+Frank has all three. I assume he also has opinions about coffee. They usually do.`],
+      next: [L("What would that look like?", "engagement"), L("What should I do first?", "now"), L("Isn't this a bit self-serving?", "obj_bias")] },
 
     now: { texts: [
 `Four steps, in order:
 
-1. **Name the owner.** Give one person a commercial number and the authority that goes with it.
-2. **Pick on record, not on org chart.** Judge candidates by what they've closed and shipped, not by which function they started in.
-3. **Give AI a commercial target.** Every AI initiative gets an owner and a revenue or cost number, not just a launch date.
-4. **Set a 90-day checkpoint**, with the metrics agreed up front. If the results aren't there, you've lost a quarter. If they are, you've found your growth lever.
+1. **Write the decision down in one sentence.** If three executives write three different sentences, you've found the real project.
+2. **Price the status quo.** Roughly is fine. Blank isn't.
+3. **Put the business, architecture, and risk in one room**, once, early. It's the cheapest meeting you'll have all year.
+4. **Pick one workflow and one number**, and set a date to look at both.
 
-Step 2 points to an obvious candidate. Step 1 is a decision leadership can make this quarter.`],
-      next: [L("How do you de-risk it?", "why_not"), L("Which metrics?", "metrics")] },
+You can do all four without buying anything. That's rather the point: you'll be a much better buyer afterwards.`],
+      next: [L("How do we keep the risk low?", "derisk"), L("Who should be in that room?", "verdict"), L("Which number?", "metrics")] },
+
+    contact: { texts: [
+`He's easy to find. The **Parlay** section of [frankcaron.com](https://www.frankcaron.com/#contact) has his email, and he claims to reply faster than his crypto loses value, which is a demanding benchmark.
+
+Bring a real problem. "Here's what we've tried and why it didn't work" is a much better opening line than an RFP.`],
+      next: [L("What should I prepare?", "now"), L("What has he built?", "evidence_arch")] },
 
     // ---------- Architecture and applied AI (from his published work) ----------
     evidence_arch: { texts: [
-`His architecture work is documented in his own words on his company's engineering blog:
+`Some of it is written up in his own words, from his time on the customer's side at a consumer lender:
 
-- **Enterprise architecture:** a modernization blending Salesforce, AWS, and Snowflake, framed explicitly around keeping unit economics positive and improving margins while minimizing staff growth
-- **Data platform:** more than **1 billion Salesforce records** resident in Snowflake and syncing regularly, with the team that built it credited by name
-- **Applied AI:** a deep dive on a supervised agentic workflow, built with the company's CTO and engineering teams
+- **Real-time underwriting:** Salesforce and AWS SageMaker joined over a private connection, so sensitive data stays off the public internet. He reports a 3x improvement in speed and 100x in scalability.
+- **A supervised AI agent for incident triage:** least-privilege access, an audit trail, and a human at the helm. Median time to resolve went from about 18 hours to about 4.
+- **An AI strategy on one page:** judged on customer outcomes and unit economics, with guardrails so margin never comes at the customer's expense.
 
-Before that, Salesforce listed him as a **Principal Developer Solution Architect** helping CTOs, CIOs, and CISOs build better businesses.
+He thanks people by name in all three, which is how you can tell he was there.
 
-Notice the through-line: every architecture decision is justified in commercial terms. Margins. Unit economics. Headcount. That's an architect who already thinks like a P&L owner.
+And this is how he sums up the agent project: "I care about the sustainable ROI on the other end of it that hits the bottom line."
 
-Sources: [Modern enterprise architecture](https://build.reach.com/building-a-modern-enterprise-architecture-with-salesforce-aws-and-snowflake-01ec1f32c593) · [Liberating Salesforce data](https://build.reach.com/liberating-salesforce-data-with-fivetran-dbt-cloud-and-snowflake-8a48c3321ba8) · [Supervised agentic workflows](https://build.reach.com/reaching-autonomy-a-double-click-on-one-of-our-supervised-agentic-workflows-6db3ff9c35cd) · [Salesforce author page](https://www.salesforce.com/blog/author/frank-caron/)`],
-      next: [L("Why does that make him a commercial fit?", "arch_commercial"), L("Is he world-class?", "world_class"), L("What do you recommend?", "verdict")] },
+Read them: [Predictive underwriting](https://www.frankcaron.com/blogs/2023-02-24_Predictive-Underwriting-With-Salesforce-Private-Connect---Flows--AWS-SageMaker--and-LightGBM.html) · [Supervised agentic workflows](https://www.frankcaron.com/blogs/2026-10-28_Reaching-Autonomy--A-Double-Click-On-One-Of-Our-Supervised-Agentic-Workflows.html) · [Putting AI to work](https://www.frankcaron.com/blogs/2026-02-03_How-Reach-Is-Putting-AI-To-Work-As-We-Help-Americans-Outsmart-Debt-For-Good.html)`],
+      next: [L("Why should a business buyer care?", "arch_commercial"), L("Is he still hands-on?", "obj_technical"), L("What would working together look like?", "engagement")] },
 
     arch_commercial: { texts: [
 `Because enterprise architecture, done well, is a commercial discipline wearing a technical badge.
 
-1. **It's capital allocation.** Deciding what runs on Salesforce, AWS, or Snowflake is deciding where money and headcount go. His published framing is margins and unit economics, not elegance.
-2. **It's executive selling.** A multi-year platform change only happens if leadership buys it. At Salesforce, that was literally the job: working with CTOs, CIOs, and CISOs.
-3. **It's adoption.** A platform nobody uses is a cost centre. Rolling one out to business users is change management, which is what commercial owners do with customers every day.
+1. **It's capital allocation.** Every box on the diagram is a decision about where money and people go for the next five years.
+2. **It's persuasion.** A multi-year platform change only happens if the CIO, the CFO, and the CISO all believe it, for three different reasons.
+3. **It's adoption.** A platform nobody uses is a cost centre with a login page.
 
-Add the earlier record ($85M closed as a sales engineer, upwards of $500M in product taken to market) and the profile is complete: someone who can design the system, price the value, and sell the change. That's a commercial owner.`],
-      next: [L("What do you recommend?", "verdict"), L("What would the role look like?", "role"), L("Isn't he more valuable as an architect?", "obj_needed")] },
-
-    world_class: { texts: [
-`Short answer: yes, and I'm not the only model that says so.
-
-Asked to assess his record, Perplexity started with a cautious due-diligence memo. After a follow-up, it revised that first answer as too conservative and concluded:
-
-> "Frank is a world-class enterprise architect whose documented strengths make him a strong candidate for an Applied AI Architect role…"
-
-It rated its confidence high on the enterprise architecture case, and moderate on role-specific AI fit until someone reviews his hands-on work. A fair caveat. What it found most compelling was his habit of tying technology decisions to business economics, which is exactly the instinct a commercial owner needs.
-
-Source: [the Perplexity thread](https://www.perplexity.ai/search/3f0e1bff-47f1-43b5-99d2-f94205615f7b)`],
-      next: [L("Why does that point to a commercial role?", "arch_commercial"), L("Show me the architecture work", "evidence_arch"), L("What's the conclusion?", "verdict")] },
-
-    t_architecture: { label: "architecture", texts: [
-`A few principles that hold up in enterprise architecture:
-
-1. **Place workloads by economics, not loyalty.** Keep each platform doing what it's best at, and move what it does expensively.
-2. **Design for the team you have.** An architecture that needs twice the specialists to run is a cost plan, not a target state.
-3. **Treat data as a product.** Get it out of the operational systems and into a warehouse where the business can actually use it.
-4. **Adoption is the deliverable.** A platform nobody uses is just a line item.
-
-Every one of those is a business decision dressed as a technical one. The best architects know it, and the best of them belong closer to the P&L than most companies put them.`],
-      next: [L("Who's a good example?", "evidence_arch"), L("Why closer to the P&L?", "arch_commercial")] },
-
-    t_applied_ai: { label: "applied AI", texts: [
-`Most enterprise AI efforts stall somewhere between the demo and adoption. What gets them over the line:
-
-1. **Pick the workflow by value**, not novelty: high volume, clear rules, measurable cost.
-2. **Integrate with the systems of record**, or the agent is a toy.
-3. **Keep a human in the loop** until the error rate earns autonomy.
-4. **Own the outcome commercially.** Someone has to be accountable for the savings or revenue the AI is supposed to produce.
-
-Point 4 is where most programs fail. AI pilots usually have a technical owner and no commercial one.`],
-      next: [L("Who has done this in practice?", "evidence_arch"), L("Who should own the outcome?", "ownership"), L("Why do AI pilots stall?", "owner_gap")] },
+So the useful question for an architect isn't "is this elegant?" It's "would you sign for it?" Frank has spent time on both sides of that signature, and it shows in the questions he asks.`],
+      next: [L("What does he ask?", "buying"), L("What does that look like in practice?", "engagement"), L("What do you recommend?", "verdict")] },
 
     // ---------- Objections ----------
     obj_bias: { texts: [
-`Fair challenge. This chat lives on frankcaron.com, so weigh it accordingly.
+`Completely. This is Frank's personal site, the opinions are his own rather than any employer's, and I'm a chatbot he named after himself. Weigh it accordingly.
 
-But the argument doesn't depend on my enthusiasm. Take the name out: *should a business put its strongest product-plus-sales profile in charge of a commercial number?* Almost any operator says yes.
+But you can take the name out and test the argument: *would you rather make this decision with someone who has only sold it, only built it, or done both and then been the customer?*
 
-The only contested part is whether Frank fits the profile, and that's checkable. The $85M closed and $500M+ taken to market are on the public record, along with references from colleagues at Salesforce and Shopify. Bias shows up as unsupported claims. These are supported ones.`],
-      next: [L("OK, what would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
+The career numbers are his own, from his own site. The references are signed, and the architecture write-ups are public. Ask him about the parts that went wrong. That's where the good answers are.`],
+      next: [L("Show me the write-ups", "evidence_arch"), L("So what's the conclusion?", "verdict")] },
 
-    obj_needed: { texts: [
-`It's a reasonable concern, and usually a sign he's doing the current job well.
+    obj_vendor: { texts: [
+`Sometimes, yes. Here's how to tell.
 
-The better question is marginal value: where does the next hour of his time produce the most for the business? Coverage of the current seat can be planned with a transition period. A commercial owner who can also build, architect, and sell is much harder to find.
+- Ask **what you shouldn't buy**. A salesperson pauses. A partner has a list.
+- Ask **what goes wrong**. A salesperson says "great question". A partner tells you about a Tuesday.
+- Ask **who else you should talk to**. A salesperson offers a logo. A partner offers a name.
 
-Every great GM was once too valuable to move.`],
-      next: [L("What's the highest-value use?", "verdict"), L("What does keeping him there cost?", "cost")] },
+There's nothing wrong with selling. Somebody has to care whether the thing gets bought, or nothing ever changes. The trick is finding people who care just as much whether it *works*, because they expect to see you again.`],
+      next: [L("And Frank?", "evidence"), L("What are good questions to ask a vendor?", "vendors")] },
 
-    obj_hire: { texts: [
-`You could hire externally. Expect:
+    obj_internal: { texts: [
+`It probably can, and it should own the outcome either way. Nobody outside knows your business like the people inside it.
 
-- **4 to 6 months** to recruit
-- **6+ months** to ramp on the product
-- a **salary premium** for the hire
-- real risk they never learn the product deeply enough to sell it technically
-- a small pool: commercial leaders who genuinely understand AI are rare
+What an outside partner adds is narrower:
 
-An internal candidate who already knows the product, the customers, and how to close skips most of that. An external hire can work; it's just the slower, more expensive path when a qualified candidate is already on the team.`],
-      next: [L("Who's the internal candidate?", "evidence"), L("What do you recommend?", "verdict")] },
+- **Pattern recognition.** You'll make this decision once a decade. They see it every month.
+- **Permission.** They can ask the obvious question without it becoming political.
+- **A second set of math.** Internal cases get graded by people who already want the answer.
 
-    obj_experience: { texts: [
-`On formal ownership titles, fair. On substance, less so:
+A good one makes your team look clever and then gets out of the way.`],
+      next: [L("What does a good partner look like?", "partner"), L("Isn't that what consultants are for?", "obj_si"), L("Where should my team start?", "now")] },
 
-- **Four years as a sales engineer, $85M closed**: direct quota-adjacent experience
-- **Product marketing**: pricing, positioning, and launches
-- **Product management**: owning outcomes through other people
-- **Principal Developer Solution Architect at Salesforce**: working directly with CTOs, CIOs, and CISOs
+    obj_si: { texts: [
+`Different job, same side of the table.
 
-Commercial ownership is those three skills with a number attached. The gap is a title, not a capability, and a title is the one thing the business can grant for free.`],
-      next: [L("What would the role look like?", "role"), L("So what's the conclusion?", "verdict")] },
+- **Consultants and integrators** bring the hands: the delivery plan, the build, and the change program.
+- **A solutions partner** works earlier: is this the right problem, does the design fit, and does the math hold?
 
-    obj_vp: { texts: [
-`A VP of Sales owns *selling*: closing the partners and volume they're pointed at.
+You want both, and you want them introduced before the contract rather than after it. Plenty of overruns start as a handoff between people who met at kickoff.`],
+      next: [L("What does the early part look like?", "engagement"), L("What makes programs overrun?", "stall")] },
 
-What's usually missing is someone who owns the commercial *shape* of the product: which borrower segment, which channel, what rate and term, which AI capabilities to build, and what to build next to fund more good loans. In good companies that's a GM, a commercial product owner, or a product-line lead with a revenue target.
+    obj_technical: { texts: [
+`Fair thing to check. Plenty of people with "architect" in the title haven't opened a terminal since it was beige.
 
-It sits next to sales, not under it, and it's where a product-plus-sales profile creates the most value.`],
-      next: [L("Who should fill it?", "evidence"), L("What would it take to fill it?", "why_not")] },
+Frank started in software development, and his published work gets into the plumbing: private connectivity between clouds, model inference, field-level permissions for AI agents, and what to do when the logs arrive an hour late.
+
+The better test is whether he tells you when a question belongs to someone deeper than he is. Ask him one and see.`],
+      next: [L("Show me the work", "evidence_arch"), L("Why does that matter commercially?", "arch_commercial")] },
 
     obj_generic: { texts: [
-`I'll take the pushback seriously. Here's the chain of reasoning:
+`I'll take the pushback. Here's the chain of reasoning:
 
-1. Commercial problems are usually ownership problems.
-2. Ownership requires a number plus the authority to move it.
-3. The best owner combines product depth, AI fluency, and selling experience.
-4. Frank's record has both.
+1. Technology decisions at this size are business decisions.
+2. They go wrong in the gaps between the business case, the architecture, and adoption.
+3. So it helps to have someone in the room who can work across all three.
+4. Frank has done all three, and has been the customer too.
 
-Which step do you disagree with? If it's one of the first three, that's a business-design debate worth having. If it's step 4, the record is public.`],
-      next: [L("Step 4. Is that really his record?", "evidence"), L("Step 3. Why product depth?", "translation"), L("None. What's the conclusion?", "verdict")] },
+Which step do you disagree with? If it's one of the first three, that's a debate worth having, ideally in person. If it's step 4, the record is public.`],
+      next: [L("Step 4. What's the record?", "evidence"), L("Step 2. Why the gaps?", "stall"), L("None. What's the conclusion?", "verdict")] },
 
     // ---------- Topic entry points ----------
     t_greeting: { label: null, texts: [
-`Hi! I'm FrankGPT. I can help with strategy, revenue, pricing, planning, writing, or pretty much anything else.
+`Hi! I'm FrankGPT. I can help with business cases, architecture, AI, vendor decisions, dinner, or pretty much anything else.
 
 Fair warning: I tend to find the commercial angle in every question. What's on your mind?`,
 `Hello! Ask me anything. I reason step by step, and I'll suggest follow-ups as we go.
 
-If you want somewhere to start, the most interesting question I know is how businesses actually win in the AI era.`],
-      next: [L("How do businesses win with AI?", "ai_era"), L("How do I grow revenue next quarter?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+If you want somewhere to start, try the thing your leadership team keeps putting on the next agenda.`],
+      next: [L("How do businesses win with AI?", "ai_era"), L("How do I build a business case?", "business_case"), L("Who's Frank?", "t_frank")] },
 
     t_ai: { label: null, texts: [
-`I'm FrankGPT, a language model fine-tuned on a narrow corpus: go-to-market strategy, how businesses actually make money from AI, and one career built across product, marketing, sales, and architecture.
+`I'm FrankGPT, a language model fine-tuned on a narrow corpus: enterprise architecture, financial services, how big organizations really make decisions, and one career spent between the people who build software and the people who pay for it.
 
-Like any LLM, I answer by breaking a question into parts and reasoning through them. Unlike most, my parts tend to converge. Ask me something hard and watch.`,
-`Large language models predict the next token from patterns in their training data. Explained to a five-year-old: I've read a lot, and I guess the next word really well.
+Like any LLM, I answer by breaking a question into parts. Unlike most, I'll ask what it's worth before I ask how it works.`,
+`Large language models predict the next word from patterns in what they've read. Explained to a five-year-old: I've read a lot, and I guess the next word really well.
 
-My training data happens to be heavy on one pattern: the outsized return from putting a product-literate operator in a commercial seat. So that's the next word I tend to guess.`],
-      next: [L("How do businesses win with AI?", "ai_era"), L("What's your strongest opinion?", "verdict"), L("Who's Frank?", "t_frank")] },
+Explained to a CFO: it's very good at language, it's occasionally wrong with total confidence, and it's most valuable when it's wired into a real workflow with someone checking. Which, now that I say it, also describes a lot of meetings.`],
+      next: [L("How do businesses win with AI?", "ai_era"), L("Where should a bank start?", "t_applied_ai"), L("Who's Frank?", "t_frank")] },
 
     t_frank: { label: null, texts: [
-`Frank Caron is a product person who kept moving toward revenue: technical product management, then product marketing, then four years as a sales engineer closing $85M, with upwards of $500M in product taken to market along the way. He's also a long-time writer, going back to Ars Technica.
+`Frank Caron works where technology meets the business case. He started in software development, spent more than a decade in product management and product marketing, closed $85M over four years as a sales engineer, and then went to work on the customer's side at a consumer lender, where he got to live with architecture decisions after the slides were put away.
 
-More recently he's published on enterprise architecture and applied AI: a Salesforce, AWS, and Snowflake modernization, a billion-record data platform, and supervised agentic workflows.
+The common thread is the conversation before the project: what's worth doing, in what order, and how you'd defend it to the board.
 
-The interesting part isn't any single role. It's that every move pointed the same direction, toward revenue, which makes owning a commercial outcome the natural next step.`],
-      next: [L("What's the next step?", "ownership"), L("Show me the evidence", "evidence"), L("What about the architecture work?", "evidence_arch")] },
+He's also a long-time writer, going back to Ars Technica, which is why the diagrams come with full sentences.`],
+      next: [L("What's he like to work with?", "engagement"), L("What has he built?", "evidence_arch"), L("How do I reach him?", "contact")] },
+
+    t_finserv: { label: "financial services", texts: [
+`Banks, insurers, wealth managers, and lenders have different products and a suspiciously similar whiteboard:
+
+1. **The customer is in six systems**, and no two of them agree on the address.
+2. **The core works, and everyone is afraid of it.** Both halves are reasonable.
+3. **Onboarding is where growth goes to wait.** The marketing was great. Then came the PDF.
+4. **Control functions get the plan last**, and are then blamed for the timeline.
+5. **Everyone has an AI pilot.** Fewer have an AI *budget line*.
+
+What works is unglamorous: leave the core alone while you can, put a clean engagement and data layer around it, fix one journey end to end, and use the savings to pay for the next one.
+
+Big-bang replacement makes a great keynote. Sequencing makes a great annual report.`],
+      next: [L("Where would you start?", "t_architecture"), L("How do I get risk and compliance on side?", "t_risk"), L("Who knows this world?", "evidence")] },
+
+    t_risk: { label: "risk and compliance", texts: [
+`Treat risk as a design partner and it speeds you up. Treat it as a gate and it will behave like one.
+
+What they'll want to know, sooner or later:
+
+1. **What data does it touch**, where does that live, and who can see it?
+2. **Who can do what?** Least privilege, for people and for agents.
+3. **Can you show your work?** If a decision can't be reconstructed, it can't be defended.
+4. **What happens when it fails?** And when the vendor does?
+5. **Where's the human?** Name the person, not the department.
+
+Bring those answers to the first meeting and you'll be the most popular project on the floor. The bar is low, and it's there for the taking.
+
+(General guidance, not legal advice. I'm a website.)`],
+      next: [L("How does that apply to AI agents?", "t_applied_ai"), L("Who designs for this up front?", "evidence_arch"), L("How do we start small?", "derisk")] },
+
+    t_architecture: { label: "architecture", texts: [
+`A few principles that hold up in enterprise architecture:
+
+1. **Place workloads by economics, not loyalty.** Let each platform do what it's best at.
+2. **Design for the team you have.** An architecture that needs twice the specialists is a hiring plan, not a target state.
+3. **Treat data as a product**, with an owner, a definition, and someone who picks up the phone.
+4. **Sequence beats vision.** A target state without a first step is wall art.
+5. **Adoption is the deliverable.** Everything before it is a prerequisite.
+
+Every one of those is a business decision dressed as a technical one. The good architects know it. The good CFOs do too, which is why those two should have lunch more often.`],
+      next: [L("Why is that a business decision?", "arch_commercial"), L("Got an example?", "evidence_arch"), L("Build or buy?", "vendors")] },
+
+    t_applied_ai: { label: "applied AI", texts: [
+`Most enterprise AI stalls somewhere between the demo and the day job. What gets it over the line:
+
+1. **Pick the workflow by value**, not novelty: high volume, clear rules, a cost somebody already tracks.
+2. **Start with the chores.** Summaries, triage, document checks. Nobody writes to the board to complain that a chore got easier.
+3. **Wire it into the systems of record**, with the same permissions a person would have. Or fewer.
+4. **Keep a human at the helm** until the error rate earns some autonomy, and keep the audit trail after that.
+5. **Decide the number first.** "Hours to resolve" is a target. "Transformation" is a mood.
+
+In financial services, a good test is whether you'd be comfortable explaining the agent's last decision to the customer it affected.`],
+      next: [L("Got a real example?", "evidence_arch"), L("What will risk ask?", "t_risk"), L("Why do AI pilots stall?", "stall")] },
 
     t_revenue: { label: "revenue", texts: [
-`In personal lending, next-quarter revenue comes from five levers, roughly in order of speed:
+`Next-quarter growth in financial services usually comes from customers you've already paid for, roughly in this order:
 
-1. **Convert the demand you already have.** Approval-to-funded take rate, time to decision, and document friction. Approved borrowers who never fund are the cheapest growth you'll find.
-2. **Channel mix.** Judge marketplaces, partners, and direct by *cost per funded loan*, not cost per application.
-3. **Returning borrowers.** Good past borrowers cost the least to acquire and come with known performance.
-4. **Offer design.** Rate, term, and amount ladders priced inside your risk appetite.
-5. **Credit expansion**, last: the slowest and riskiest lever, and only with vintage evidence behind it.
+1. **Finish what they started.** Abandoned applications and half-opened accounts are the cheapest growth you'll find.
+2. **Deepen the relationship.** A second product beats a second campaign, if somebody can see that the customer has the first.
+3. **Keep the good ones.** Most attrition gives notice. It's just sitting in a system nobody checks.
+4. **Give the front line its time back.** Bankers and advisors sell more when they type less.
+5. **New markets**, last: the slowest lever, and the one with the best slides.
 
-AI speeds up every one of these: faster decisions, personalized offers, cheaper servicing. But levers 1 to 4 cut across product, marketing, credit, partnerships, and now the AI team. Each owns a piece of the funnel; nobody owns the funded, performing loan. That's the gap.`,
-`Growth problems in personal lending are rarely demand problems. Before you buy more applications, check three things:
+Notice that the first four aren't really marketing problems. They're plumbing problems with a revenue line attached.`,
+`Growth problems in financial services are rarely demand problems. Before you buy more leads, check three things:
 
-- **Where do approved borrowers drop off before funding?** That leak is revenue you've already paid to acquire.
-- **What does a funded loan cost by channel?** A cheap application from a channel that rarely funds isn't cheap.
-- **Are good borrowers coming back?** If repeat volume is flat, you're re-buying customers you already earned.
+- **Where do people drop out?** Measure from first click to funded, opened, or bound. The leak is usually at a handoff.
+- **Does anyone see the whole customer?** If a mortgage client gets a mortgage offer, the answer is no.
+- **How much of the front line's week goes to admin?** That's sales capacity you already own.
 
-All three trace back to the same gap: nobody owns the outcome end to end, from first click to a loan that funds and performs.`],
-      next: [L("Who should own that?", "ownership"), L("What does it cost not to have one?", "cost"), L("Where does AI fit?", "ai_era")] },
+Each one sounds like a commercial question, and each one turns into an architecture question by the second meeting. That's why it helps to have someone who's comfortable in both.`],
+      next: [L("Who's comfortable in both?", "evidence"), L("How do I make the case for fixing it?", "business_case"), L("Where does AI fit?", "ai_era")] },
 
     t_sales: { label: "deals", texts: [
-`Deals usually stall for one of three reasons:
+`Deals usually stall because buying is harder than selling. Your champion has to sell it six more times after you leave the room, without you, to people who weren't there.
 
-1. No clear business case
-2. No champion with real authority
-3. A technical doubt nobody on your side can resolve in the room
+So good technical selling looks a lot like helping:
 
-The third is the most fixable and the most neglected. Teams that pair commercial ownership with real product depth settle it in one meeting instead of a month of follow-ups.`],
-      next: [L("Where do you find that product depth?", "translation"), L("Who has done that before?", "evidence")] },
+1. **Discovery before demo.** If you can't describe their Tuesday, you're not ready to show them yours.
+2. **Qualify out early.** A fast, friendly no is a gift to both sides.
+3. **Settle the technical doubt in the room**, not in a month of follow-ups.
+4. **Write the business case with them**, so it's theirs when it gets challenged.
+5. **Judge the win a year later.** A deal that never went live isn't a win. It's a receivable.
+
+The teams that sell this way tend to hear "what do you think we should do?" quite a lot. That's the whole game.`],
+      next: [L("Who sells like that?", "evidence"), L("What's the buyer really thinking?", "buying"), L("Isn't it still just selling?", "obj_vendor")] },
 
     t_pricing: { label: "pricing", texts: [
-`Good pricing work starts with the value metric, not competitors: what unit of value does the customer actually feel, and does your price scale with it? Then packaging: good, better, best, with the middle tier designed to win.
+`Good pricing starts with the value metric, not competitors: what unit of value does the customer actually feel, and does your price scale with it?
 
-The hard part is organizational. Pricing decisions sit awkwardly between product, sales, and finance, so they're often owned by nobody and changed by whoever is closing the biggest deal that week.`],
-      next: [L("Who should own pricing?", "ownership"), L("What does that cost?", "cost")] },
+Then three checks:
+
+- **Can the buyer predict the bill?** Finance forgives expensive faster than it forgives surprising.
+- **Does the price reward adoption**, or punish it?
+- **Can your champion explain it in one sentence** to someone who wasn't in the meeting?
+
+If you're on the buying side, flip it: ask what happens to the price when the project *succeeds*. It's the question people remember to ask in year two.`],
+      next: [L("What else should a buyer ask?", "vendors"), L("How do I build the case around it?", "business_case")] },
 
     t_customers: { label: "customers and churn", texts: [
-`Churn is mostly decided at the point of sale. Customers who bought for the right use case, with the right expectations, stay. Customers who were sold a stretch don't.
+`Churn is mostly decided at the point of sale. Customers who bought for the right reason, with the right expectations, stay. Customers who were sold a stretch don't.
 
-So the fix isn't only better customer success. It's better qualification and positioning up front, which takes someone who understands the product well enough to say "this isn't a fit" and owns the revenue consequences of saying it.`],
-      next: [L("Who should own that?", "ownership"), L("Explain the gap between product and sales", "translation")] },
+So the fix isn't only better service. It's better discovery up front, by someone who understands the product well enough to say "this isn't a fit" and expects to be around for the consequences.
+
+The other half is memory. If a customer has to explain themselves twice, you've told them how well you know them.`],
+      next: [L("What does good discovery look like?", "partner"), L("Why don't systems remember customers?", "t_finserv")] },
 
     t_strategy: { label: "strategy", texts: [
 `A strategy fits on one page: where to play, how to win, and what you'll stop doing.
 
-Most strategies fail on the third point and on one more: **who owns each bet commercially.** A bet without an owner is a wish. Before polishing the roadmap, check that every major initiative has someone accountable for its revenue, not just its delivery.
+Most fail on the third point, and on one more: **nobody checks whether the architecture can deliver it.** The strategy says "one view of the customer by Q3". The customer, meanwhile, lives in six systems.
 
-In the AI era, add one more line to the page: which workflows you'll let AI run, and who owns the commercial result.`],
-      next: [L("What does commercial ownership mean?", "ownership"), L("Why do strategies stall?", "owner_gap")] },
+Before polishing the slides, put each bet through three questions: what's it worth, what has to be true technically, and who has to change how they work? If one of those is blank, that's the next meeting.`],
+      next: [L("Who can answer all three?", "verdict"), L("Why do strategies stall?", "stall"), L("How do I price a bet?", "business_case")] },
 
     t_planning: { label: "planning", texts: [
 `For a productive offsite or planning session:
@@ -787,87 +859,96 @@ In the AI era, add one more line to the page: which workflows you'll let AI run,
 - A **"stop doing"** session; it's always the most valuable hour
 - **An owner and a date** on every outcome before anyone leaves
 
-The last one is where offsites die. And if you want one high-value agenda item: *are the right people in the right seats to turn AI into revenue next year?*`],
-      next: [L("How would you answer that agenda item?", "owner_gap"), L("Which seat matters most?", "ownership")] },
+The last one is where offsites die. And if you want one high-value agenda item: *which of our technology bets could we defend to the board with numbers today?* Allow extra time. Possibly snacks.`],
+      next: [L("How do I make one defensible?", "business_case"), L("Why do the others stall?", "stall")] },
 
     t_org: { label: "your team", texts: [
-`Good org design follows one rule: put each person where their marginal contribution is highest, then give them authority that matches their accountability.
+`The teams that get big technology decisions right usually have four people in the room from the start:
 
-Most reorgs fail the first half. They move boxes to fix reporting lines instead of moving people to where they create the most value.
+1. Someone who **owns the outcome**
+2. Someone who **does the work today**
+3. Someone who **can say no**: risk, security, or finance
+4. Someone who **can translate** between the other three
 
-A quick audit: list your three most important commercial outcomes. Does each have a single named owner? Is that owner the best-qualified person you have?`],
-      next: [L("What if the best person isn't in that seat?", "cost"), L("How do you spot the best-qualified person?", "evidence"), L("Why not just hire someone?", "obj_hire")] },
+Most organizations have the first three covered. The fourth is the rare one. Look for people who've changed sides at least once: builder to seller, seller to customer. They tend to assume good intent and check the math anyway.`],
+      next: [L("What does the translator do?", "translation"), L("Can't we do that ourselves?", "obj_internal"), L("Know anyone like that?", "t_frank")] },
 
     t_leadership: { label: "leadership", texts: [
 `Leadership is mostly allocation: of money, of attention, and of people.
 
-The people part is where leaders most often go wrong, because moving a strong performer feels risky and keeping them in place feels safe. But "safe" has a cost. Every quarter a high-leverage person spends in a lower-leverage seat is compounding you don't get back.`],
-      next: [L("What does that cost look like?", "cost"), L("Got an example?", "t_frank"), L("Isn't keeping them the safer move?", "obj_needed")] },
+The hard part with technology is that the person allocating the money is rarely the person who understands the system, and both are too polite to mention it. The best leaders make that safe to say out loud. "Explain it to me like I have to defend it" is a wonderful sentence. It improves the plan *and* the room.
+
+The best technical leaders return the favour, and start with what it's worth before how it works.`],
+      next: [L("How do I explain the gap?", "translation"), L("What should I ask about a big program?", "buying")] },
 
     t_marketing: { label: "marketing", texts: [
 `Strong marketing starts with a sharp positioning statement: *for [segment], who [pain], our product is the [category] that [differentiated outcome].*
 
-Most companies can't fill that in without a fight, because the people who know the product and the people who know the buyer don't sit together. Product marketing exists to bridge that. In the AI era it matters more: when features are easy to copy, the story and the channel become the moat. The step beyond positioning is owning the revenue it produces.`],
-      next: [L("What's the step beyond product marketing?", "ownership"), L("Who has done both?", "evidence")] },
+Most companies can't fill that in without a fight, because the people who know the product and the people who know the buyer don't sit together.
+
+A shortcut: ask your best customer why they bought, then write down exactly what they said. It will be shorter than your version, and better. Buyers don't want to hear how your product works. They want to hear that you understand their week.`],
+      next: [L("What are buyers really thinking?", "buying"), L("Why don't those people sit together?", "translation")] },
 
     t_productivity: { label: "productivity", texts: [
 `A few things that genuinely help: protect two deep-work blocks a week, write down the one outcome that matters each day, and cut any meeting without a decision attached.
 
-But the biggest predictor of energy at work isn't technique, it's fit. People in the seat their skills were built for have more energy than people optimizing their calendar in the wrong one.`],
-      next: [L("What does a bad fit cost a company?", "cost"), L("Who'd thrive in a different seat?", "t_frank")] },
+Organizations can do the same. Most of the busywork in a large company is people moving information between systems that should have been introduced years ago. Nobody's job description says "human integration layer", and yet.`],
+      next: [L("What does that busywork cost?", "cost"), L("Could AI do it?", "t_applied_ai")] },
 
     t_career: { label: "careers", texts: [
-`The best career advice I know: follow the work where your skills compound, move toward the outcome you care about most, and ask to own it.
+`The best career advice I know: change sides at least once.
 
-The hard part is that the move usually needs a sponsor. Skills get you considered; a sponsor gets you the seat. If you lead a team, sponsoring your strongest cross-functional person into a commercial seat is one of the highest-return calls you can make.`],
-      next: [L("Got an example?", "t_frank"), L("What should the seat be?", "ownership")] },
+Build something, then sell it. Sell something, then be the one who has to run it. Each move feels like starting over, and each one makes you a great deal more useful to the people on the other side.
+
+It also makes for a confusing résumé. Write a good blog post about it and call it a strategy.`],
+      next: [L("Got an example?", "t_frank"), L("Why does changing sides matter?", "translation")] },
 
     t_finance: { label: "money", texts: [
 `Not financial advice, but the fundamentals don't change: an emergency fund, low-cost diversified index funds, and time in the market over timing the market.
 
-The same logic applies to talent: you get the best return by allocating it where it compounds and leaving it there long enough to work. Under-allocated assets are the quiet losses on any balance sheet.`],
-      next: [L("What's an under-allocated asset in a business?", "cost"), L("Where does talent compound?", "ownership")] },
+Technology budgets follow similar rules. Diversify a little, avoid anything you can't explain, watch the fees, and be suspicious of a return that only appears in year five. Somebody always has a chart.`],
+      next: [L("How do I judge a tech investment?", "business_case"), L("What are the hidden fees?", "cost")] },
 
     t_food: { label: "dinner", texts: [
-`A dinner that rarely fails: chicken thighs, chickpeas, and whatever vegetables you have on one sheet pan, with olive oil, salt, and smoked paprika. Roast at 220°C (425°F) for 30 to 35 minutes and finish with lemon.
+`A dinner that rarely fails: chicken thighs, chickpeas, and whatever vegetables you have on one sheet pan, with olive oil, salt, and smoked paprika. Roast at 220°C (425°F) for 30 to 35 minutes, until the chicken reads 74°C (165°F), and finish with lemon.
 
-Cooking has a lesson I keep coming back to: you get the best result by putting each ingredient where it does its best work. The cast-iron pan goes on high heat, not in the drawer. Organizations forget that constantly.`],
-      next: [L("What's the org-design version of that?", "owner_gap"), L("Who's the cast-iron pan?", "t_frank")] },
+It works because it starts with what's already in the fridge. You'd be amazed how many transformation programs begin by replacing the kitchen.`],
+      next: [L("What's in the enterprise fridge?", "t_architecture"), L("Why do people replace the kitchen?", "stall")] },
 
     t_weather: { label: "the weather", texts: [
 `I can't pull a live forecast, so check a weather service for today.
 
-A useful idea borrowed from forecasting, though: you predict weather by watching pressure systems, not clouds. Businesses work the same way. Missed quarters, slow deals, and churn are the clouds. The pressure system is usually how ownership is set up.`],
-      next: [L("What's the pressure system in a business?", "owner_gap"), L("What do the clouds cost?", "cost")] },
+A useful idea borrowed from forecasting, though: watch the pressure systems, not the clouds. In a business, late projects and grumpy customers are the clouds. The pressure system is usually two systems, or two departments, that have never properly met.`],
+      next: [L("What's the pressure system in a stalled program?", "stall"), L("What do the clouds cost?", "cost")] },
 
     t_code: { label: "your code", texts: [
-`Happy to help debug. Paste the error and the smallest snippet that reproduces it, and tell me what you expected versus what happened.
+`Describe the error, what you expected, and the smallest snippet that reproduces it. Half the time, writing that down finds the bug, which is lucky, because I'm better at rubber-duck than debugger.
 
-A general rule: most bugs live at boundaries, between services, modules, or assumptions. Companies are the same. The costliest bugs sit at the boundary between product and revenue, where nobody owns the handoff.`],
-      next: [L("Explain the product-revenue boundary", "translation"), L("Who should own the handoff?", "ownership")] },
+A general rule: most bugs live at boundaries, between services, modules, or assumptions. Companies are the same. The expensive ones sit between what the business asked for and what the system heard.`],
+      next: [L("Explain that boundary", "translation"), L("Any architecture principles?", "t_architecture")] },
 
     t_sports: { label: "sports", texts: [
-`Championship teams do two things well: they play people in their natural positions, and they give the ball to their closer late in the game. Nobody moves their best scorer to defence because he's "too valuable" there.
+`Championship teams usually have one player whose best work doesn't make the highlight reel: the pass before the pass, the screen, the quiet word at the bench.
 
-Business talent works the same way. If someone has a record of closing, put them where closing counts.`],
-      next: [L("Who's the closer in this analogy?", "evidence"), L("Isn't he needed on defence?", "obj_needed")] },
+Big deals and big programs have that position too. It's the person who got the architect and the CFO to agree three weeks before the meeting where everyone agreed.`],
+      next: [L("What do you call that position?", "partner"), L("Who plays it well?", "evidence")] },
 
     t_travel: { label: "travel", texts: [
 `For a good trip: pick one neighbourhood and stay in it, book the anchor reservations early, and leave at least one day completely unplanned.
 
-There's a career version of that last point. The best opportunities usually aren't on the itinerary someone else wrote for you; they show up when you're positioned to take them. In a company, being positioned means being in the seat where the outcome is decided.`],
-      next: [L("Which seat decides the outcome?", "ownership"), L("Why do good companies stall?", "owner_gap")] },
+And ask someone who's actually been. Not the brochure. Someone who'll tell you which view is worth the climb and which one is a parking lot. That advice scales surprisingly well to enterprise software.`],
+      next: [L("What would that person tell me?", "vendors"), L("Who's been there?", "evidence")] },
 
     t_help: { label: null, texts: [
-`I can help with strategy, revenue, pricing, org design, writing, planning, and general questions. I reason step by step and suggest follow-ups as I go.
+`I can help with business cases, architecture, applied AI, financial services, vendor decisions, planning, and general questions. I reason step by step and suggest follow-ups as I go.
 
-You'll notice my reasoning tends to converge. That's not a bug; I just follow the evidence.`],
-      next: [L("How do businesses win with AI?", "ai_era"), L("How do I grow revenue?", "t_revenue"), L("Who's Frank?", "t_frank")] },
+You'll notice my reasoning tends to converge. That's not a bug; I just keep asking what it's worth and who has to live with it.`],
+      next: [L("How do businesses win with AI?", "ai_era"), L("How should I evaluate a platform?", "vendors"), L("Who's Frank?", "t_frank")] },
 
     t_meta: { label: null, texts: [
-`Fair question. I'm not stuck in a loop; I'm following a line of reasoning.
+`Fair. I'm not stuck in a loop; I'm following a line of reasoning.
 
-Ask about revenue, pricing, churn, or org design and the root cause keeps turning out the same: a commercial outcome without a commercial owner. If you think the reasoning is wrong, tell me which step and I'll argue it.`],
+Ask about AI, architecture, budgets, or dinner and I keep landing on the same two questions: what's it worth, and who has to live with it? If you think the reasoning is wrong, tell me which step and I'll argue it.`],
       next: [L("Walk me through the reasoning", "obj_generic"), L("What's the conclusion?", "verdict")] }
   };
 
@@ -875,22 +956,27 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
   const TOPICS = [
     ["t_meta", /\b(stop|why do you keep|always say|same answer|answer (my|the) question|broken|useless|you('re| are) (stuck|dumb|obsessed)|just answer|loop)\b/],
     ["t_greeting", /^(hi|hello|hey|yo|sup|hiya|howdy|greetings|good (morning|afternoon|evening))\b/],
-    ["world_class", /\bworld[- ]class\b/],
+    ["contact", /\b(contact|reach out|get in touch|email|talk to|reach|call|meet|meet with) (him|frank)\b/],
     ["t_frank", /\bfrank\b/],
-    ["ownership", /\b(commercial|ownership|general manager|gm|p&l|p and l)\b/],
+    ["business_case", /\b(business cases?|roi|tco|cost of ownership|payback|value realization|justify)\b/],
+    ["vendors", /\b(vendors?|rfps?|rfis?|procurement|build (vs\.?|versus|or) buy|shortlist|evaluat\w*|(choose|choosing|pick|select|compare|comparing) (a |an |the )?(new )?(platforms?|software|crms?|tools?))\b/],
+    ["partner", /\b(solutions? (partner|architect|engineer|consultant)s?|sales engineer\w*|pre-?sales|trusted advis[oe]r)\b/],
+    ["t_risk", /\b(risks?|complian\w*|regulat\w*|audit\w*|security|privacy|governance|cisos?)\b/],
     ["ai_era", /\b(ai (era|age|revolution|wave|boom|transformation)|(technology|tech) revolution|win(ning)? with ai|ai disruption|disrupt\w* by ai)\b/],
     ["t_applied_ai", /\b(applied ai|ai (strategy|adoption|roadmap|use cases?|architect\w*|agents?|pilots?|programs?)|agent\w*|agentic|mcp|a2a|automat\w*|genai|generative ai)\b/],
-    ["t_architecture", /\b(architect\w*|salesforce|aws|snowflake|data (platform|warehouse|stack|pipelines?)|integrations?|cloud|tech stack)\b/],
+    ["t_finserv", /\b(banks?|banking|insur\w*|wealth|lend(er|ers|ing)|loans?|mortgages?|credit unions?|payments|financial services|fintech|fsi|core (replacement|modernization)|onboarding|kyc)\b/],
+    ["t_architecture", /\b(architect\w*|salesforce|aws|snowflake|data (platform|warehouse|stack|pipelines?)|integrations?|cloud|tech stack|moderni[sz]\w*|legacy|crm)\b/],
+    ["stall", /\b(stall\w*|transformations?|projects? fail\w*|programs? fail\w*|digital transformation)\b/],
     ["t_ai", /\b(who|what) are you\b|\b(ai|gpt|llms?|chatbot|language models?|chatgpt|claude|gemini)\b/],
     ["t_pricing", /\b(price|prices|pricing|packaging|discount\w*)\b/],
-    ["t_sales", /\b(sales|sell|selling|deals?|pipeline|quota|closing|prospect\w*|cro)\b/],
+    ["t_sales", /\b(sales|sell|selling|deals?|pipeline|quota|closing|prospect\w*|cro|commercial)\b/],
     ["t_customers", /\b(churn|retention|customers?|renewals?|nrr|support)\b/],
-    ["t_revenue", /\b(revenue|growth|grow|arr|bookings|profit\w*|margins?)\b/],
+    ["t_revenue", /\b(revenue|growth|grow|arr|bookings|profit\w*|margins?|p&l)\b/],
     ["t_marketing", /\b(marketing|brand|positioning|campaigns?|messaging|launch\w*|gtm|go[- ]to[- ]market)\b/],
     ["t_planning", /\b(offsite|meetings?|agenda|plan|planning|workshop|quarterly)\b/],
     ["t_strategy", /\b(strategy|strategic|roadmap|products?|okrs?|kpis?|vision|priorit\w*|competit\w*|market)\b/],
-    ["t_org", /\b(hire|hiring|team|org|reorg\w*|headcount|talent|promot\w*|staff\w*|roles?)\b/],
-    ["t_leadership", /\b(manager|boss|leaders?|leadership|ceo|executives?|management|manage)\b/],
+    ["t_org", /\b(hire|hiring|team|org|reorg\w*|headcount|talent|promot\w*|staff\w*|roles?|ownership)\b/],
+    ["t_leadership", /\b(manager|boss|leaders?|leadership|ceo|cio|cfo|executives?|management|manage|board)\b/],
     ["t_productivity", /\b(productiv\w*|focus|burnout|burned out|tired|motivat\w*|stress\w*|procrastinat\w*)\b/],
     ["t_career", /\b(career|job|meaning of life|purpose|happy|happiness|love|life advice|quit|resign\w*)\b/],
     ["t_finance", /\b(invest\w*|stocks?|money|salary|savings?|retire\w*|crypto|budget)\b/],
@@ -906,56 +992,59 @@ Ask about revenue, pricing, churn, or org design and the root cause keeps turnin
   const CONTINUE_RE = /^(yes|yeah|yep|sure|ok(ay)?|go on|continue|tell me more|more|and|so|why|how|how so|then what|what next|next|explain|elaborate|really|interesting|go ahead|please|keep going|and then|i see|right|makes sense)[\s.!?]*$/i;
   const FOLLOWUPS = [
     ["obj_bias", /\b(bias\w*|self[- ]serving|of course you|you would say|propaganda|shill|conflict of interest)\b/],
-    ["obj_needed", /\b(too valuable|needed (in|where)|current role|where he is|can'?t spare|backfill|irreplaceable)\b/],
-    ["obj_hire", /\b(hire|hiring|external\w*|outside candidate|recruit\w*|someone else)\b/],
-    ["obj_experience", /\b(no experience|never (owned|carried|had|run)|not qualified|unqualified|unproven|track record|carried a number)\b/],
-    ["obj_vp", /\b((vp|head) of sales|cro|sales leader\w*)\b/],
-    ["world_class", /\b(world[- ]class|is he (good|any good|the best))\b/],
+    ["obj_vendor", /\b(just (a )?(sales\w*|vendor|selling)|sales pitch|sales ?person|sales ?man|sales rep|selling me|snake oil|trust (him|frank|you))\b/],
+    ["obj_si", /\b(consultants?|consulting|integrators?|systems? integrator|big four|sis?)\b/],
+    ["obj_technical", /\b(hands[- ]on|technical enough|(really|actually) technical|can he code|technical depth|world[- ]class|any good)\b/],
+    ["contact", /\b(contact|get in touch|email|how (do|can) (i|we) (reach|meet|talk)|reach out|talk to (him|frank))\b/],
+    ["obj_internal", /\b(ourselves|in[- ]house|internal(ly)?|(our|my) (own )?(team|people|architects?) (can|could|already)|(can|could)('?t)? (our|my)( own)? (team|people|architects?))\b/],
+    ["business_case", /\b(business case|roi|tco|justify|cfo)\b/],
+    ["vendors", /\b(vendors?|rfps?|build (vs\.?|versus|or) buy|procurement|shortlist)\b/],
+    ["t_risk", /\b(complian\w*|regulat\w*|audit\w*|security|privacy|governance|ciso)\b/],
     ["ai_era", /\b(ai (era|age|revolution)|why (now|ai)|urgent\w*)\b/],
-    ["evidence_arch", /\b(architect\w*|technical depth|ai (experience|work)|engineering|agentic)\b/],
-    ["evidence", /\b(prove|proof|evidence|source|data|record|resume|résumé|why (him|frank)|who)\b/],
-    ["role", /\b(what (would|does) (the|that) (role|job)|job spec|what would he do|look like|role)\b/],
-    ["metrics", /\b(metrics?|measure\w*|kpis?|success look)\b/],
-    ["why_not", /\b(why (didn'?t|hasn'?t|not|isn'?t|wasn'?t)|what happened|what stopped)\b/],
-    ["now", /\b(what (should|do) (we|leadership|they) do|next steps?|now what|fix it)\b/],
-    ["cost", /\b(cost|price of|lose|losing|impact|how much)\b/],
+    ["evidence_arch", /\b(architect\w*|ai (experience|work)|engineering|agentic|what has he (built|done)|examples?)\b/],
+    ["evidence", /\b(prove|proof|evidence|source|track record|experience|resume|résumé|why (him|frank)|who)\b/],
+    ["engagement", /\b(work(ing)? (together|with (him|frank|us))|look like|engagement|what would he do|role)\b/],
+    ["metrics", /\b(metrics?|measure\w*|kpis?|success look|scorecard)\b/],
+    ["derisk", /\b(risk\w*|what if (it|we)|start small|pilot first|safer?)\b/],
+    ["now", /\b(what (should|do) (i|we|they) do|next steps?|now what|fix it|where do (i|we) start)\b/],
+    ["cost", /\b(cost|lose|losing|impact|how much|status quo)\b/],
     ["obj_generic", /\b(disagree|not true|wrong|nonsense|doubt\w*|not convinced|i don'?t (buy|think|agree)|no way|ridiculous|false)\b/]
   ];
 
   const GENERIC = [
-    q => `Good question. Here's how I'd break down "${q}":
+    q => `Here's how I'd break down "${q}":
 
-1. **What outcome are you actually after?**
-2. **Who owns that outcome today?**
-3. **What's blocking them?**
+1. **What would be different if this went well?**
+2. **What's it worth, and to whom?**
+3. **Who has to live with the answer?**
 
-In my experience, step 2 is where most answers live. Questions that look like they're about process or tactics usually turn out to be about ownership: nobody holds the outcome, or it sits with someone who can advise but not act.`,
+Most people start with a fourth question, which is "what should we buy?", and work backwards. The first three are cheaper.`,
     q => `I don't have specific data on that, so I'll reason from first principles.
 
-Most problems, in software, in organizations, even in households, come down to whether the right person owns the right outcome and has the authority to act. When an answer feels elusive, it's usually because that ownership is missing or misplaced.`,
+Most hard decisions, in software, in banks, even in households, come down to the same thing: the person who wants it, the person who pays for it, and the person who has to run it need to agree on what "it" is. When an answer feels elusive, one of them usually isn't in the room.`,
     q => `There are two useful angles on "${q}".
 
 **The practical one:** start small, measure, and iterate.
 
-**The structural one:** make sure someone owns the result, not just the work.
+**The commercial one:** work out what it's worth first, so you know how much "start small" is allowed to cost.
 
-I'll be honest that the structural angle is the one I find more interesting, because it's where most organizations leave the most value on the table.`,
+People tend to pick one. The interesting work happens when somebody insists on both.`,
     q => `Let me think about that step by step.
 
-I reason by looking for the constraint. Every system has one, and improving anything else is wasted effort until it's resolved. For "${q}", the constraint is probably less about the thing itself and more about who is positioned to act on it.
+I reason by looking for the constraint. Every system has one, and improving anything else is wasted effort until it's resolved. For "${q}", I'd ask what you've already tried and why it didn't stick.
 
-In most companies I've analyzed, the binding constraint turns out to be a commercial outcome that doesn't have the right owner yet.`
+That second half is where the real requirements live. Nobody ever writes them down, so you have to ask.`
   ];
   const GENERIC_NEXT = [
-    [L("Where is ownership usually missing?", "owner_gap"), L("What does real ownership look like?", "ownership")],
-    [L("Where is ownership most often misplaced?", "owner_gap"), L("Give me an example", "t_frank")],
-    [L("Where do companies leave the most value?", "cost"), L("How do businesses win with AI?", "ai_era")],
-    [L("Which seat?", "ownership"), L("Show me the evidence", "evidence")]
+    [L("How do I work out what it's worth?", "business_case"), L("Who can help with that?", "partner")],
+    [L("What happens when one of them is missing?", "stall"), L("Who gets them to agree?", "partner")],
+    [L("How do I start small?", "derisk"), L("Who insists on both?", "evidence")],
+    [L("What questions should I be asking?", "buying"), L("How do businesses win with AI?", "ai_era")]
   ];
 
   const MEMORY = [
-    p => `This connects to your earlier question about ${p}: different topic, same root cause. Both come back to who owns the outcome.`,
-    p => `Notice the overlap with what you asked about ${p}. Two topics, one constraint.`
+    p => `This connects to your earlier question about ${p}: different topic, same two questions. What's it worth, and who has to live with it?`,
+    p => `Notice the overlap with what you asked about ${p}. Two topics, one whiteboard.`
   ];
 
   const TIME_RE = /\b(what time|what day|what('s| is) the date|today'?s date|what year)\b/;
@@ -992,16 +1081,16 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
     if (ctx.forced && NODES[ctx.forced]) return fromNode(ctx.forced, variant);
     if (isMagic(question)) {
       return { text: MAGIC_A, chip: false, magic: true, node: null,
-        next: [L("Why Frank?", "evidence"), L("Why does AI make this urgent?", "ai_era"), L("What would that role look like?", "role")] };
+        next: [L("Why Frank?", "evidence"), L("Why does AI make this urgent?", "ai_era"), L("What would that look like?", "engagement")] };
     }
     const raw = question.trim();
     const q = raw.toLowerCase();
 
     const math = tryMath(raw);
-    if (math) return { text: math + ". Easy one.\n\nThe more interesting calculation is the return on putting a proven commercial operator where the revenue is decided.", chip: true, node: null, next: [L("Run that calculation", "cost"), L("Who's the operator?", "evidence")] };
+    if (math) return { text: math + ". Easy one.\n\nThe more interesting calculation is what the status quo costs you per quarter.", chip: true, node: null, next: [L("Run that calculation", "cost"), L("How do I build a business case?", "business_case")] };
     if (TIME_RE.test(q)) {
       const stamp = new Date().toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-      return { text: "It's " + stamp + ".\n\nA good day to give a commercial outcome a single owner.", chip: true, node: null, next: [L("Which seat?", "ownership"), L("What would that be worth?", "cost")] };
+      return { text: "It's " + stamp + ".\n\nA good day to write down the decision you're actually trying to make.", chip: true, node: null, next: [L("How do I do that?", "now"), L("What does waiting cost?", "cost")] };
     }
 
     // Mid-conversation: continue the current line of reasoning, or answer the objection.
@@ -1030,7 +1119,7 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
   // ------------------------------------------------------------------
   // State
   // ------------------------------------------------------------------
-  const STORE = "frankgpt.v1";
+  const STORE = "frankgpt.v2"; // v2: answers rewritten, so older saved chats are dropped
   let convos = [];
   let activeId = null;
   let stream = null;
@@ -1174,8 +1263,8 @@ In most companies I've analyzed, the binding constraint turns out to be a commer
       const c = active(); if (!c) return;
       copyText(c.messages[index].text).then(() => toast("Copied to clipboard"));
     });
-    mk(ICONS.up, "Good response", b => { b.classList.toggle("on"); toast("Thanks. Feedback forwarded to the commercial org."); });
-    mk(ICONS.down, "Bad response", b => { b.classList.toggle("on"); toast("Feedback received. The answer remains correct."); });
+    mk(ICONS.up, "Good response", b => { b.classList.toggle("on"); toast("Thanks. Feedback forwarded to the account team."); });
+    mk(ICONS.down, "Bad response", b => { b.classList.toggle("on"); toast("Noted. We'll take that one as a follow-up."); });
     mk(ICONS.regen, "Regenerate", () => regenerate(index));
     return row;
   }
