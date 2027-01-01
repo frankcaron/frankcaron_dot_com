@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Product Engineering in a non-tech company is a funny thing. And I didn’t really realize it until we started working the phones.">
+      <meta name="author" content="Frank Caron">
+<meta name="keywords" content="product management, sales engineering, product marketing, technical writing, documentation, content marketing, marketing, content writing, blogging, blogs, blog, writing, documents, API, APIs, SDKs, SDK, API documentation, knowledge management, knowledgebases, consulting, freelance">
+    <link rel="canonical" href="https://www.frankcaron.com/blogs/2023-08-30_Automated-Outbound-Voice-Campaigns-With-Service-Cloud-Voice-And-Amazon-Connect.html">
+    <meta property="og:url" content="https://www.frankcaron.com/blogs/2023-08-30_Automated-Outbound-Voice-Campaigns-With-Service-Cloud-Voice-And-Amazon-Connect.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Automated Outbound Voice Campaigns With Service Cloud Voice And Amazon Connect">
+    <meta property="og:description" content="Product Engineering in a non-tech company is a funny thing. And I didn’t really realize it until we started working the phones.">
+    <meta property="og:image" content="https://www.frankcaron.com/img/frankcaron-logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Automated Outbound Voice Campaigns With Service Cloud Voice And Amazon Connect">
+    <meta name="twitter:description" content="Product Engineering in a non-tech company is a funny thing. And I didn’t really realize it until we started working the phones.">
+    <meta property="article:published_time" content="2023-08-30T18:06:49.000Z">
+    <meta property="article:author" content="https://www.frankcaron.com/#frank-caron">
+
+    <title>Automated Outbound Voice Campaigns With Service Cloud Voice And Amazon Connect — Frank Caron</title>
+
+    <!-- Preconnect to external origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="../css/bootstrap.min.css?v=2" rel="stylesheet">
+  <link href="../css/grayscale.css?v=2" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css?v=2" rel="stylesheet">
+
+<!-- Buy Me A Coffee -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="frankcaron" data-description="Support me on Buy me a coffee!" data-message="Support my writing so that someday I can escape the shackles of corporate America. " data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XVJ667VF2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1XVJ667VF2');
+  </script>
+
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.frankcaron.com/blogs/2023-08-30_Automated-Outbound-Voice-Campaigns-With-Service-Cloud-Voice-And-Amazon-Connect.html",
+  "headline": "Automated Outbound Voice Campaigns With Service Cloud Voice And Amazon Connect",
+  "url": "https://www.frankcaron.com/blogs/2023-08-30_Automated-Outbound-Voice-Campaigns-With-Service-Cloud-Voice-And-Amazon-Connect.html",
+  "datePublished": "2023-08-30",
+  "dateModified": "2023-08-30",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.frankcaron.com/#frank-caron",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/frankcaron",
+      "https://github.com/frankcaron",
+      "https://frankycaron.medium.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.frankcaron.com/#website",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.frankcaron.com/img/frankcaron-logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.frankcaron.com/blog.html",
+    "name": "The Ramblings",
+    "url": "https://www.frankcaron.com/blog.html"
+  },
+  "inLanguage": "en-US",
+  "image": "https://www.frankcaron.com/img/frankcaron-logo.png"
+}
+  </script>
+</head>
+  <body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-custom" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand page-scroll" href="/index.html#page-top">
+                    <i class="fa fa-play-circle"></i>  <span class="light">Frank</span> Caron
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
+                    <li class="hidden">
+                        <a href="/index.html#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#about">Aboot</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#download">Rovings</a>
+                    </li>
+                    <li>
+                        <a href="/blog.html">Ramblings</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#contact">Parlay</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="p-name">Automated Outbound Voice Campaigns With Service Cloud Voice And Amazon Connect</h1>
+      </header>
+      <section data-field="body" class="e-content">
+        <section class="section section--body section--first section--last">
+
+          <div class="section-content">
+            <div class="section-inner sectionLayout--insetColumn">
+<p class="graf graf--p"><em>Hi there! </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/u/b9c0d0feb747" rel="noopener" target="_blank"><em>Frank</em></a><em> here. Super hyped to share another engineering deep dive. For more context on this blog, see </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/reach-financial-engineering-blog/hello-world-2dde9e1eec94" rel="noopener" target="_blank"><em>our inaugural “Hello, World”</em></a><em> post.</em></p>
+<p class="graf graf--p">Product Engineering in a non-tech company is a funny thing. And I didn’t really realize it until we started working the phones.</p>
+<h3 class="graf graf--h3">Context</h3>
+<p class="graf graf--p">In the post-Big Tech world, the concept of what “product engineering” is can get… <em>vague, </em>particularly for software engineers and product managers working in companies that don’t build and sell software.</p>
+<p class="graf graf--p">For example: if a company provides consumers with <a class="markup--anchor markup--p-anchor" href="https://www.reach.com/" rel="noopener" target="_blank">personal loans</a>, what is the <em>product</em> that one is <em>engineering</em>? Do we end up having no software engineers and just a lot of economists and mathematicians in order to manage and engineer the product? Do we just build the “website”? Do we manage the infrastructure for the Risk team to perform its complex data science at scale? Do we own traditional “IT”?</p>
+<p class="graf graf--p">The answer is… it’s complicated. And depending on who is where in the business, and how it scaled, things can vary <em>wildly.</em></p>
+<p class="graf graf--p">That said, our view on this at Reach is increasingly crystalizing.</p>
+<p class="graf graf--p">In a world where the “tech” serves at the leisure of the business, rather than where tech <em>is</em> the business, the focus of <strong>our time needs to shift from building tech to solve an end-customer’s problem towards building tech that improves the economics of the core product</strong>—in our case, the loan.</p>
+<p class="graf graf--p">And that, fair readers from the internet, means <em>business process automation</em>.</p>
+<p class="graf graf--p">We can only do so much to control interest rates, and there’s only so many doohickies one can build to control the levers of the loan pricing that empower the Risk team to toggle and tune our destiny. So we need to <em>really</em> look at the business and invest in automation for efficiency and optimization.</p>
+<p class="graf graf--p">If we do our job right as 10xers, the automations we build allow us to scale the business’ revenue and margins on a line of best fit that’s 10–100x our staff growth. In other words, our truest KPI is revenue per employee.</p>
+<p class="graf graf--p">And so, when you think of complex business problems that technology can facilitate, you start to explore some really interesting domains that many in the software industry never typically touch.</p>
+<p class="graf graf--p">Topically? That, for our team most recently, has been <strong>outbound voice campaigns for our service and sales teams.</strong></p>
+<h4 class="graf graf--h4">Tech Context</h4>
+<p class="graf graf--p">In order to avoid having a call center of thousands of agents, which would not only increase our operating costs and erode our margins but ultimately drive quality of those agents down and thus create negative customer experiences as we struggled to hire and scale, we need to automate.</p>
+<p class="graf graf--p">Historically, that has meant yucky text-to-speech robocalls. And even with the recent advances in generative learning tech, we’re still a long way away from authentic voices being commoditized — and even then to truly convince someone to feel empathy for said voice particularly in our business’ customer context, no matter how authentic it sounds, is yet distant science fantasy. A robot is a robot — <a class="markup--anchor markup--p-anchor" href="https://en.wikipedia.org/wiki/Her_(film)" rel="noopener" target="_blank">Her</a> notwithstanding.</p>
+<p class="graf graf--p">Instead, we chose to focus our product engineering efforts on optimizing for automatically connecting humans to humans by investing in <em>the how and the when and the why</em> through nuanced business automation.</p>
+<p class="graf graf--p">We recently made a major shift from Twilio to Salesforce Service Cloud Voice (which is powered behind the scenes by Amazon Connect), and that gave us an opportunity to invest in our outbound voice call automation.</p>
+<p class="graf graf--p">By relying on automation here, we can keep the phone lines humming while ensuring minimal wait times for customers and maximum context for our agents. If <em>we’re</em> placing the calls vs. receiving them, we know the who and the why and the when ahead of time. That’s where we want to, as the not-so-young kids say, <em>git gud</em>.</p>
+<h4 class="graf graf--h4">Autodialers Explained</h4>
+<p class="graf graf--p">We achieve this optimization by leveraging tech traditionally called “an autodialer”.</p>
+<p class="graf graf--p">Autodialers are specialized software tools that will automatically place calls on your company’s computer telephony integration (CTI) infrastructure — in our case, Service Cloud Voice.</p>
+<p class="graf graf--p">Typically, autodialers operate off of “campaigns” that are configured to place calls to qualifying customers and attempt to connect with them. This tech runs constantly in the background and, as capacity on the phone lines allows, fills our agent queues with live customers, at the right time and in the right context, who are either stuck with an application or need help with their account.</p>
+<p class="graf graf--p">As an outbound call is automatically placed to a customer, upon successful connection to a human, the call is routed to active agents for handling. This ensures we can successfully connect with the right folks at the right time and use agents’ time effectively.</p>
+<h3 class="graf graf--h3">The Requirements</h3>
+<p class="graf graf--p">As is true for all automation of this kind, there are some fundamental requirements that the Reach autodialer must be able to meet:</p>
+<ol class="postList">
+  <li class="graf graf--li">The dialer must be capable of automatically dialing out to known, trusted customer numbers</li>
+  <li class="graf graf--li">The dialer must be able to respect standard business procedures, including business hours, do not contact rules, timezones and other time-related nuances (e.g., calling at lunch)</li>
+  <li class="graf graf--li">The dialer must be cognizant of how frequently it is contacting and take into account frequency business rules on a per-campaign basis to avoid overdialing</li>
+  <li class="graf graf--li">The dialer must manage call generation capacity such that our queues aren’t overwhelmed</li>
+  <li class="graf graf--li">The dialer must be able to understand current call and agent capacity</li>
+  <li class="graf graf--li">The dialer must be able to throttle or otherwise pace calls in line with that</li>
+  <li class="graf graf--li">The dialer must keep track of attempted, placed, and connected calls to provide the business with visibility</li>
+  <li class="graf graf--li">The dialer must do all this while maintaining credibility with the carriers to avoid the numbers being flagged as spam</li>
+</ol>
+<p class="graf graf--p">Given the complexity of the problem space, but also the common challenges faced therein, one would <em>have</em> to assume some enterprising software company had already turned this into a product.</p>
+<p class="graf graf--p">Sadly, while there are some boxed products that solve for this, many are sold by the CTI providers and rarely as standalone products. There are a few scant players in the space who are truly agnostic, and even for the few, there lies another set of complex requirements in Reach land to trip and stumble on:</p>
+<ul class="postList">
+  <li class="graf graf--li">The dialer must be able to, in effectively real time given queue capacity, build a list of outbound calls based on a complex query that may join multiple data tables and attributes from of our proprietary Salesforce-stored customer data (which changes rapidly due to most of our other business processes being automated or self service)</li>
+  <li class="graf graf--li">The dialer must ensure that before each call, at the time of placing the call, that particular customer is still valid</li>
+</ul>
+<p class="graf graf--p">Reach runs almost its entire business on Salesforce today, and as such, Salesforce is our primary database, for all intents and purposes.</p>
+<p class="graf graf--p">All of our complex application, loan, and financial transaction information — the same information that would be used for campaign criteria definition and validation—is resident on Salesforce and thus gated behind Salesforce APIs, governor limits, and just the good ol’ Oracle DB behind it all on the pod our instance sits on.</p>
+<p class="graf graf--p">Unfortunately, ETL off of Salesforce, alongside real-time data synchronization from Salesforce, poses a number of significant challenges.</p>
+<p class="graf graf--p">Anyone who has worked with Salesforce as a system of record before, as well as Salesforce as a system for real-time data queries, knows that Salesforce was never designed for those use cases and thus often struggles thanks to limits that made sense in a B2B software context but don’t necessarily for B2C-scale businesses like Reach.</p>
+<h3 class="graf graf--h3">The Solution</h3>
+<p class="graf graf--p">And so, as architects and product folks and engineers do, we went to the whiteboard.</p>
+<h4 class="graf graf--h4">What We Tried</h4>
+<p class="graf graf--p">As part of a broader set of initiatives at Reach, we’ve been <a class="markup--anchor markup--p-anchor" href="https://build.reach.com/predictive-underwriting-with-salesforce-private-connect-flows-aws-sagemaker-and-lightgbm-8ff3e8ef1b8" rel="noopener" target="_blank">continuing to bet our future architecture plans</a> on the trending direction of our key partners in Salesforce, AWS, and Snowflake who are leaning into their triumvirate.</p>
+<p class="graf graf--p">With Service Cloud Voice ultimately OEM-ing Amazon Connect, we saw the vision for leveraging some of the newer tech for event streaming between the two platforms, along with Amazon Connect’s native integration with Amazon Pinpoint (its Marketing Cloud little brother like service for journey orchestration), as a potentially valuable path to go down.</p>
+<p class="graf graf--p">If we could build this right, we’d be able to reuse the data sync for other use cases, as ideally draining that data from Salesforce would put it into an off-platform store we could query more aggressively.</p>
+<p class="graf graf--p">And so was born “Dialer 2.0”:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*-Gn-bM1xtRukWd23QTOYaA.png" alt="" />
+</figure>
+<p class="graf graf--p">Admittedly, in retrospect, this involved some pretty gnarly infrastructure:</p>
+<ul class="postList">
+  <li class="graf graf--li">Campaigns would be configured in part on Salesforce, via a simple “Campaign Definition” record, and via Amazon, using their standard Outbound Campaign reference architecture, which <a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/connect/outbound/" rel="noopener" target="_blank">combines Amazon Connect Outbound Campaigns with Amazon Pinpoint</a></li>
+  <li class="graf graf--li">Salesforce <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.change_data_capture.meta/change_data_capture/cdc_intro.htm" rel="noopener" target="_blank">Change Data Capture</a> change events on all the relevant objects for all records stream through <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/platform/event-relay/overview" rel="noopener" target="_blank">Salesforce Event Relay</a> to <a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/blogs/compute/introducing-bidirectional-event-integrations-with-salesforce-and-amazon-eventbridge/" rel="noopener" target="_blank">AWS Event Bridge</a> and through Kinesis Event Streams to S3 for storage</li>
+  <li class="graf graf--li">That raw data is mapped with a schema defined in <a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/glue/" rel="noopener" target="_blank">AWS Glue</a> for querying, as though it was a plain old relational database table, through <a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/athena/" rel="noopener" target="_blank">Amazon Athena</a> via AWS Lambda functions that are part of an overarching…</li>
+  <li class="graf graf--li">…<a class="markup--anchor markup--p-anchor" href="https://aws.amazon.com/step-functions/" rel="noopener" target="_blank">AWS Step Function</a>, which fires on the relevant S3 bucket write event to process the syndicated event data and produce a clean set of transformed customer data for the campaign that can then be loaded via a last Lambda function in the Step Function to…</li>
+  <li class="graf graf--li">…Amazon Pinpoint as segment data, allowing Pinpoint to then execute the journey for the outbound dial.</li>
+  <li class="graf graf--li">Calls that successfully connect via Pinpoint are then routed to the appropriate IVR flow and Queue via the standard Service Cloud Voice integration with Amazon Connect</li>
+</ul>
+<h4 class="graf graf--h4">What We Learned</h4>
+<p class="graf graf--p">Boy <em>howdy</em> did that sound good on paper. However, in practice, there were a number of issues:</p>
+<ul class="postList">
+  <li class="graf graf--li">Pacing calls on Amazon Connect Outbound Campaigns is largely a black box. We’d need to build a ton of custom logic ahead of or in the Pinpoint journeys to do additional pacing</li>
+  <li class="graf graf--li">Data synchronization running off core Salesforce requires a ton of ongoing incremental infrastructure management and delicate ETL automation to land a clean table.**</li>
+  <li class="graf graf--li">Rolling out new campaigns required potentially updating a bunch of different AWS-side configuraton in the event a campaign query required access to a net new Salesforce object</li>
+  <li class="graf graf--li">Pinpoint sounds super cool on paper, and it can be powerful, but it’s way too embedded into the AWS Console to empower business users to manage (unlike Amazon Connect, which has its own console that can be permissioned independently) and segment population requires complex API integrations (wtf, no Glue destination!?) and has a super limited declarative interface (especially when compared to things like <a class="markup--anchor markup--p-anchor" href="https://www.getcensus.com/audiencehub" rel="noopener" target="_blank">Census Audience Hub</a>).</li>
+  <li class="graf graf--li">Tracing and debugging across all those different services proved… difficult, particularly as Amazon Connect invoked Lambdas that were dependent on Pinpoint executions born from Segments loaded in via Athena-portlet’d S3 queries munged by a Step Function of Lambdas… yea, yikes. <em>We use CRM software, senator.</em></li>
+</ul>
+<p class="graf graf--p">In spite of having guidance and support from an implementation partner as well as our vendor partners here, we just weren’t comfortable launching with that level of complexity for what should be, by all accounts, a simpler solution if not a boxed product.</p>
+<p class="graf graf--p"><em>** Something like </em><a class="markup--anchor markup--p-anchor" href="https://www.heroku.com/connect" rel="noopener" target="_blank"><em>Heroku Connect</em></a><em> is way more effective, but still struggles with standard Salesforce data integrity issues caused by formula fields which we as most core SF customers of time rely on; costs a fair amount at scale; and ultimately doesn’t interact with all main AWS services in the way that it would had Amazon bought it those years ago instead of Salesforce.</em></p>
+<h4 class="graf graf--h4">Where We Ended Up</h4>
+<p class="graf graf--p">And so, as so many Salesforce-dependent shops do, we turned to the blue and to our team’s internal mastery of governor limits to architect something that, at the least, eliminated the data movement problems given we couldn’t find a path to offloading some of the heavy lifting for call pacing and capcity checks elsewhere.</p>
+<p class="graf graf--p">The overall architecture follows:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*edkPS30NMkpdWctmqBssCQ.png" alt="" />
+</figure>
+<p class="graf graf--p">The core components are described as follows:</p>
+<p class="graf graf--p"><strong>(1)</strong></p>
+<p class="graf graf--p">Autodials are initiated as part of a Campaign. These campaigns are defined with a custom object called, due to legacy reasons, Campaign__c</p>
+<p class="graf graf--p">These campaigns include a field that captures a SOQL query, representing the arbitrary Reach Client and Loan data needed to find relevant clients, and by extension phone numbers, that meet the criteria of the campaign and thus should be dialed.</p>
+<p class="graf graf--p">The campaign also defines business rules for the contact frequency, contact hours, and other core metadata.</p>
+<p class="graf graf--p"><strong>(2)</strong></p>
+<p class="graf graf--p">The Query engine queries the data specified in the SOQL query dynamically. This query runs on platform against platform data and represents the “solve” for the complex real-time data requirements.</p>
+<p class="graf graf--p">The Query engine is supported by two stores:</p>
+<ul class="postList">
+  <li class="graf graf--li">It supports queries against the raw Reach Client and Loan data that makes up a campaign</li>
+  <li class="graf graf--li">It supports queries against a Call Capacity cache we keep that persists Omnichannel routing capacity that is polled periodically, as records of type Campaign_Call_Capacity__c.</li>
+</ul>
+<p class="graf graf--p"><strong>(3)</strong></p>
+<p class="graf graf--p">The Query engine is ultimately invoked by the Call Engine (CallEngine.cls), which generates outbound calls in accordance with the business logic described by the requirements and the configurable rules established by the Campaign Config</p>
+<p class="graf graf--p">When the call engine initializes, it relies on a number of custom settings set in the standard Salesforce Custom Settings store, including AutodialerConfig__c</p>
+<p class="graf graf--p">When the call engine runs, it does the following….</p>
+<ol class="postList">
+  <li class="graf graf--li">Check that a given campaign is eligible for calls (e.g., is active, is within hours, etc.)</li>
+  <li class="graf graf--li">Run the query</li>
+  <li class="graf graf--li">Go through the list of resulting customers and attempt to generate a dial</li>
+  <li class="graf graf--li">Check capacity to see if we can handle a dial</li>
+  <li class="graf graf--li">If the cache in Campaign_Call_Capacity__c is stale, refresh it by invoking the flow SCV - Dialer - Get Queue Capacity</li>
+  <li class="graf graf--li">If we can, generate a Campaign_Call__c record</li>
+  <li class="graf graf--li">Place the outbound call via the Flow SCV - Dialer - Make Outbound Call.This invokes a Contact Flow on the Amazon Connect side. It also marks the related Campaign_Call__c record as “Dialing”.</li>
+</ol>
+<p class="graf graf--p"><strong>(4)</strong></p>
+<p class="graf graf--p">The Contact Flow does a few things:</p>
+<ol class="postList">
+  <li class="graf graf--li">It <em>actually</em> facilitates the handling of the call once dialed</li>
+  <li class="graf graf--li">If the call is picked up by a human, it creates a standard VoiceCall record and routes through the "standard" SCV Custom Routing Voice Call Routing Flow through to a Salesforce side queue and ultimately agent, pending a built in capacity check.</li>
+  <li class="graf graf--li">It does this right in the Connect flow via the standard <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.voice_developer_guide.meta/voice_developer_guide/voice_lambda_overview.htm" rel="noopener" target="_blank">Service Cloud Voice packaged Lambda</a> InvokeTelephonyIntegrationApiFunction</li>
+  <li class="graf graf--li">If the call is not picked up by a human, it checks the Campaign_Call__c record to see if a voicemail should be left (based on the business rules set by the campaign) and then drops a voicemail, ultimately updating the Campaign_Call__c record thereafter to let it know it dropped the voicemail.</li>
+  <li class="graf graf--li">It does this right in the Connect flow via the standard <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.voice_developer_guide.meta/voice_developer_guide/voice_lambda_overview.htm" rel="noopener" target="_blank">Service Cloud Voice packaged Lambda</a> InvokeSalesforceRestApiFunction</li>
+</ol>
+<p class="graf graf--p"><strong>(5)</strong></p>
+<ol class="postList">
+  <li class="graf graf--li">On completion of the call, the VoiceCall moves to the “completed” status automatically, which triggers the SCV - Dialer - Update Outbound Campaign Call Records flow to update the Campaign_Call__c with a link to the voice call.</li>
+  <li class="graf graf--li">These records driving reporting and an internal dashboard utility we provide to the call center team to monitor</li>
+</ol>
+<h4 class="graf graf--h4">Implementation Summary</h4>
+<p class="graf graf--p">Ultimately, that set of Salesforce and Amazon customizations the solution its overarching ability to meet the requirements:</p>
+<ul class="postList">
+  <li class="graf graf--li">The native Omnichannel capabilities of Service Cloud for queue management and agent capacity planning</li>
+  <li class="graf graf--li">A set of custom data model objects and records for representing the Campaign, Campaign Calls, and Campaign Agent Capacity cache alongside our existing proprietary client data for the query</li>
+  <li class="graf graf--li">A set of logically-grouped Apex classes, representing the dialer engine and query engine as well as the threaded runtime for said engine as a batch job, running in the background in accordance with the config set for it in a number of custom settings</li>
+  <li class="graf graf--li">A set of Flows orchestrate record updates as well as the capacity checks and outbound dialing using standard Service Cloud and Service Cloud Voice capabilities where possible</li>
+  <li class="graf graf--li">A custom Amazon Connect contact flow for each campaign</li>
+  <li class="graf graf--li">The packaged Service Cloud Voice Lambdas that are part of the standard implementation</li>
+</ul>
+<p class="graf graf--p">The Salesforce flows themselves are fairly straightforward.</p>
+<p class="graf graf--p"><strong>SCV — Dialer — Get Queue Capacity</strong></p>
+<p class="graf graf--p">This Omnichannel flow references the standard routing configuration set up for the Service Cloud Voice implementation and then pulls all the queues related to it. It then checks capacity for each queue using the standard Omnichannel “Check Availability For Routing” action, stores it, and updates the respective Capacity records acting as a cache.</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*d7Z2EroqcIxdENFsm2H49w.png" alt="" />
+</figure>
+<p class="graf graf--p"><strong>SCV — Dialer — Make Outbound Call</strong></p>
+<p class="graf graf--p">This flow is invoked to initiate an outbound dial. This uses the <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.voice_setup_amazon_hvoc.htm&amp;language=en_US&amp;type=5" rel="noopener" target="_blank">standard Service Cloud Voice outbound call action.</a> It has been bulkified to allow for future reuse, but at this time, only one call is ever hit by the code in the dialer engine that places each call.</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*GMqIizNpzNHaBX1mICsN0g.png" alt="" />
+</figure>
+<p class="graf graf--p"><strong>SCV — Dialer — Update Outbound Campaign Call Records</strong></p>
+<p class="graf graf--p">This flow is invoked on record changes to the VoiceCall records that are created and updated by the Service Cloud Voice platform. This is used to tie the Voice Call record to the Campaign Call and to ensure that the status of that record reflects the call’s status and outcome so historical and active reporting work.</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*jsAChQFM6qOA0sBcO6sQ4w.png" alt="" />
+</figure>
+<p class="graf graf--p">The Amazon Connect flow is similarly straight forward:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/1024/1*AcvrQ4IqiKv9wB1szzgZqw.png" alt="" />
+</figure>
+<p class="graf graf--p">The call, once connected, will route either to a branch that places it on a queue if the answering machine detection (AMD) determines that a human answered or otherwise leaves a voicemail and updates the related Campaign_Call__c record using the standard Lambda functions packaged with Service Cloud Voice.</p>
+<h3 class="graf graf--h3">Automation At Scale Is Hard</h3>
+<p class="graf graf--p">To sum it up, with our new solution in place, we’re now in a position to continue to further optimize our outbound contacts with infrastructure that can scale.</p>
+<p class="graf graf--p">That said, the fact remains that what we built here to achieve our business goals is quite complex, particularly given that all of the custom dev is oriented around a commodity problem that is neither the company’s core competency nor necessarily prudent if ongoing maintenance and further innovation requires significant custom dev expense.</p>
+<p class="graf graf--p">As we look to the future, we’ll continue to explore vendor products that can solve for this problem (really sucks that Salesforce Data Cloud doesn’t solve for this as a boxed solution; would be a great fit for Service Cloud Voice’s portfolio wink wink nudge nudge!).</p>
+<p class="graf graf--p">Nevertheless, one thing is clear: any business trying to be in the business of optimizing its operations with technology that works on its data, in a way it expects, at scale and in real time… is going to be dependent on the very same folks who’ve been building software for software companies.</p>
+<p class="graf graf--p">And that’s why having a clear vision of and belief in how Automation Engineering in traditional industries is becoming the new Big Tech software engineering of the last decade is so important to companies like ours and careers like yours.</p>
+<p class="graf graf--p">We see that future at Reach. We’ve moved and invested to be on the frontier of it. And that’s why we remain hyped to continue to expand our horizons by skilling up on technologies of all sorts and applying them to both known and novel challenges as we pursue greater revenue per employee economics.</p>
+<p class="graf graf--p"><em>Huge thanks to our intrepid Salesforce and Platform engineering team including Jim, LJ, Afzan, Ruslan, Mujahid, Ken, Jeevan, Berris, and Kat as well as our friends at AWS (Ryan), Salesforce (Michael B., Darin P., Katie M., and Andre C., what up!?), and Neuraflash (Apoorv and Hollis feel our pain here) who all played a huge role in shaping the launch of Service Cloud Voice at Reach.</em></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p>
+          By
+          <a href="https://medium.com/@frankycaron" class="p-author h-card"
+            >Frank Caron</a
+          >
+          on
+          <a href="https://build.reach.com/automated-outbound-voice-campaigns-with-service-cloud-voice-and-amazon-connect-b0e11ec2f7fc"
+            ><time class="dt-published" datetime="2023-08-30T18:06:49.000Z"
+              >August 30, 2023</time
+            ></a
+          >. Originally published in
+          <a href="https://build.reach.com">Build @ Reach Financial</a>.
+        </p>
+      </footer>
+
+    <script src="/js/grayscale.js?v=2"></script>
+    </article>
+  </body>
+</html>

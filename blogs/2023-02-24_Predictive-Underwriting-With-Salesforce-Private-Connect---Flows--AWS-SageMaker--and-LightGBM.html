@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Debt is a difficult subject for many, and that’s a big part of why Reach Financial is working hard to help millions of Americans.">
+      <meta name="author" content="Frank Caron">
+<meta name="keywords" content="product management, sales engineering, product marketing, technical writing, documentation, content marketing, marketing, content writing, blogging, blogs, blog, writing, documents, API, APIs, SDKs, SDK, API documentation, knowledge management, knowledgebases, consulting, freelance">
+    <link rel="canonical" href="https://www.frankcaron.com/blogs/2023-02-24_Predictive-Underwriting-With-Salesforce-Private-Connect---Flows--AWS-SageMaker--and-LightGBM.html">
+    <meta property="og:url" content="https://www.frankcaron.com/blogs/2023-02-24_Predictive-Underwriting-With-Salesforce-Private-Connect---Flows--AWS-SageMaker--and-LightGBM.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Predictive Underwriting With Salesforce Private Connect &amp; Flows, AWS SageMaker, and LightGBM">
+    <meta property="og:description" content="Debt is a difficult subject for many, and that’s a big part of why Reach Financial is working hard to help millions of Americans.">
+    <meta property="og:image" content="https://www.frankcaron.com/img/frankcaron-logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Predictive Underwriting With Salesforce Private Connect &amp; Flows, AWS SageMaker, and LightGBM">
+    <meta name="twitter:description" content="Debt is a difficult subject for many, and that’s a big part of why Reach Financial is working hard to help millions of Americans.">
+    <meta property="article:published_time" content="2023-02-24T15:51:50.932Z">
+    <meta property="article:author" content="https://www.frankcaron.com/#frank-caron">
+
+    <title>Predictive Underwriting With Salesforce Private Connect &amp; Flows, AWS SageMaker, and LightGBM — Frank Caron</title>
+
+    <!-- Preconnect to external origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="../css/bootstrap.min.css?v=2" rel="stylesheet">
+  <link href="../css/grayscale.css?v=2" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Free 7.3.1 (self-hosted) -->
+  <link href="/font-awesome/css/all.min.css?v=2" rel="stylesheet">
+
+<!-- Buy Me A Coffee -->
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="frankcaron" data-description="Support me on Buy me a coffee!" data-message="Support my writing so that someday I can escape the shackles of corporate America. " data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XVJ667VF2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1XVJ667VF2');
+  </script>
+
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.frankcaron.com/blogs/2023-02-24_Predictive-Underwriting-With-Salesforce-Private-Connect---Flows--AWS-SageMaker--and-LightGBM.html",
+  "headline": "Predictive Underwriting With Salesforce Private Connect & Flows, AWS SageMaker, and LightGBM",
+  "url": "https://www.frankcaron.com/blogs/2023-02-24_Predictive-Underwriting-With-Salesforce-Private-Connect---Flows--AWS-SageMaker--and-LightGBM.html",
+  "datePublished": "2023-02-24",
+  "dateModified": "2023-02-24",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.frankcaron.com/#frank-caron",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/frankcaron",
+      "https://github.com/frankcaron",
+      "https://frankycaron.medium.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.frankcaron.com/#website",
+    "name": "Frank Caron",
+    "url": "https://www.frankcaron.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.frankcaron.com/img/frankcaron-logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.frankcaron.com/blog.html",
+    "name": "The Ramblings",
+    "url": "https://www.frankcaron.com/blog.html"
+  },
+  "inLanguage": "en-US",
+  "image": "https://www.frankcaron.com/img/frankcaron-logo.png"
+}
+  </script>
+</head>
+  <body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-custom" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand page-scroll" href="/index.html#page-top">
+                    <i class="fa fa-play-circle"></i>  <span class="light">Frank</span> Caron
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
+                    <li class="hidden">
+                        <a href="/index.html#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#about">Aboot</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#download">Rovings</a>
+                    </li>
+                    <li>
+                        <a href="/blog.html">Ramblings</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" href="/index.html#contact">Parlay</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="p-name">Predictive Underwriting With Salesforce Private Connect &amp; Flows, AWS SageMaker, and LightGBM</h1>
+      </header>
+      <section data-field="body" class="e-content">
+        <section class="section section--body section--first section--last">
+
+          <div class="section-content">
+            <div class="section-inner sectionLayout--insetColumn">
+<p class="graf graf--p"><em>Hi there! </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/u/b9c0d0feb747" rel="noopener" target="_blank"><em>Frank</em></a><em> here. Super hyped to share our first full engineering deep dive. For more context on this blog, see </em><a class="markup--anchor markup--p-anchor" href="https://medium.com/reach-financial-engineering-blog/hello-world-2dde9e1eec94" rel="noopener" target="_blank"><em>our inaugural “Hello, World”</em></a><em> post.</em></p>
+<p class="graf graf--p">Debt is a difficult subject for many, and that’s a big part of why Reach Financial is working hard to help millions of Americans.</p>
+<p class="graf graf--p">How do we do that? We use intelligent tools to better identify the right amounts of capital to give to the right people at the right rates, taking into account thousands of different factors.</p>
+<p class="graf graf--p">A part of that toolkit is machine learning. Our team has developed a unique, flexible, and fast predictive model that qualifies and prices an offer for a particular borrower based on their unique needs. This is a critical lynchpin of our real-time underwriting process.</p>
+<h3 class="graf graf--h3">Tech Context</h3>
+<p class="graf graf--p">To date, we’ve delivered this functionality on top of Salesforce using <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.bi_edd_prediction_apex.htm&amp;type=5" rel="noopener" target="_blank">Salesforce Einstein Discovery</a>.</p>
+<p class="graf graf--p">Our Risk team uses <a class="markup--anchor markup--p-anchor" href="https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html" rel="noopener" target="_blank">AWS SageMaker notebooks</a> to build and train our models, and we’ve been importing those models into Einstein Discovery using the “Bring Your Own Model” feature. These models are then used for predictions in our underwriting engine, which we’ve woven into the borrower application process using Salesforce <a class="markup--anchor markup--p-anchor" href="https://trailhead.salesforce.com/content/learn/modules/flow-builder/flow-builder-screens" rel="noopener" target="_blank">Screen Flows</a> that serve custom-designed <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/component-library/documentation/en/lwc" rel="noopener" target="_blank">Lightning Web Components</a> directly on our public website via <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/component-library/documentation/en/lwc/lightning_out" rel="noopener" target="_blank">Lightning Out</a>, powered behind the scenes by a blend of <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_intro_what_is_apex.htm" rel="noopener" target="_blank">Apex</a>, <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/platform/functions/overview" rel="noopener" target="_blank">Functions</a>, and <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/platform_events_intro.htm" rel="noopener" target="_blank">Platform Event</a> orchestration.</p>
+<p class="graf graf--p">However, as we’ve further refined our modeling techniques, and as our company continues to scale, we’ve reached a point where we need both more control and more power — particularly as our portfolio of financial products expands. We also built our new models with the <a class="markup--anchor markup--p-anchor" href="https://lightgbm.readthedocs.io/en/v3.3.2/" rel="noopener" target="_blank">LightGBM</a> framework, which Einstein Discovery <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.bi_edd_model_upload_prepare_setup.htm&amp;type=5" rel="noopener" target="_blank">sadly does not (yet?) support</a>.</p>
+<p class="graf graf--p">That’s why we’ve now turned to <a class="markup--anchor markup--p-anchor" href="https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html" rel="noopener" target="_blank">AWS SageMaker’s Real-Time Inference</a>, a powerful service that allows us to combine our AWS-backed model definition and training process with a set of real-time prediction APIs to generate predictions on the fly with a simple HTTP(S) callout.</p>
+<p class="graf graf--p">While this solves for scale, though, we need to ensure we don’t lose any speed in the process, and that’s why we’re pairing that native AWS service with the maturing Salesforce <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.private_connect_overview.htm&amp;language=en_US&amp;type=5" rel="noopener" target="_blank">Private Connect</a>.</p>
+<p class="graf graf--p">Private Connect allows Salesforce and AWS customers to bridge the two infrastructures using AWS PrivateLink, which not only protects this sensitive data from intrusion or leakage but also provides significant throughput improvements. How? All traffic between the two platforms goes through a direct, private tunnel — not over the public internet.</p>
+<p class="graf graf--p">This approach represents the dawn of a whole new era for both Salesforce and AWS as they look to play to each other’s strengths while giving organizations like ours the ability to take low-level full control of the important IaaS tooling our mission-critical secret sauce needs while not losing sight of the agility and simplicity offered by the Salesforce SaaS and PaaS tools for the employee-facing user interfaces, process orchestration, and digital engagement.</p>
+<p class="graf graf--p">Let’s dig into how we got this up, running, and delivering a 3x improvement to speed alongside a 100x (?!) improvement to scalability.</p>
+<h3 class="graf graf--h3">Overall Architecture</h3>
+<p class="graf graf--p">The overall, simplified systems architecture follows:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*kUnSRrdnfGHoAsLoLRhBIQ.png" alt="" />
+  <figcaption class="imageCaption">A simplified systems architecture view of the cross-platform integration</figcaption>
+</figure>
+<p class="graf graf--p">In our current architecture, we use a series of Salesforce Flows to orchestrate the decision logic when someone applies for a loan.</p>
+<p class="graf graf--p">Our App Scoring Flows makes a callout to Einstein Discovery using <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.240.0.bi_dev_guide_rest_sdd.meta/bi_dev_guide_rest_sdd/bi_rest_sdd_overview.htm" rel="noopener" target="_blank">its unique API</a>. Today, the performance of this model is about ~300-500ms, depending on the complexity of the prediction.</p>
+<p class="graf graf--p">In the new architecture, pictured above, we’ll be moving from calling the Einstein Discovery API to calling our to a SageMaker Real-Time Inference endpoint. Normally, this would be a simple matter of standing up an AWS API Gateway endpoint that routes to the SageMaker Real-Time endpoint, passing along data from Salesforce in the body of the request to SageMaker. That endpoint is tied to a SageMaker model, which is backed by both a Model Image (in AWS ECR) and supporting Model Artifact data (in AWS S3).</p>
+<p class="graf graf--p">We then extended our Scoring flows to then accommodate the new SageMaker service:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*plkqK447cuVjX_92ewjqHA.png" alt="" />
+  <figcaption class="imageCaption">Our Scoring Flows provide us with the ability to route predictions neatly to the new SageMaker infrastructure</figcaption>
+</figure>
+<p class="graf graf--p">However, our use case introduces three additional complexities:</p>
+<ul class="postList">
+  <li class="graf graf--li">We need to be able to do so with Salesforce Private Connect, which requires an AWS VPC Endpoint Service to secure the direct connection.</li>
+  <li class="graf graf--li">We need to be able to parse the input from Salesforce and transform it before passing it onto SageMaker, as there is some additional business rules complexity that we don’t want to expose either Salesforce or SageMaker to (in order to keep their implementations simple)</li>
+  <li class="graf graf--li">We want our Risk team to be able to swap out models and use multiple models quickly — without a Salesforce-side release.</li>
+</ul>
+<p class="graf graf--p">To accommodate these requirements, we used some key AWS services:</p>
+<ul class="postList">
+  <li class="graf graf--li">We introduced a VPC, VPC Endpoint, and Load Balancers with Target Groups to route traffic securely between Salesforce and SageMaker</li>
+  <li class="graf graf--li">We added a Lambda layer as a brokerage for the data transformation and handling between Salesforce and SageMaker</li>
+  <li class="graf graf--li">We used AWS Organizations and Account Resource Sharing to share an ECR repository and S3 bucket between the two teams, which is required as the foundational artifacts that define the SageMaker Inference Model</li>
+</ul>
+<h3 class="graf graf--h3">AWS Setup</h3>
+<p class="graf graf--p">Our AWS setup has been built out entirely with infrastructure-as-code — for the POC with AWS CloudFormation, a tool that AWS provides for IaC for free. Our formation ended up looking similar to this:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*2pdvEvavn0rNqVWcq1xVhg.png" alt="" />
+  <figcaption class="imageCaption">POC CloudFormation Config To Support PrivateLink and SageMaker Real-Time Inference</figcaption>
+</figure>
+<p class="graf graf--p"><em>(Note: we later moved the IaC over to </em><a class="markup--anchor markup--p-anchor" href="https://www.terraform.io/" rel="noopener" target="_blank"><em>Terraform</em></a><em> to take advantage of some of its unique features, but the key benefits are similar.)</em></p>
+<p class="graf graf--p">For those reading this from the Salesforce side who don’t have experience with AWS or Infrastructure-As-Code (IaC), all of the configuration in AWS is stored as metadata that can be source controlled — very similar in concept to <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_intro.htm" rel="noopener" target="_blank">how Salesforce stores config and customization metadata</a>.</p>
+<p class="graf graf--p">We use this CloudFormation metadata to be able to easily deploy, and iterate on, infrastructure configuration systematically to eliminate fat-fingering of the config and to allow us to treat our infrastructure as code, complete with an automated CI/CD process.</p>
+<p class="graf graf--p">Here we can see all the components for this architecture at play in the CloudFormation deployment tool, which creates “<a class="markup--anchor markup--p-anchor" href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html" rel="noopener" target="_blank">stacks</a>” of AWS config that are notionally similar to <a class="markup--anchor markup--p-anchor" href="https://developer.salesforce.com/docs/atlas.en-us.234.0.packagingGuide.meta/packagingGuide/packaging_about_packages.htm" rel="noopener" target="_blank">metadata packages</a> in Salesforce:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*8xvqGio9mRGFvnWZkJ7Vcg.png" alt="" />
+</figure>
+<p class="graf graf--p">Our infrastructure consists of the following:</p>
+<ul class="postList">
+  <li class="graf graf--li">A VPC, or virtual private cloud, that creates a safe container for private internet traffic</li>
+  <li class="graf graf--li">A VPC Endpoint Service, for creating the bridge with Salesforce</li>
+  <li class="graf graf--li">A network load balancer, with a listener to funnel traffic from the endpoint service to a target group of…</li>
+  <li class="graf graf--li">An application load balancer (paired with a Security Group), that listens for the TCP/IP traffic from the network balancer and translates it into HTTP traffic that then sends it along to…</li>
+  <li class="graf graf--li">A Lambda function with logging enabled, that parses the HTTP request, transforms it, and sends it along to…</li>
+  <li class="graf graf--li">A SageMaker endpoint to receive the request and make the prediction. This endpoint relies on…</li>
+  <li class="graf graf--li">A SageMaker Endpoint Config, which points to…</li>
+  <li class="graf graf--li">A SageMaker Model, that itself points to an S3 bucket and an ECR registry for the multi-model structure of information it uses.</li>
+</ul>
+<p class="graf graf--p">All of these pieces come together to make the end-to-end private prediction service work.</p>
+<p class="graf graf--p">The Lambda function is able to use third-party code libraries without restriction, including some from AWS directly, to do some really powerful stuff. For example, when calling SageMaker from Lambda, we can use the the <code>boto3</code> library very easily:</p>
+<pre>import os
+import boto3
+import json
+import numpy as np
+
+ENDPOINT_NAME = '&lt;scrubbed&gt;'
+TARGET_MODEL = '&lt;scrubbed&gt;'
+runtime = boto3.client('runtime.sagemaker')
+
+def handler(event, context):
+ print("Event: " + json.dumps(event, indent=2))
+ 
+ data = json.loads(json.dumps(event))
+ requestBody = json.loads(data['body'])
+ 
+ print(requestBody)
+ 
+ payload = np.array(requestBody['input_attributes']).tobytes()
+
+ #The call is here
+ response = runtime.invoke_endpoint(EndpointName=ENDPOINT_NAME, TargetModel=TARGET_MODEL, ContentType='application/byte', Body=payload)
+
+ print(response)
+ result = '{ "isBase64Encoded": false, "statusCode": 200, "headers": { "content-type": "application/json" }, "body": "' + response['Body'].read().decode() + '" }'
+ 
+ return json.loads(result)</pre>
+<p class="graf graf--p">Ultimately, as we moved beyond the POC phase, we decided to swap out this rudimentary Python for some more structured and scalable Node, to both improve observability and gracefully handle error scenarios as well as some additional app logic to call different SageMaker endpoints based on the context of the prediction request.</p>
+<h3 class="graf graf--h3">Salesforce Setup</h3>
+<p class="graf graf--p">On the Salesforce side, we use two main things to communicate with the AWS infrastructure:</p>
+<ul class="postList">
+  <li class="graf graf--li">A Private Connect Outbound Connection, which is tied to the VPC Endpoint Service in AWS</li>
+  <li class="graf graf--li">A (Legacy) Named Credential, which is tied to the specific endpoint of the network load balancer and to the Private Connect configuration</li>
+</ul>
+<p class="graf graf--p">With those two resources set up, we can easily invoke the machine learning model just by doing a normal callout via named credentials:</p>
+<pre>// Instantiate a new HTTP request
+HttpRequest req = new HttpRequest();
+req.setEndpoint('callout:AWSDirectConnectionDev');
+req.setMethod('POST');
+req.setBody(jsonString);
+req.setHeader('Content-Type', 'application/json');</pre>
+<h3 class="graf graf--h3">Bringing It Together</h3>
+<p class="graf graf--p">With the two services connected, we can now see callouts with incredible speeds, down to just ~60ms at a p80 case:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*1ka2p6ZzB86_0laU25mLjw.png" alt="" />
+</figure>
+<p class="graf graf--p">From here, we will be able to adjust our Salesforce Flow to make the call out and, going forward, continue to use this pattern for other use cases.</p>
+<h3 class="graf graf--h3">Considerations</h3>
+<p class="graf graf--p">While the performance gains and the security improvements are significant, there are some key considerations:</p>
+<ul class="postList">
+  <li class="graf graf--li">The increase in control comes at the cost of complexity, as now we need to maintain the AWS infrastructure (the stacks and CloudFormation streamline this substantially) and the Lambda code (which includes substantially improved tools to help with both performance and monitoring / testing / observability).</li>
+  <li class="graf graf--li">Releases that affect this functionality will need to take into account the dependencies between the two. Keeping the Salesforce side as simple and “dumb” as possible is the key — as much app logic and “what to call when” decisioning that can be moved to AWS helps limit tight coupling.</li>
+  <li class="graf graf--li">There are also nuances with product support on both sides right now, including <a class="markup--anchor markup--p-anchor" href="https://help.salesforce.com/s/articleView?id=sf.private_connect_considerations.htm&amp;language=en_US&amp;type=5" rel="noopener" target="_blank">the limited selection of AWS regions supported by Salesforce Private Connect</a>, which may result in less-than-ideal regionalization of your AWS services, impacting both performance and ops.</li>
+</ul>
+<h3 class="graf graf--h3">Analysis</h3>
+<p class="graf graf--p">Of course, no good system is complete without observability (o11y) baked in. Just as your car needs gauges and a check engine light to ensure you as the driver know when something is wrong, so too does our system.</p>
+<p class="graf graf--p">In this case, because we’re building a cross-system integration, we need visibility on both the Salesforce and AWS side. To solve for this, we’ve combined Salesforce-side custom logging, with our unique API Log infrastructure, with the more industry-standard logging practices and monitoring tooling of Datadog for our AWS side.</p>
+<p class="graf graf--p">Within Salesforce, we can easily monitor outbound calls to SageMaker and correlate those calls to specific applications in our system. This allows even our internal business users to trace back any given application, and the decisioning tied to it, right to the output of our machine-learning models.</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*AdxsibOlfrk7bbiktdpNJQ.png" alt="" />
+</figure>
+<p class="graf graf--p">On the Datadog side, we can monitor the performance of the underlying infrastructure, measuring things like how long it took to respond and how much overhead there was in the transit of information over the internet:</p>
+<figure class="graf graf--figure">
+  <img class="graf-image" src="https://cdn-images-1.medium.com/max/800/1*oa0EV6ArFqQEiFlbQTaVCQ.png" alt="" />
+</figure>
+<p class="graf graf--p">Combined, these two views give us everything we need to see how fast the car is going, whether it needs fuel, or whether it’s time for a check up.</p>
+<p class="graf graf--p">This level of o11y allowed us to identify cold start scenarios we could improve on, validate we’d provisioned correctly for real-world observed concurrency, and enable further tuning towards our target p95 response times.</p>
+<h3 class="graf graf--h3">The Road Ahead</h3>
+<p class="graf graf--p">All told, this is a super awesome demonstration of our Risk, Product, and Engineering teams collaborating to bring the best of both worlds and both tool sets together.</p>
+<p class="graf graf--p">While all that prose should give you a good idea of how we’ve approached this architecture, nothing says it better than a video demo. Here’s a peek behind the curtain on how our POC was built:</p>
+<figure class="graf graf--figure">
+  <iframe src="https://www.youtube.com/embed/q-rgXLpSXAM?start=11" title="A quick video demo" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+  <figcaption class="imageCaption"><a href="https://www.youtube.com/watch?v=q-rgXLpSXAM" rel="noopener" target="_blank">A quick video demo</a></figcaption>
+</figure>
+<p class="graf graf--p">With the above proved out, we’ve long since moved to production with further tweaks and improvements, and today, we’re running thousands of applications through this integration on a daily basis.</p>
+<h3 class="graf graf--h3">TL;DR</h3>
+<p class="graf graf--p">By combining Salesforce’s process orchestration and declarative automation tools with AWS’ powerful machine learning tools, serverless API services, and private link capabilities, we’ve been able to spin up a modern, scalable, and largely code-free intelligent underwriting process.</p>
+<p class="graf graf--p">We hope this provides some useful insight into how to bring both Salesforce and AWS together for this kind of ML use case.</p>
+<p class="graf graf--p">Huge thanks go out to Michael Bialkour and the NYC Salesforce Technical Solutions team, as well as Ryan Verola and the NYC AWS Technical Solutions, for their support in our evolution here — and of course to the incredible team of Reach engineers who helped bring this to life.</p>
+<p class="graf graf--p"><em>Interested in working through these kinds of enterprise architecture challenges? Excited to jump into the fray and master these modern platforms? As you might expect, </em><a class="markup--anchor markup--p-anchor" href="https://www.reach.com/corporate/about" rel="noopener" target="_blank"><em>we’re hiring</em></a><em> engineers, designers, and technical product managers.</em></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p>
+          By
+          <a href="https://medium.com/@frankycaron" class="p-author h-card"
+            >Frank Caron</a
+          >
+          on
+          <a href="https://build.reach.com/predictive-underwriting-with-salesforce-private-connect-flows-aws-sagemaker-and-lightgbm-8ff3e8ef1b8"
+            ><time class="dt-published" datetime="2023-02-24T15:51:50.932Z"
+              >February 24, 2023</time
+            ></a
+          >. Originally published in
+          <a href="https://build.reach.com">Build @ Reach Financial</a>.
+        </p>
+      </footer>
+
+    <script src="/js/grayscale.js?v=2"></script>
+    </article>
+  </body>
+</html>
