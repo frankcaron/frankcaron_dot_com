@@ -363,6 +363,11 @@ footer p {
     padding-bottom: 80px;
 }
 
+/* Aboot and Adventures are both black, so their padding reads as one gap */
+.home #about {
+    padding-bottom: 0;
+}
+
 .home #download {
     padding: 0;
 }
@@ -405,7 +410,7 @@ footer p {
 }
 
 /* =========================================
-   Homepage Journey timeline
+   Homepage Adventures timeline
    ========================================= */
 
 .timeline {
