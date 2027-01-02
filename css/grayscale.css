@@ -405,6 +405,144 @@ footer p {
 }
 
 /* =========================================
+   Homepage Journey timeline
+   ========================================= */
+
+.timeline {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+}
+
+.timeline > li {
+    position: relative;
+    padding: 0 0 50px 32px;
+}
+
+/* The line, one segment per stop */
+.timeline > li::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: -14px;
+    left: 6px;
+    width: 2px;
+    background: #ff9900;
+    transition: background 0.4s;
+}
+
+.timeline > li:last-child::before {
+    bottom: 50px;
+}
+
+.timeline-marker {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* The dot */
+.timeline-marker::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: -32px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #ff9900;
+    border-radius: 50%;
+    background: #ff9900;
+    transition: background 0.4s;
+}
+
+.timeline-marker h3 {
+    margin: 0;
+    color: #ff9900;
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: 0;
+    transition: color 0.4s;
+}
+
+.timeline-marker span {
+    color: #999;
+    font-size: 15px;
+}
+
+/* Stops not reached yet; grayscale.js adds these classes */
+.timeline.is-rolling > li:not(.is-reached)::before {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.timeline.is-rolling > li:not(.is-reached) .timeline-marker::before {
+    background: #000;
+}
+
+.timeline.is-rolling > li:not(.is-reached) h3 {
+    color: #fff;
+}
+
+.timeline-body > p {
+    margin-bottom: 20px;
+}
+
+.timeline blockquote {
+    margin: 0 0 28px;
+    padding: 18px 22px;
+    border: 0;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline blockquote:last-child {
+    margin-bottom: 0;
+}
+
+.timeline blockquote p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.timeline blockquote footer {
+    padding: 8px 0 0;
+    color: #bbb;
+    font-size: 15px;
+}
+
+.timeline blockquote footer::before {
+    content: "\2014\00A0";
+}
+
+@media (min-width: 768px) {
+    .timeline > li {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        column-gap: 50px;
+        padding: 0 0 70px;
+    }
+
+    .timeline > li::before {
+        left: 224px;
+    }
+
+    .timeline > li:last-child::before {
+        bottom: 70px;
+    }
+
+    /* The verb and its dot roll down the line beside their stop */
+    .timeline-marker {
+        position: sticky;
+        top: 90px;
+        align-self: start;
+        margin: 0;
+    }
+
+    .timeline-marker::before {
+        left: 218px;
+    }
+}
+
+/* =========================================
    Quotes
    ========================================= */
 
