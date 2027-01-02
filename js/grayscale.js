@@ -39,6 +39,20 @@
     });
   });
 
+  // Light up each timeline stop as it scrolls into view.
+  const timeline = document.querySelector(".timeline");
+
+  if (timeline && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("is-reached", entry.isIntersecting);
+      });
+    }, { rootMargin: "100000px 0px -45% 0px" }); // The tall top margin counts stops already scrolled past.
+
+    timeline.classList.add("is-rolling");
+    Array.from(timeline.children).forEach(function (stop) { observer.observe(stop); });
+  }
+
   // Ease to in-page anchors. Links to other pages navigate as usual.
   function easeInOutExpo(t) {
     if (t <= 0) return 0;
